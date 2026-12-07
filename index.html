@@ -165,7 +165,7 @@
         "mainEntity": {
           "@id": "https://www.therahulpahuja.com/#person"
         },
-        "dateModified": "2026-10-22",
+        "dateModified": "2026-12-08",
         "inLanguage": "en"
       },
       {
@@ -731,6 +731,7 @@ const TIMELINE=[
       "Architected TeeSDK (zero-trust encrypted storage on Android Keystore and iOS Secure Enclave), establishing the offline baseline that unlocked $240M in commercial contract value across 1M+ active enterprise seats.",
       "Engineered hardware-enforced biometric tampering detection with Keystore CryptoObjects and hardened binaries with customized DexGuard rulesets without regressing cold-start budgets.",
       "Authored the company-wide Preferences vs. Proto DataStore ADR from P50/P95/P99 benchmarks; multi-layer caching cut TeeSDK cold-start initialization latency by 28%.",
+      "Mapped mobile security topologies with C4 diagrams and authored foundational ADRs across mobile, backend and security teams.",
     ],
     links:[
       {label:"Idira Identity: iOS App Store",href:"https://apps.apple.com/in/app/idira-identity/id499910663"},
@@ -755,6 +756,8 @@ const TIMELINE=[
       "12B+ metric computations/min; 45% reduction in playback issues via ExoPlayer & Brightcove integrations.",
       "Owned ExoPlayer and Brightcove integrations for audience quality measurement at streaming platform scale.",
       "Contributed to SDK architecture decisions that shaped data reliability guarantees across major streaming clients.",
+      "Resolved CSAI/SSAI ad-tracking discrepancies and race conditions.",
+      "Redesigned multithreading for Tier-1 enterprise clients including ShareChat, eliminating critical out-of-memory and race-condition crashes.",
     ]
   },
   {
@@ -763,6 +766,7 @@ const TIMELINE=[
       "32% crash-rate reduction and 40% faster dashboard loads via Kotlin modernization and SDK profiling.",
       "Developed the Intellicus Mobile SDK, bringing embedded analytics and BI reporting to Android.",
       "Integrated on-premise and cloud data sources for enterprise customers including Chevron and Shell.",
+      "Added Firebase Crashlytics observability, JUnit testing and modularization standards across legacy codebases.",
     ],
     links:[
       {label:"Intellicus Mobile on Google Play",href:"https://play.google.com/store/apps/details?id=com.intellicus.android&hl=en_IN"},
@@ -774,6 +778,7 @@ const TIMELINE=[
       "Industrial Supply Chain (Chevron): Architected and delivered the native iOS Lubricant Track & Trace enterprise solution for industrial barcode tracking and supply chain verification.",
       "Smart Cities BU (ELCITA Bengaluru): Architected and shipped the ELCITA Citizen native iOS application for Electronic City municipal services, incident reporting, and civic infrastructure.",
       "Connected Vehicles (Mahindra First Choice Wheels - AutoInsights): Engineered automotive telematics pipelines delivering \"Word of Car,\" \"Health of Car,\" and pioneering live location sharing ahead of mainstream platforms.",
+      "Automated SSIS data migration interfaces, cutting enterprise migration times by 95%.",
     ],
     links:[
       {label:"Lubricant Track & Trace: App Store",href:"https://apps.apple.com/in/app/lubricant-trackandtrace/id1534588269"},
@@ -1133,9 +1138,10 @@ const App=()=>{
             <div className="label" style={{marginBottom:'12px'}}>Experience across</div>
             <div className="ticker-inner">
               {[...COMPANIES,...COMPANIES].map((c,i)=>(
-                <span key={i} style={{fontFamily:'JetBrains Mono,monospace',fontSize:'12px',letterSpacing:'.15em',textTransform:'uppercase',color:'var(--muted)',whiteSpace:'nowrap'}}>{c}&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+                <span key={i} style={{fontFamily:'JetBrains Mono,monospace',fontSize:'12px',letterSpacing:'.15em',textTransform:'uppercase',color:'var(--muted)',whiteSpace:'nowrap',display:'inline-flex',alignItems:'center',gap:'10px'}}><img src={`/3d/logos/${c.toLowerCase().replace(/ /g,'-')}.png`} alt="" width="24" height="24" style={{objectFit:'contain'}}/>{c}&nbsp;&nbsp;·&nbsp;&nbsp;</span>
               ))}
             </div>
+            <div style={{marginTop:'12px',fontSize:'11px',color:'var(--muted)'}}>All logos and company names are trademarks of their respective owners, shown only to indicate work experience. No endorsement is implied.</div>
           </div>
         </div>
       </section>

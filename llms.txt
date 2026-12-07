@@ -19,6 +19,34 @@ Rahul Pahuja architects mobile security and high-concurrency client infrastructu
 - [Blogs (all posts)](https://www.therahulpahuja.com/blog/)
 - [Writing feed (RSS)](https://www.therahulpahuja.com/feed.xml)
 
+## Core impact
+
+- $240M+ commercial contract pipeline unlocked by the hardware-backed secure storage and offline baseline at Palo Alto Networks.
+- 12B+ events/min processed via Conviva Android/iOS sensors (ExoPlayer, Brightcove).
+- 1M+ DAU: enterprise identities secured at Palo Alto Networks and daily banking users on Bankwest (CBA).
+- 2.5K DAU sustained on a full-stack e-commerce architecture with zero-egress Cloudflare R2 caching.
+
+## Career
+
+- **Independent Systems Advisory & Engineering Lab (Mobile1x)**: Principal Mobile Systems Architect (Dec 2025 – Present). DeDup, Notes, The A2Z Collection, Smart Form Engine.
+- **Idira by Palo Alto Networks (formerly CyberArk)**: Staff Software Engineer - Mobile Architecture (Nov 2024 – Dec 2025). TeeSDK on Android Keystore and iOS Secure Enclave; $240M in commercial contract value across 1M+ enterprise seats; hardware-enforced biometric tampering detection (Keystore CryptoObjects); DexGuard binary hardening; company-wide Preferences vs. Proto DataStore ADR from P50/P95/P99 benchmarks; 28% cold-start latency reduction; C4 modeling, STRIDE threat modeling and SSDLC. iOS: https://apps.apple.com/in/app/idira-identity/id499910663; Android: https://play.google.com/store/apps/details?id=com.centrify.mdm.samsung&hl=en_IN
+- **Coforge (Contract, Bankwest / Commonwealth Bank of Australia)**: Technical Lead, Android & iOS (Mar 2024 – Nov 2024). Zero production rollbacks across digital banking features serving 1M+ daily users; 35% reduction in password-reset failures. Bankwest iOS: https://apps.apple.com/au/app/bankwest/id419259235; Android: https://play.google.com/store/apps/details?id=au.com.bankwest.mobile&hl=en_IN
+- **Conviva**: Senior Engineer, Android Sensors (May 2022 – Sep 2023). 12B+ metric computations/min; 45% reduction in playback issues via ExoPlayer and Brightcove integrations. Resolved CSAI/SSAI ad-tracking discrepancies; redesigned multithreading for clients including ShareChat.
+- **Intellicus Technologies**: Senior Software Engineer, Mobile SDK (Dec 2019 – Apr 2022). 32% crash-rate reduction and 40% faster dashboard loads via Kotlin modernization and SDK profiling. https://play.google.com/store/apps/details?id=com.intellicus.android&hl=en_IN Added Firebase Crashlytics observability, JUnit testing and modularization standards.
+- **Wipro Limited**: Unified Mobile App Developer (Aug 2014 – Dec 2019). Chevron Lubricant Track & Trace (iOS: https://apps.apple.com/in/app/lubricant-trackandtrace/id1534588269); ELCITA Citizen for ELCITA Bengaluru (iOS: https://apps.apple.com/in/app/elcita-citizen/id1473400141); Mahindra First Choice Wheels AutoInsights connected-vehicle telematics (https://www.wipro.com/insurance/solutions/connected-automobiles/). Automated SSIS data migration interfaces, cutting migration times by 95%.
+
+## Training
+
+Ran a Google-affiliated Android bootcamp in partnership with LTIMindtree: 41 engineers trained, 100% placed. Full curriculum from fundamentals through production-grade development.
+
+## Skills
+
+- Mobile Security & Cryptography: Android Keystore, iOS Secure Enclave, Biometric CryptoObject, DexGuard, STRIDE Threat Modeling, OWASP Mobile Top 10, SSDLC, Zero-Trust Architecture, Snyk
+- Client Architecture & Platforms: Kotlin, Swift, Jetpack Compose, SwiftUI, Coroutines & Flow, Combine, Clean Architecture, MVI, MVVM, Modularization, C4 Architecture Modeling, ADRs
+- Performance & Benchmarking: P50/P95/P99 Tail-Latency Profiling, Preferences vs. Proto DataStore, Cold-Start Optimization, Memory Leak / OOM Profiling, ExoPlayer, AVFoundation
+- Cloud, Infrastructure & Payments: Cloudflare R2, Razorpay, S3-Compatible Object Storage, CI/CD (Fastlane, GitHub Actions, TeamCity), Docker
+- Additional: Java, Objective-C, UIKit, Android SDK, iOS SDK, React Native, Flutter, Node.js, Python, Spring Boot, Firebase, REST APIs, Dependency Injection (Hilt, Dagger, Koin), Jenkins, CircleCI
+
 ## Apps and projects
 
 - [DeDup](https://dedup.space): privacy-first on-device duplicate media cleaner. [Google Play](https://play.google.com/store/apps/details?id=com.rp.dedup), [App Store](https://apps.apple.com/us/app/dedup-ai-photo-cleaner/id6814824281). [Privacy policy](https://www.therahulpahuja.com/public/privacy_dedup.html)
