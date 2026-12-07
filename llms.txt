@@ -50,7 +50,7 @@ Ran a Google-affiliated Android bootcamp in partnership with LTIMindtree: 41 eng
 ## Apps and projects
 
 - [DeDup](https://dedup.space): privacy-first on-device duplicate media cleaner. [Google Play](https://play.google.com/store/apps/details?id=com.rp.dedup), [App Store](https://apps.apple.com/us/app/dedup-ai-photo-cleaner/id6814824281). [Privacy policy](https://www.therahulpahuja.com/public/privacy_dedup.html)
-- [Notes: Archive & Reflect](https://mobile1x.com/notes/): offline-first capture app. [Google Play](https://play.google.com/store/apps/details?id=com.rp.notes), [App Store](https://apps.apple.com/us/app/notes-archive-reflect/id6798175378). [Privacy policy](https://www.therahulpahuja.com/notes-app/privacy-policy.html)
+- [Notes: Archive & Reflect](https://mobile1x.com/notes/): offline-first capture app. 287 users across Android and iOS. [Google Play](https://play.google.com/store/apps/details?id=com.rp.notes), [App Store](https://apps.apple.com/us/app/notes-archive-reflect/id6798175378). [Privacy policy](https://www.therahulpahuja.com/notes-app/privacy-policy.html)
 - [The A2Z Collection](https://thea2zcollection.com): production e-commerce (Razorpay, Cloudflare R2, carrier shipping APIs, OTP auth).
 - [AI Similarity](https://www.aisimilarity.com): maps Android and iOS APIs side by side.
 - [CodeForumBlogs](https://www.codeforumblogs.com): community platform for technical writing.

@@ -576,8 +576,8 @@
     <h2 class="display-sm" style="font-size:1.6rem">Independent Systems Advisory &amp; Engineering Lab (Mobile1x)</h2>
     <p class="label" style="margin:6px 0 14px">Dec 2025 – Present</p>
     <ul style="margin-top:12px;padding-left:20px">
-      <li><strong>DeDup: Privacy-First On-Device Duplicate Media Cleaner</strong> (<a href="https://play.google.com/store/apps/details?id=com.rp.dedup">Google Play Store</a> | <a href="https://apps.apple.com/us/app/dedup-ai-photo-cleaner/id6814824281">Apple App Store</a>). Kotlin, Jetpack Compose, On-Device ML, MediaStore, Coroutines Flow. 600+ combined active users; user files are scanned and deduplicated on-device and never uploaded.</li>
-      <li><strong>Notes: Archive &amp; Reflect (Offline-First Enterprise Capture)</strong> (<a href="https://play.google.com/store/apps/details?id=com.rp.notes">Google Play Store</a> | <a href="https://apps.apple.com/us/app/notes-archive-reflect/id6798175378">Apple App Store</a>). Native Swift &amp; Kotlin, Core ML OCR, Speech-to-Text, Biometric Vault, SQLite/Room.</li>
+      <li><strong>DeDup: Privacy-First On-Device Duplicate Media Cleaner</strong> (<a href="https://play.google.com/store/apps/details?id=com.rp.dedup">Google Play Store</a> | <a href="https://apps.apple.com/us/app/dedup-ai-photo-cleaner/id6814824281">Apple App Store</a>). Kotlin, Jetpack Compose, On-Device ML, MediaStore, Coroutines Flow. 700+ combined Android and iOS users; user files are scanned and deduplicated on-device and never uploaded.</li>
+      <li><strong>Notes: Archive &amp; Reflect (Offline-First Enterprise Capture)</strong> (<a href="https://play.google.com/store/apps/details?id=com.rp.notes">Google Play Store</a> | <a href="https://apps.apple.com/us/app/notes-archive-reflect/id6798175378">Apple App Store</a>). Native Swift &amp; Kotlin, Core ML OCR, Speech-to-Text, Biometric Vault, SQLite/Room. 287 users across Android and iOS.</li>
       <li><strong>Production E-Commerce Architecture (The A2Z Collection)</strong>: <a href="https://thea2zcollection.com">thea2zcollection.com</a>. Razorpay Payment Gateway, Cloudflare R2 Object Storage, Automated Carrier Shipping APIs, Resilient OTP Auth. Scaled to and sustained 2,500 Daily Active Users (DAU) with zero-egress media caching.</li>
       <li><strong>Smart Form Engine</strong>: Schema-driven dynamic JSON form engine decoupling UI rendering from schema definitions, cutting enterprise form-creation cycles by 50%.</li>
     </ul>
@@ -719,10 +719,15 @@ const TIMELINE=[
   {
     role:"Principal Mobile Systems Architect",co:"Independent Systems Advisory & Engineering Lab (Mobile1x)",period:"Dec 2025 – Present",tag:"Systems Advisory",
     bullets:[
-      "DeDup: privacy-first, on-device duplicate media cleaner on Google Play and the App Store; 600+ combined active users.",
-      "Notes: Archive & Reflect, offline-first capture app in native Swift and Kotlin with a biometric vault, OCR and speech-to-text.",
+      "DeDup: privacy-first, on-device duplicate media cleaner on Google Play and the App Store; 700+ combined Android and iOS users.",
+      "Notes: Archive & Reflect, offline-first capture app in native Swift and Kotlin with a biometric vault, OCR and speech-to-text; 287 users across Android and iOS.",
       "The A2Z Collection: production e-commerce architecture (Razorpay, Cloudflare R2, carrier shipping APIs) sustained at 2,500 DAU.",
       "Smart Form Engine: schema-driven JSON form engine that cut enterprise form-creation cycles by 50%.",
+    ],
+    links:[
+      {label:"Mobile1x",href:"https://mobile1x.com"},
+      {label:"DeDup",href:"https://dedup.space"},
+      {label:"Notes",href:"https://mobile1x.com/notes/"},
     ]
   },
   {
@@ -1269,7 +1274,7 @@ const App=()=>{
                 <span className="tag tag-accent">iOS</span>
               </div>
               <div className="label" style={{marginBottom:'12px'}}>Privacy-First On-Device Duplicate Media Cleaner</div>
-              <p style={{fontSize:'13px',lineHeight:'1.7',color:'var(--muted)',marginBottom:'14px',maxWidth:'600px'}}>Finds and removes duplicate media through intelligent local analysis. All scanning and duplicate detection run on-device. Your files and their metadata are never uploaded. Scale: 600+ combined active users.</p>
+              <p style={{fontSize:'13px',lineHeight:'1.7',color:'var(--muted)',marginBottom:'14px',maxWidth:'600px'}}>Finds and removes duplicate media through intelligent local analysis. All scanning and duplicate detection run on-device. Your files and their metadata are never uploaded. Scale: 700+ combined Android and iOS users.</p>
               <div className="tags" style={{marginBottom:'18px'}}>{['Kotlin','Jetpack Compose','On-Device ML','MediaStore','Coroutines Flow'].map(t=><span key={t} className="tag">{t}</span>)}</div>
               <div style={{display:'flex',gap:'10px',flexWrap:'wrap',alignItems:'center',marginBottom:'20px'}}>
                 <ExtLink href="https://play.google.com/store/apps/details?id=com.rp.dedup" className="btn btn-solid" style={{fontSize:'10px',padding:'9px 18px'}}>Google Play Store</ExtLink>
@@ -1292,7 +1297,7 @@ const App=()=>{
                 <span className="tag tag-accent">iOS</span>
               </div>
               <div className="label" style={{marginBottom:'12px'}}>Offline-First Enterprise Capture</div>
-              <p style={{fontSize:'13px',lineHeight:'1.7',color:'var(--muted)',marginBottom:'14px',maxWidth:'600px'}}>Offline-first capture with voice memos, speech-to-text, image OCR, drawings, and reminders behind a biometric vault. Notes are stored locally on-device; cloud AI (Android) and Google Sign-In sync are opt-in.</p>
+              <p style={{fontSize:'13px',lineHeight:'1.7',color:'var(--muted)',marginBottom:'14px',maxWidth:'600px'}}>Offline-first capture with voice memos, speech-to-text, image OCR, drawings, and reminders behind a biometric vault. Notes are stored locally on-device; cloud AI (Android) and Google Sign-In sync are opt-in. 287 users across Android and iOS.</p>
               <div className="tags" style={{marginBottom:'18px'}}>{['Native Swift & Kotlin','Core ML OCR','Speech-to-Text','Biometric Vault','SQLite/Room'].map(t=><span key={t} className="tag">{t}</span>)}</div>
               <div style={{display:'flex',gap:'10px',flexWrap:'wrap',alignItems:'center',marginBottom:'20px'}}>
                 <ExtLink href="https://play.google.com/store/apps/details?id=com.rp.notes" className="btn btn-solid" style={{fontSize:'10px',padding:'9px 18px'}}>Google Play Store</ExtLink>

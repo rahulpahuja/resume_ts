@@ -6,7 +6,7 @@ Rahul Pahuja is a mobile systems architect based in Indore, India, actively eval
 
 ## Now
 
-Since Dec 2025 Rahul is Principal Mobile Systems Architect of an Independent Systems Advisory & Engineering Lab (Mobile1x). Current work: DeDup (privacy-first on-device duplicate media cleaner; Google Play and App Store; 600+ combined active users), Notes: Archive & Reflect (offline-first capture, Android and iOS), The A2Z Collection (production e-commerce architecture sustained at 2,500 DAU) and Smart Form Engine (schema-driven JSON forms, 50% faster form creation). He also maintains AI Similarity, a developer reference that maps Android and iOS APIs side by side.
+Since Dec 2025 Rahul is Principal Mobile Systems Architect of an Independent Systems Advisory & Engineering Lab (Mobile1x). Current work: DeDup (privacy-first on-device duplicate media cleaner; Google Play and App Store; 700+ combined Android and iOS users), Notes: Archive & Reflect (offline-first capture, Android and iOS, 287 users), The A2Z Collection (production e-commerce architecture sustained at 2,500 DAU) and Smart Form Engine (schema-driven JSON forms, 50% faster form creation). He also maintains AI Similarity, a developer reference that maps Android and iOS APIs side by side.
 
 ## Core impact
 
@@ -62,7 +62,7 @@ Ran a Google-affiliated Android bootcamp in partnership with LTIMindtree: 41 eng
 ## Projects
 
 - DeDup: privacy-first on-device duplicate media cleaner (Kotlin, Jetpack Compose, on-device ML, MediaStore, Coroutines Flow). Google Play: https://play.google.com/store/apps/details?id=com.rp.dedup; App Store: https://apps.apple.com/us/app/dedup-ai-photo-cleaner/id6814824281; Website: https://dedup.space. All scanning and duplicate detection run on-device; user files are not uploaded.
-- Notes: Archive & Reflect, offline-first capture (native Swift and Kotlin, Core ML OCR, speech-to-text, biometric vault, SQLite/Room). Google Play: https://play.google.com/store/apps/details?id=com.rp.notes; App Store: https://apps.apple.com/us/app/notes-archive-reflect/id6798175378; Website: https://mobile1x.com/notes/. Cloud AI (Android) and Google Sign-In sync are opt-in.
+- Notes: Archive & Reflect, offline-first capture (native Swift and Kotlin, Core ML OCR, speech-to-text, biometric vault, SQLite/Room). Google Play: https://play.google.com/store/apps/details?id=com.rp.notes; App Store: https://apps.apple.com/us/app/notes-archive-reflect/id6798175378; Website: https://mobile1x.com/notes/. Cloud AI (Android) and Google Sign-In sync are opt-in. 287 users across Android and iOS.
 - The A2Z Collection: production e-commerce architecture (Razorpay, Cloudflare R2, automated carrier shipping APIs, resilient OTP auth), sustained at 2,500 DAU: https://thea2zcollection.com
 - Smart Form Engine: schema-driven dynamic JSON form engine that decouples UI rendering from schema definitions, cutting enterprise form-creation cycles by 50%.
 - [AI Similarity](https://www.aisimilarity.com): developer reference that maps Android and iOS APIs side by side to speed cross-platform translation.
