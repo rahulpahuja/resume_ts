@@ -160,7 +160,7 @@ export default function App() {
         <div className="why">
           <article><span>AI agents</span><h4>Agents for app reviews</h4></article>
           <article><span>Training</span><h4>Claude Code</h4></article>
-          <article><span>Training</span><h4>Skilldify AI</h4></article>
+          <article><span>Training</span><h4><a href="https://skilldify.com/">Skilldify AI</a></h4></article>
           <article><span>Training</span><h4>Android bootcamp, LTIMindtree</h4><p>Google-affiliated bootcamp: 41 engineers trained, 100% placed.</p></article>
         </div>
       </section>
