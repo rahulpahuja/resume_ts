@@ -713,7 +713,7 @@ const RESUME_URL='/public/rahul_pahuja_resume.pdf';
 const PHONE_HREF='tel:+918819091000';
 const PHONE_LABEL='+91 8819091000';
 
-const COMPANIES=["Palo Alto Networks","CyberArk","Bankwest","CBA","Conviva","Intellicus","Wipro","Chevron","Mahindra First Choice Wheels","Shell","Coforge","LTIMindtree"];
+const COMPANIES=["Mobile1x","Palo Alto Networks","CyberArk","Bankwest","CBA","Conviva","Intellicus","Wipro","Chevron","Mahindra First Choice Wheels","Shell","Coforge","LTIMindtree"];
 
 const TIMELINE=[
   {
@@ -1143,7 +1143,7 @@ const App=()=>{
             <div className="label" style={{marginBottom:'12px'}}>Experience across</div>
             <div className="ticker-inner">
               {[...COMPANIES,...COMPANIES].map((c,i)=>(
-                <span key={i} style={{fontFamily:'JetBrains Mono,monospace',fontSize:'12px',letterSpacing:'.15em',textTransform:'uppercase',color:'var(--muted)',whiteSpace:'nowrap',display:'inline-flex',alignItems:'center',gap:'10px'}}><img src={`/3d/logos/${c.toLowerCase().replace(/ /g,'-')}.png`} alt="" width="24" height="24" style={{objectFit:'contain'}}/>{c}&nbsp;&nbsp;·&nbsp;&nbsp;</span>
+                <span key={i} style={{fontFamily:'JetBrains Mono,monospace',fontSize:'12px',letterSpacing:'.15em',textTransform:'uppercase',color:'var(--muted)',whiteSpace:'nowrap',display:'inline-flex',alignItems:'center',gap:'10px'}}><img src={`/3d/logos/${c.toLowerCase().replace(/ /g,'-')}${c==='Mobile1x'?'.svg':'.png'}`} alt="" width="48" height="48" style={{objectFit:'contain'}}/>{c}&nbsp;&nbsp;·&nbsp;&nbsp;</span>
               ))}
             </div>
             <div style={{marginTop:'12px',fontSize:'11px',color:'var(--muted)'}}>All logos and company names are trademarks of their respective owners, shown only to indicate work experience. No endorsement is implied.</div>
