@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Secure DB Proposal — Rahul Pahuja</title>
-<meta name="description" content="We propose a reactive, coroutine-native embedded database runtime for mobile (Android/iOS) that unifies storage, sync, event streams, analytics, vector search, and security in one lightweight engine. It builds on proven ideas (e.g. MVCC snapshots, actor-based concurrency, CRDT sync) and modern mobile platforms (Kotlin Multiplatform + Swift). Unlike plain SQLite/Room, this runtime offers built‑in RBAC/row-level security, a push-button sync queue, immutable event streaming, vector search for AI, and a user-friendly DSL for DDL/DML. Phased development (V1–V4) gradually layers features: starting with a coroutine/Flow-first ORM on SQLite, then adding sync, security and analytics, then vector/AI support, and finally optionally a custom storage engine. Key trade-offs include using SQLite (ubiquitous, small) vs. a new MVCC/LSM engine (high performance, complexity). We outline architecture diagrams, data models, concurrency and transaction semantics, and pipelines for sync and analytics. We compare against Room/SQLite, Realm, ObjectBox, SQLDelight, etc. This design addresses modern needs (offline-first, edge-AI, privacy) while minimizing boilerplate.">
+<meta name="description" content="A proposal for a reactive, coroutine-native embedded database for Android and iOS, unifying storage, sync, event streams, vector search and security.">
 <meta name="author" content="Rahul Pahuja">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="alternate" type="application/rss+xml" title="Rahul Pahuja — Writing" href="/feed.xml">
 <link rel="canonical" href="https://www.therahulpahuja.com/blog/2026-05-07-secure-db-proposal/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Secure DB Proposal">
-<meta property="og:description" content="We propose a reactive, coroutine-native embedded database runtime for mobile (Android/iOS) that unifies storage, sync, event streams, analytics, vector search, and security in one lightweight engine. It builds on proven ideas (e.g. MVCC snapshots, actor-based concurrency, CRDT sync) and modern mobile platforms (Kotlin Multiplatform + Swift). Unlike plain SQLite/Room, this runtime offers built‑in RBAC/row-level security, a push-button sync queue, immutable event streaming, vector search for AI, and a user-friendly DSL for DDL/DML. Phased development (V1–V4) gradually layers features: starting with a coroutine/Flow-first ORM on SQLite, then adding sync, security and analytics, then vector/AI support, and finally optionally a custom storage engine. Key trade-offs include using SQLite (ubiquitous, small) vs. a new MVCC/LSM engine (high performance, complexity). We outline architecture diagrams, data models, concurrency and transaction semantics, and pipelines for sync and analytics. We compare against Room/SQLite, Realm, ObjectBox, SQLDelight, etc. This design addresses modern needs (offline-first, edge-AI, privacy) while minimizing boilerplate.">
+<meta property="og:description" content="A proposal for a reactive, coroutine-native embedded database for Android and iOS, unifying storage, sync, event streams, vector search and security.">
 <meta property="og:url" content="https://www.therahulpahuja.com/blog/2026-05-07-secure-db-proposal/">
 <meta property="og:site_name" content="Rahul Pahuja">
 <meta property="og:locale" content="en_US">
@@ -24,7 +24,7 @@
 <meta name="twitter:site" content="@therahulpahuja">
 <meta name="twitter:creator" content="@therahulpahuja">
 <meta name="twitter:title" content="Secure DB Proposal">
-<meta name="twitter:description" content="We propose a reactive, coroutine-native embedded database runtime for mobile (Android/iOS) that unifies storage, sync, event streams, analytics, vector search, and security in one lightweight engine. It builds on proven ideas (e.g. MVCC snapshots, actor-based concurrency, CRDT sync) and modern mobile platforms (Kotlin Multiplatform + Swift). Unlike plain SQLite/Room, this runtime offers built‑in RBAC/row-level security, a push-button sync queue, immutable event streaming, vector search for AI, and a user-friendly DSL for DDL/DML. Phased development (V1–V4) gradually layers features: starting with a coroutine/Flow-first ORM on SQLite, then adding sync, security and analytics, then vector/AI support, and finally optionally a custom storage engine. Key trade-offs include using SQLite (ubiquitous, small) vs. a new MVCC/LSM engine (high performance, complexity). We outline architecture diagrams, data models, concurrency and transaction semantics, and pipelines for sync and analytics. We compare against Room/SQLite, Realm, ObjectBox, SQLDelight, etc. This design addresses modern needs (offline-first, edge-AI, privacy) while minimizing boilerplate.">
+<meta name="twitter:description" content="A proposal for a reactive, coroutine-native embedded database for Android and iOS, unifying storage, sync, event streams, vector search and security.">
 <meta name="twitter:image" content="https://www.therahulpahuja.com/public/og-image.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script type="application/ld+json">
@@ -35,7 +35,7 @@
       "@type": "BlogPosting",
       "@id": "https://www.therahulpahuja.com/blog/2026-05-07-secure-db-proposal/#article",
       "headline": "Secure DB Proposal",
-      "description": "We propose a reactive, coroutine-native embedded database runtime for mobile (Android/iOS) that unifies storage, sync, event streams, analytics, vector search, and security in one lightweight engine. It builds on proven ideas (e.g. MVCC snapshots, actor-based concurrency, CRDT sync) and modern mobile platforms (Kotlin Multiplatform + Swift). Unlike plain SQLite/Room, this runtime offers built‑in RBAC/row-level security, a push-button sync queue, immutable event streaming, vector search for AI, and a user-friendly DSL for DDL/DML. Phased development (V1–V4) gradually layers features: starting with a coroutine/Flow-first ORM on SQLite, then adding sync, security and analytics, then vector/AI support, and finally optionally a custom storage engine. Key trade-offs include using SQLite (ubiquitous, small) vs. a new MVCC/LSM engine (high performance, complexity). We outline architecture diagrams, data models, concurrency and transaction semantics, and pipelines for sync and analytics. We compare against Room/SQLite, Realm, ObjectBox, SQLDelight, etc. This design addresses modern needs (offline-first, edge-AI, privacy) while minimizing boilerplate.",
+      "description": "A proposal for a reactive, coroutine-native embedded database for Android and iOS, unifying storage, sync, event streams, vector search and security.",
       "url": "https://www.therahulpahuja.com/blog/2026-05-07-secure-db-proposal/",
       "datePublished": "2026-05-07",
       "dateModified": "2026-08-31",
@@ -138,6 +138,14 @@ article th,article td{border:1px solid var(--border);padding:10px 14px;text-alig
 article th{background:#f1f4f8;font-family:'JetBrains Mono',monospace;font-size:.76em;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
 article tr:nth-child(even) td{background:#f6f8fa}
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QS8D87DMKZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QS8D87DMKZ');
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -552,6 +560,7 @@ role("guest") {
 <li><strong>"Designing Data-Intensive Applications" (Kleppmann)</strong> — replication, MVCC, CRDTs.</li>
 <li><strong>Research on CRDTs / event sourcing</strong> — offline-first CRDT articles and papers.</li>
 </ul></article>
+<nav aria-label="Related posts"><h2>Related posts</h2><ul><li><a href="/blog/2026-03-15-secure-data-at-scale-designing-a-robust-storage-stack-with-teesdk-encrypted-data-stores-and-intelligent-caching/">Secure storage stack with TEESDK</a></li><li><a href="/blog/2026-05-07-mobile-app-architecture-comparison/">Mobile app architecture comparison</a></li></ul></nav>
 </div>
 </body>
 </html>

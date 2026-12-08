@@ -138,6 +138,14 @@ article th,article td{border:1px solid var(--border);padding:10px 14px;text-alig
 article th{background:#f1f4f8;font-family:'JetBrains Mono',monospace;font-size:.76em;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
 article tr:nth-child(even) td{background:#f6f8fa}
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QS8D87DMKZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-QS8D87DMKZ');
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -228,7 +236,7 @@ article tr:nth-child(even) td{background:#f6f8fa}
 </tr>
 </tbody></table></div>
 <hr>
-<h1>1. MVC (Model View Controller)</h1>
+<h2>1. MVC (Model View Controller)</h2>
 <h2>Flow</h2>
 <pre><code class="language-text">View &lt;-&gt; Controller &lt;-&gt; Model
 </code></pre>
@@ -271,7 +279,7 @@ article tr:nth-child(even) td{background:#f6f8fa}
 <li>Internal tools</li>
 </ul>
 <hr>
-<h1>2. MVP (Model View Presenter)</h1>
+<h2>2. MVP (Model View Presenter)</h2>
 <h2>Flow</h2>
 <pre><code class="language-text">View -&gt; Presenter -&gt; Model
 Presenter -&gt; View
@@ -308,7 +316,7 @@ class LoginPresenter {
 <li>Java-heavy ecosystems</li>
 </ul>
 <hr>
-<h1>3. MVVM (Model View ViewModel)</h1>
+<h2>3. MVVM (Model View ViewModel)</h2>
 <h2>Flow</h2>
 <pre><code class="language-text">View &lt;-&gt; ViewModel &lt;-&gt; Repository/Model
 </code></pre>
@@ -342,7 +350,7 @@ class LoginPresenter {
 <li>Flutter Bloc-like patterns</li>
 </ul>
 <hr>
-<h1>4. MVI (Model View Intent)</h1>
+<h2>4. MVI (Model View Intent)</h2>
 <h2>Flow</h2>
 <pre><code class="language-text">Intent -&gt; Reducer -&gt; New State -&gt; View
 </code></pre>
@@ -380,7 +388,7 @@ class LoginPresenter {
 <li>Highly reactive apps</li>
 </ul>
 <hr>
-<h1>5. VIPER</h1>
+<h2>5. VIPER</h2>
 <h2>Components</h2>
 <pre><code class="language-text">View
 Interactor
@@ -419,7 +427,7 @@ Router
 <li>Banking/Healthcare</li>
 </ul>
 <hr>
-<h1>6. TCA (The Composable Architecture)</h1>
+<h2>6. TCA (The Composable Architecture)</h2>
 <p>Mostly used in SwiftUI.</p>
 <h2>Flow</h2>
 <pre><code class="language-text">Action -&gt; Reducer -&gt; State
@@ -455,7 +463,7 @@ let reducer = Reducer&lt;AppState, AppAction&gt;
 <li>Teams needing strict consistency</li>
 </ul>
 <hr>
-<h1>Overall Comparison</h1>
+<h2>Overall Comparison</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -513,7 +521,7 @@ let reducer = Reducer&lt;AppState, AppAction&gt;
 </tr>
 </tbody></table></div>
 <hr>
-<h1>What Big Companies Usually Use</h1>
+<h2>What Big Companies Usually Use</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -551,7 +559,7 @@ let reducer = Reducer&lt;AppState, AppAction&gt;
 </tr>
 </tbody></table></div>
 <hr>
-<h1>My Recommendation by Scenario</h1>
+<h2>My Recommendation by Scenario</h2>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -593,7 +601,7 @@ let reducer = Reducer&lt;AppState, AppAction&gt;
 </tr>
 </tbody></table></div>
 <hr>
-<h1>Real Industry Reality</h1>
+<h2>Real Industry Reality</h2>
 <p>Most production apps are actually:</p>
 <pre><code class="language-text">MVVM + Clean Architecture + Repository Pattern
 </code></pre>
@@ -610,6 +618,7 @@ let reducer = Reducer&lt;AppState, AppAction&gt;
 </ul>
 <p>That combination currently dominates enterprise mobile engineering.</p>
 </article>
+<nav aria-label="Related posts"><h2>Related posts</h2><ul><li><a href="/blog/2026-03-15-secure-data-at-scale-designing-a-robust-storage-stack-with-teesdk-encrypted-data-stores-and-intelligent-caching/">Secure storage stack with TEESDK</a></li><li><a href="/blog/2026-05-07-secure-db-proposal/">Secure embedded database proposal</a></li></ul></nav>
 </div>
 </body>
 </html>
