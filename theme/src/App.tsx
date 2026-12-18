@@ -185,6 +185,9 @@ export default function App() {
           <h2>Hiring? Let's talk.</h2>
           <div className="chips">{SKILLS.map(s => <span key={s}>{s}</span>)}</div>
           <Actions />
+          <p className="legal">
+            <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a>
+          </p>
         </div>
       </footer>
     </main>

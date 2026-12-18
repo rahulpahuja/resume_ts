@@ -81,3 +81,4 @@ section[id],footer[id]{scroll-margin-top:64px}
 @media (max-width:1000px){.nav a:not(.resume){display:none}}
 @media (max-width:800px){.why.four,.why.two,.decisions{grid-template-columns:1fr}}
 .shots{display:flex;overflow-x:auto;gap:14px;min-width:0}.shots img{width:31%;flex:none}.product>div{min-width:0}
+.legal{margin-top:32px;font-size:13px;color:#b9adff}.legal a{color:#d6d0ff;text-decoration:none}.legal a:hover{text-decoration:underline}
