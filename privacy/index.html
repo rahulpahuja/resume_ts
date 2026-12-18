@@ -42,22 +42,8 @@ footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--border);displ
 .footer-links{display:flex;gap:18px;flex-wrap:wrap}
 @media(max-width:560px){.wrap{padding:40px 16px 72px}}
 </style>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-QS8D87DMKZ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-QS8D87DMKZ');
-</script>
-<!-- Microsoft Clarity -->
-<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "zv29x798xz");
-</script>
+<!-- Analytics (loads only after consent) -->
+<script src="/consent.js" data-ga="G-QS8D87DMKZ" data-clarity="zv29x798xz"></script>
 </head>
 <body>
 <div class="wrap">
@@ -115,6 +101,9 @@ footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--border);displ
     </table>
   </div>
 
+  <h3>Consent</h3>
+  <p>Google Analytics and Microsoft Clarity are off by default. They load only after you click <strong>Accept</strong> on the analytics banner. If you click <strong>Decline</strong> or make no choice, neither tool is loaded and no analytics cookies are set. Your choice is stored in your browser&rsquo;s local storage under <code>analytics-consent</code> and is kept until you clear it. You can change or withdraw it at any time via <a href="#" data-consent-settings>Cookie settings</a>. Withdrawing consent removes the analytics cookies (<code>_ga*</code>, <code>_clck</code>, <code>_clsk</code>, <code>CLID</code>) set on this site and reloads the page. The <code>ab_home</code> cookie and the stored consent choice are functional and do not depend on consent.</p>
+
   <h3>Microsoft Clarity Disclosure</h3>
   <p>We partner with Microsoft Clarity to capture how you use and interact with our Site through behavioral metrics, heatmaps, and session replay to improve and optimize our content and site experience. Website usage data is captured using first- and third-party cookies and other tracking technologies to determine the popularity of pages and online activity. Additionally, we use this information for site optimization and diagnostics. For more information about how Microsoft collects and uses your data, visit the <a href="https://privacy.microsoft.com/en-us/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft Privacy Statement</a>.</p>
 
@@ -133,6 +122,7 @@ footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--border);displ
 
   <h2>5. Your Choices &amp; Controls</h2>
   <ul>
+    <li><strong>Analytics Consent:</strong> Use <a href="#" data-consent-settings>Cookie settings</a> to accept or decline analytics at any time.</li>
     <li><strong>Browser Cookie &amp; Tracking Controls:</strong> You can block or delete cookies, enable tracker blocking, or use browser privacy extensions at any time through your browser settings.</li>
     <li><strong>Opting Out of Analytics:</strong> You can opt out of Google Analytics via the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics Opt-out Browser Add-on</a>, and control Microsoft privacy preferences via the <a href="https://account.microsoft.com/privacy/ad-settings/" target="_blank" rel="noopener noreferrer">Microsoft Privacy Dashboard</a> and your browser&rsquo;s cookie/tracking settings.</li>
     <li><strong>Homepage Variant:</strong> You can switch between the 2D and 3D homepage variants at any time using <code>/?v=2d</code> or <code>/?v=3d</code>.</li>
@@ -153,6 +143,7 @@ footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--border);displ
       <a href="/">Home</a>
       <a href="/blog/">Blogs</a>
       <a href="/terms/">Terms of Use</a>
+      <a href="#" data-consent-settings>Cookie settings</a>
     </div>
   </footer>
 </div>

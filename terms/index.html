@@ -36,22 +36,8 @@ footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--border);displ
 .footer-links{display:flex;gap:18px;flex-wrap:wrap}
 @media(max-width:560px){.wrap{padding:40px 16px 72px}}
 </style>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-QS8D87DMKZ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-QS8D87DMKZ');
-</script>
-<!-- Microsoft Clarity -->
-<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "zv29x798xz");
-</script>
+<!-- Analytics (loads only after consent) -->
+<script src="/consent.js" data-ga="G-QS8D87DMKZ" data-clarity="zv29x798xz"></script>
 </head>
 <body>
 <div class="wrap">
@@ -71,7 +57,7 @@ footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--border);displ
 
   <h2>2. Analytics, Telemetry &amp; Cookies</h2>
   <div class="card">
-    <p style="margin-bottom:10px">By using this Site, you acknowledge that we use analytics and telemetry tools to measure traffic, diagnose issues, and understand visitor interactions:</p>
+    <p style="margin-bottom:10px">With your consent only, we use analytics and telemetry tools to measure traffic, diagnose issues, and understand visitor interactions. They are off until you click Accept on the analytics banner, and you can change your choice at any time via <a href="#" data-consent-settings>Cookie settings</a>:</p>
     <ul style="margin:0">
       <li><strong>Microsoft Clarity:</strong> We use Microsoft Clarity to capture behavioral metrics, heatmaps, and session replay through first- and third-party cookies and similar tracking technologies to optimize Site usability and performance. Microsoft&rsquo;s processing is governed by the <a href="https://privacy.microsoft.com/en-us/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft Privacy Statement</a>.</li>
       <li><strong>Google Analytics:</strong> We use Google Analytics to measure aggregate traffic, scroll depth, and navigation events.</li>
@@ -108,6 +94,7 @@ footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--border);displ
       <a href="/">Home</a>
       <a href="/blog/">Blogs</a>
       <a href="/privacy/">Privacy Policy</a>
+      <a href="#" data-consent-settings>Cookie settings</a>
     </div>
   </footer>
 </div>

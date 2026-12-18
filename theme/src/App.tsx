@@ -186,7 +186,7 @@ export default function App() {
           <div className="chips">{SKILLS.map(s => <span key={s}>{s}</span>)}</div>
           <Actions />
           <p className="legal">
-            <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a>
+            <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a> · <a href="#" data-consent-settings>Cookie settings</a>
           </p>
         </div>
       </footer>
