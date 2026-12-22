@@ -92,6 +92,7 @@ const PRODUCTS = [
 
 const Actions = () => (
   <div className="actions">
+    <Button label="Book a 30-min intro call" variant="primary" size="lg" href="https://calendly.com/therahulpahuja/30min" target="_blank" rel="noopener noreferrer" />
     <Button label="Download resume" variant="primary" size="lg" href="/public/rahul_pahuja_resume.pdf" />
     <Button label="Email me" variant="secondary" size="lg" href="mailto:therahulpahuja@gmail.com" />
     <Button label="LinkedIn" variant="secondary" size="lg" href="https://linkedin.com/in/therahulpahuja" />
