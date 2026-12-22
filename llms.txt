@@ -37,7 +37,19 @@ Rahul Pahuja architects mobile security and high-concurrency client infrastructu
 
 ## Training
 
-Ran a Google-affiliated Android bootcamp in partnership with LTIMindtree: 41 engineers trained, 100% placed. Full curriculum from fundamentals through production-grade development.
+I deliver corporate training, live-online and onsite, in:
+
+- Application Security: OWASP Top 10, OWASP Mobile Top 10, secure coding for Android/iOS and web APIs. Delivered OWASP Web Application Security sessions through Koenig as a freelance trainer.
+- Android: Kotlin, Jetpack Compose, architecture (Clean Architecture, MVI/MVVM), performance and security hardening.
+- iOS: Swift, SwiftUI, Combine, Secure Enclave and biometric authentication.
+- Backend Engineering: Java with SQL — API design, data modelling, and production backend fundamentals.
+- C#.NET: C# and .NET with SQL Server.
+
+Freelance training delivered for Koenig, Alchemy and Bitnest.
+
+Teaching proof: ran a Google-affiliated Android bootcamp in partnership with LTIMindtree — 41 engineers trained, 100% placed, full curriculum from fundamentals through production-grade development. 11+ years across Idira by Palo Alto Networks (formerly CyberArk), Conviva, Bankwest (Commonwealth Bank of Australia) and Wipro; M.Tech, BITS Pilani.
+
+For trainer empanelment, commercials or a sample session outline: therahulpahuja@gmail.com
 
 ## Skills
 
@@ -46,6 +58,8 @@ Ran a Google-affiliated Android bootcamp in partnership with LTIMindtree: 41 eng
 - Performance & Benchmarking: P50/P95/P99 Tail-Latency Profiling, Preferences vs. Proto DataStore, Cold-Start Optimization, Memory Leak / OOM Profiling, ExoPlayer, AVFoundation
 - Cloud, Infrastructure & Payments: Cloudflare R2, Razorpay, S3-Compatible Object Storage, CI/CD (Fastlane, GitHub Actions, TeamCity), Docker
 - Additional: Java, Objective-C, UIKit, Android SDK, iOS SDK, React Native, Flutter, Node.js, Python, Spring Boot, Firebase, REST APIs, Dependency Injection (Hilt, Dagger, Koin), Jenkins, CircleCI
+- Backend Engineering: Java, SQL, API design, data modelling
+- .NET: C#, .NET, SQL Server
 
 ## Apps and projects
 

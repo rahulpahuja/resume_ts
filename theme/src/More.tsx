@@ -47,11 +47,22 @@ export const Projects = () => (
   </section>
 );
 
+const TRAINING = [
+  ['Application Security', 'OWASP Top 10, OWASP Mobile Top 10, secure coding for Android/iOS and web APIs. Delivered OWASP Web Application Security sessions through Koenig as a freelance trainer.'],
+  ['Android', 'Kotlin, Jetpack Compose, architecture (Clean Architecture, MVI/MVVM), performance and security hardening.'],
+  ['iOS', 'Swift, SwiftUI, Combine, Secure Enclave and biometric authentication.'],
+  ['Backend Engineering', 'Java with SQL — API design, data modelling, and production backend fundamentals.'],
+  ['C#.NET', 'C# and .NET with SQL Server.'],
+];
+
 export const Teaching = () => (
   <section className="wrap" id="training">
-    <h2>Teaching</h2>
-    <p className="note"><strong>{C.training_count}</strong> {C.training_sub}. {C.training_body}</p>
-    <div className="why four">{[['Android Fundamentals', 'Core SDK, architecture components, lifecycle management'], ['Kotlin & Coroutines', 'Modern language features, Flow API, structured concurrency'], ['Jetpack & Security', 'Compose, Room, DataStore, encryption, biometric flows'], ['Production Capstone', 'Google-approved applications and industry portfolio review']].map(([h, p], i) => <article key={h}><span>0{i + 1}</span><h4>{h}</h4><p>{p}</p></article>)}</div>
+    <h2>Training</h2>
+    <p className="note">I deliver corporate training, live-online and onsite, in:</p>
+    <div className="why">{TRAINING.map(([h, p]) => <article key={h}><h4>{h}</h4><p>{p}</p></article>)}</div>
+    <p className="note">Freelance training delivered for Koenig, Alchemy and Bitnest.</p>
+    <p className="note"><strong>Teaching proof:</strong> ran a Google-affiliated Android bootcamp in partnership with LTIMindtree — 41 engineers trained, 100% placed, full curriculum from fundamentals through production-grade development. 11+ years across Idira by Palo Alto Networks (formerly CyberArk), Conviva, Bankwest (Commonwealth Bank of Australia) and Wipro; M.Tech, BITS Pilani.</p>
+    <p className="note">For trainer empanelment, commercials or a sample session outline: <a href="mailto:therahulpahuja@gmail.com">therahulpahuja@gmail.com</a></p>
   </section>
 );
 

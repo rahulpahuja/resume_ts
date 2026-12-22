@@ -16,6 +16,7 @@ const LOGOS = [
   ['Wipro', 'wipro.png'], ['Chevron', 'chevron.png'], ['ELCITA', 'elcita.png'],
   ['Mahindra First Choice Wheels', 'mahindra-first-choice-wheels.png'], ['Shell', 'shell.png'],
   ['Coforge', 'coforge.png'], ['LTIMindtree', 'ltimindtree.png'],
+  ['BPCL', 'bpcl.svg'], ['Koenig', 'koenig.png'],
 ];
 
 

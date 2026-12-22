@@ -183,6 +183,17 @@ export const SKILLS = {
   "Dependency Injection (Hilt, Dagger, Koin)",
   "Jenkins",
   "CircleCI"
+ ],
+ "Backend Engineering": [
+  "Java",
+  "SQL",
+  "API design",
+  "data modelling"
+ ],
+ ".NET": [
+  "C#",
+  ".NET",
+  "SQL Server"
  ]
 };
 export const C = {
@@ -244,9 +255,6 @@ export const C = {
    "b": "Modeled system topologies across Context, Container, Component, and Code levels, driving STRIDE threat modeling and SSDLC compliance across mobile, backend, and security teams."
   }
  ],
- "training_count": "41",
- "training_sub": "Engineers trained, 100% placed",
- "training_body": "Ran a Google-affiliated Android bootcamp in partnership with LTIMindtree. Full curriculum from fundamentals through production-grade development. Every graduate placed in industry.",
  "music_bio": "Outside of systems architecture, I produce and DJ as Rellow, blending house, deep house, and ambient electronics. The same attention to structure and flow I bring to software, applied to sound.",
  "about_p1": "I'm a Staff / Principal Mobile Systems Architect who works on problems that require deep context: the kind where understanding the threat model, the hardware limitations, and the business constraints all at once is what separates a good solution from one that will cause an incident in 18 months.",
  "about_p2": "I hold an M.Tech from BITS Pilani and have worked across Hyderabad, Bengaluru, and remotely for organizations from Wipro and Conviva through to CBA's Bankwest and Idira by Palo Alto Networks (formerly CyberArk). I write about what I build: security architecture, SDK design, mobile platform decisions.",
