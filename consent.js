@@ -100,7 +100,7 @@
       'background:#111;color:#f2f2f2;border:1px solid #333;border-radius:12px;padding:16px 18px;' +
       'font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.4)';
     var p = document.createElement('p');
-    p.style.cssText = 'margin:0 0 12px';
+    p.style.cssText = 'margin:0 0 12px;color:inherit';
     p.appendChild(document.createTextNode('May I use analytics (Google Analytics and Microsoft Clarity, including session replay) to understand how this site is used? Nothing loads unless you accept. '));
     var a = document.createElement('a');
     a.href = '/privacy/';

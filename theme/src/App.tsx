@@ -103,7 +103,7 @@ export default function App() {
   return (
     <main>
       <nav className="nav"><div className="wrap"><b>Rahul Pahuja</b>
-        <a href="#feature">Spotlight</a><a href="#lab">Products</a><a href="#ai">AI &amp; Training</a><a href="#work">Career</a><a href="#blogs">Blogs</a><a href="#about">About</a><a href="#contact">Contact</a>
+        <a href="/services/">Services</a><a href="#feature">Spotlight</a><a href="#lab">Products</a><a href="#ai">AI &amp; Training</a><a href="#work">Career</a><a href="#blogs">Blogs</a><a href="#about">About</a><a href="#contact">Contact</a>
         <a href="https://linkedin.com/in/therahulpahuja">LinkedIn</a><a href="https://github.com/rahulpahuja">GitHub</a>
         <a className="resume" href="/public/rahul_pahuja_resume.pdf">Resume</a></div></nav>
       <header className="hero" id="hero">
