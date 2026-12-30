@@ -91,7 +91,6 @@ export const TIMELINE = [
   "bullets": [
    "32% crash-rate reduction and 40% faster dashboard loads via Kotlin modernization and SDK profiling.",
    "Developed the Intellicus Mobile SDK, bringing embedded analytics and BI reporting to Android.",
-   "Integrated on-premise and cloud data sources for enterprise customers including Chevron and Shell.",
    "Added Firebase Crashlytics observability, JUnit testing and modularization standards across legacy codebases."
   ],
   "links": [
