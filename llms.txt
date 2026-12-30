@@ -1,15 +1,15 @@
 # Rahul Pahuja
 
-> Staff / Principal Mobile Systems Architect: enterprise mobile security, hardware-backed cryptography, multi-million dollar scale. Architect of TeeSDK at Idira by Palo Alto Networks (formerly CyberArk). 11+ years across Palo Alto Networks, Bankwest, Conviva, Chevron and Mahindra First Choice Wheels. Based in Indore, India; open to Staff / Principal roles (Bangalore, Hyderabad or remote).
+> Staff Software Engineer specializing in mobile app security, app shielding and runtime protection across Android and iOS. Built Secured Storage at Idira by Palo Alto Networks (formerly CyberArk). 12+ years across Palo Alto Networks, Bankwest, Conviva, Chevron and Mahindra First Choice Wheels. Based in Indore, India; open to Staff / Lead mobile roles and relocation.
 
-Rahul Pahuja architects mobile security and high-concurrency client infrastructure. Metrics on this site are as reported by Rahul in his resume and portfolio. The full profile is in [llms-full.txt](https://www.therahulpahuja.com/llms-full.txt).
+Rahul Pahuja builds and secures Android and iOS apps. Metrics on this site are as reported by Rahul in his resume and portfolio. The full profile is in [llms-full.txt](https://www.therahulpahuja.com/llms-full.txt).
 
 ## Key facts
 
-- Role: Staff / Principal Mobile Systems Architect. Most recent employer: Idira by Palo Alto Networks (formerly CyberArk), Staff Software Engineer - Mobile Architecture, Nov 2024 – Dec 2025.
-- Signature work: TeeSDK, a zero-trust encrypted storage foundation on Android Keystore and iOS Secure Enclave, tied to $240M in commercial contract value across 1M+ active enterprise seats.
-- Other scale: 12B+ events/min on Conviva Android/iOS sensors; 1M+ daily users on Bankwest (Commonwealth Bank of Australia) digital banking; 2,500 DAU on Commerce by Mobile1x e-commerce architecture.
-- Now: Principal Mobile Systems Architect of an Independent Systems Advisory & Engineering Lab (Mobile1x), Dec 2025 – Present.
+- Role: Staff Software Engineer, Mobile Security. Most recent employer: Idira by Palo Alto Networks (formerly CyberArk), Staff Software Engineer - Mobile Architecture, Nov 2024 – Dec 2025.
+- Signature work: Secured Storage on Android, protecting data at rest for 1.5M users (AES-256, NIST FIPS 140-2, Android Keystore + StrongBox); the base for an offline feature tied to $240M in contracts across 1M+ seats.
+- Other scale: 12B+ metric computations/min on Conviva Android and Android TV sensors; Bankwest (Commonwealth Bank of Australia) mobile banking app with 3.8M users; approx. 4,000 users (1,500–2,000 daily) on Commerce by Mobile1x.
+- Now: Mobile Security & Architecture Consultant, Mobile1x (Independent Consulting), Dec 2025 – Present.
 - Contact: therahulpahuja@gmail.com, +91 88190 91000.
 
 ## Portfolio
@@ -22,25 +22,25 @@ Rahul Pahuja architects mobile security and high-concurrency client infrastructu
 
 ## Core impact
 
-- $240M+ commercial contract pipeline unlocked by the hardware-backed secure storage and offline baseline at Palo Alto Networks.
-- 12B+ events/min processed via Conviva Android/iOS sensors (ExoPlayer, Brightcove).
-- 1M+ DAU: enterprise identities secured at Palo Alto Networks and daily banking users on Bankwest (CBA).
-- 2.5K DAU sustained on a full-stack e-commerce architecture with zero-egress Cloudflare R2 caching.
+- $240M in contracts across 1M+ seats tied to the offline feature built on Secured Storage at Idira by Palo Alto Networks.
+- 12B+ metric computations/min powered by Conviva ExoPlayer sensor integration on Android and Android TV.
+- 5M+ users impacted: Bankwest mobile banking (3.8M) and Idira Identity (1.5M).
+- Approx. 4,000 e-commerce users on Commerce by Mobile1x, averaging 1,500–2,000 daily over 6 months.
 
 ## Career
 
-- **Independent Systems Advisory & Engineering Lab (Mobile1x)**: Principal Mobile Systems Architect (Dec 2025 – Present). DeDup, Notes, Commerce by Mobile1x, Smart Form Engine.
-- **Idira by Palo Alto Networks (formerly CyberArk)**: Staff Software Engineer - Mobile Architecture (Nov 2024 – Dec 2025). TeeSDK on Android Keystore and iOS Secure Enclave; $240M in commercial contract value across 1M+ enterprise seats; hardware-enforced biometric tampering detection (Keystore CryptoObjects); DexGuard binary hardening; company-wide Preferences vs. Proto DataStore ADR from P50/P95/P99 benchmarks; 28% cold-start latency reduction; C4 modeling, STRIDE threat modeling and SSDLC. iOS: https://apps.apple.com/in/app/idira-identity/id499910663; Android: https://play.google.com/store/apps/details?id=com.centrify.mdm.samsung&hl=en_IN
-- **Coforge (Contract, Bankwest / Commonwealth Bank of Australia)**: Technical Lead, Android & iOS (Mar 2024 – Nov 2024). Zero production rollbacks across digital banking features serving 1M+ daily users; 35% reduction in password-reset failures. Bankwest iOS: https://apps.apple.com/au/app/bankwest/id419259235; Android: https://play.google.com/store/apps/details?id=au.com.bankwest.mobile&hl=en_IN
-- **Conviva**: Senior Engineer, Android Sensors (May 2022 – Sep 2023). 12B+ metric computations/min; 45% reduction in playback issues via ExoPlayer and Brightcove integrations. Resolved CSAI/SSAI ad-tracking discrepancies; redesigned multithreading for clients including ShareChat.
+- **Mobile1x (Independent Consulting)**: Mobile Security & Architecture Consultant (Dec 2025 – Present). DeDup, Notes, Commerce by Mobile1x, Smart Form, Vajra SDK, Android hardening engagements.
+- **Idira by Palo Alto Networks (formerly CyberArk)**: Staff Software Engineer - Mobile Architecture (Nov 2024 – Dec 2025). Secured Storage for 1.5M users (AES-256, NIST FIPS 140-2, Android Keystore + StrongBox), the base for an offline feature tied to $240M in contracts across 1M+ seats; biometric tampering defense; DexGuard obfuscation beyond R8. Preferences vs. Proto DataStore ADR from P50/P95/P99 benchmarks; C4 modeling and DREAD threat modeling. iOS: https://apps.apple.com/in/app/idira-identity/id499910663; Android: https://play.google.com/store/apps/details?id=com.centrify.mdm.samsung&hl=en_IN
+- **Coforge (Contract, Bankwest / Commonwealth Bank of Australia)**: Technical Lead, Android & iOS (Mar 2024 – Nov 2024). Built the password reset flow within Self Service First for the Bankwest mobile banking app (3.8M users) and took its unit-test coverage from 0% to 60%; built term deposit redemption with currency conversion on iOS. Bankwest iOS: https://apps.apple.com/au/app/bankwest/id419259235; Android: https://play.google.com/store/apps/details?id=au.com.bankwest.mobile&hl=en_IN
+- **Conviva**: Senior Engineer, Android & Android TV Sensors SDK (May 2022 – Sep 2023). 12B+ metric computations/min; 45% reduction in playback issues via ExoPlayer and Brightcove integrations. Resolved CSAI/SSAI ad-tracking discrepancies; redesigned multithreading for clients including ShareChat.
 - **Intellicus Technologies**: Senior Software Engineer, Mobile SDK (Dec 2019 – Apr 2022). 32% crash-rate reduction and 40% faster dashboard loads via Kotlin modernization and SDK profiling. https://play.google.com/store/apps/details?id=com.intellicus.android&hl=en_IN Added Firebase Crashlytics observability, JUnit testing and modularization standards.
-- **Wipro Limited**: Unified Mobile App Developer (Aug 2014 – Dec 2019). Chevron Lubricant Track & Trace (iOS: https://apps.apple.com/in/app/lubricant-trackandtrace/id1534588269); ELCITA Citizen for ELCITA Bengaluru (iOS: https://apps.apple.com/in/app/elcita-citizen/id1473400141); Mahindra First Choice Wheels AutoInsights connected-vehicle telematics (https://www.wipro.com/insurance/solutions/connected-automobiles/). Automated SSIS data migration interfaces, cutting migration times by 95%.
+- **Wipro Limited**: Software Engineer to Senior Project Engineer (Aug 2014 – Dec 2019). Chevron Lubricant Track & Trace (iOS: https://apps.apple.com/in/app/lubricant-trackandtrace/id1534588269); ELCITA Citizen for ELCITA Bengaluru (iOS: https://apps.apple.com/in/app/elcita-citizen/id1473400141); Mahindra First Choice Wheels AutoInsights connected-vehicle telematics (https://www.wipro.com/insurance/solutions/connected-automobiles/). Automated SSIS data migration interfaces, cutting migration time by over 95%.
 
 ## Training
 
 I deliver corporate training, live-online and onsite, in:
 
-- Application Security: OWASP Top 10, OWASP Mobile Top 10, secure coding for Android/iOS and web APIs. Delivered OWASP Web Application Security sessions through Koenig as a freelance trainer.
+- Application Security: OWASP Top 10, OWASP Mobile Top 10, secure coding for Android/iOS and web APIs. Delivered a 10-day program for approx. 20 personnel at Bharat Petroleum Corporation Limited (BPCL), and OWASP Web Application Security sessions through Koenig as a freelance trainer.
 - Android: Kotlin, Jetpack Compose, architecture (Clean Architecture, MVI/MVVM), performance and security hardening.
 - iOS: Swift, SwiftUI, Combine, Secure Enclave and biometric authentication.
 - Backend Engineering: Java with SQL — API design, data modelling, and production backend fundamentals.
@@ -48,13 +48,13 @@ I deliver corporate training, live-online and onsite, in:
 
 Freelance training delivered for Koenig, Alchemy and Bitnest.
 
-Teaching proof: ran a Google-affiliated Android bootcamp in partnership with LTIMindtree — 41 engineers trained, 100% placed, full curriculum from fundamentals through production-grade development. 11+ years across Idira by Palo Alto Networks (formerly CyberArk), Conviva, Bankwest (Commonwealth Bank of Australia) and Wipro; M.Tech, BITS Pilani.
+Teaching proof: designed the curriculum and trained 41 engineers (Java, Kotlin) in an Android bootcamp for a Google client project with LTIMindtree. AI fundamentals cohorts with Skilldify: approx. 100+ learners so far across 5 batches. 12+ years across Idira by Palo Alto Networks (formerly CyberArk), Conviva, Bankwest (Commonwealth Bank of Australia) and Wipro; M.Tech, BITS Pilani.
 
 For trainer empanelment, commercials or a sample session outline: therahulpahuja@gmail.com
 
 ## Skills
 
-- Mobile Security & Cryptography: Android Keystore, iOS Secure Enclave, Biometric CryptoObject, DexGuard, STRIDE Threat Modeling, OWASP Mobile Top 10, SSDLC, Zero-Trust Architecture, Snyk
+- Mobile Security & Cryptography: Android Keystore, iOS Secure Enclave, Biometric CryptoObject, DexGuard, ProGuard/R8, RASP, Play Integrity, JADX, apktool, Threat Modeling (DREAD, STRIDE, PASTA), OWASP ASVS, MASVS, OWASP Mobile Top 10, SSDLC, Zero-Trust Architecture, Snyk
 - Client Architecture & Platforms: Kotlin, Swift, Jetpack Compose, SwiftUI, Coroutines & Flow, Combine, Clean Architecture, MVI, MVVM, Modularization, C4 Architecture Modeling, ADRs
 - Performance & Benchmarking: P50/P95/P99 Tail-Latency Profiling, Preferences vs. Proto DataStore, Cold-Start Optimization, Memory Leak / OOM Profiling, ExoPlayer, AVFoundation
 - Cloud, Infrastructure & Payments: Cloudflare R2, Razorpay, S3-Compatible Object Storage, CI/CD (Fastlane, GitHub Actions, TeamCity), Docker
@@ -92,5 +92,5 @@ For trainer empanelment, commercials or a sample session outline: therahulpahuja
 ## Optional
 
 - [Sitemap](https://www.therahulpahuja.com/sitemap.xml)
-- [Mobile1x](https://mobile1x.com): the independent systems advisory and engineering lab.
+- [Mobile1x](https://mobile1x.com): independent mobile security and architecture consulting.
 - Personal & creative pursuits: produces and DJs electronic music as Rellow (house, deep house, ambient).

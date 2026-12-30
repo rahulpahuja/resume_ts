@@ -26,16 +26,16 @@ export const Spotlight = () => (
       <p className="sub">{C.feature_sub}</p>
       <p className="sub">{C.feature_desc}</p>
       <Links items={[['Idira Identity: iOS App Store', 'https://apps.apple.com/in/app/idira-identity/id499910663'], ['Google Play Store', 'https://play.google.com/store/apps/details?id=com.centrify.mdm.samsung&hl=en_IN']]} />
-      <p className="sub">Platforms: Android, iOS. Primitives: Android Keystore, iOS Secure Enclave, Biometric CryptoObject. Scope: Architecture, ADRs, Threat Modeling.</p>
+      <p className="sub">Platform: Android. Primitives: Android Keystore, StrongBox, Biometric CryptoObject. Scope: Architecture, ADRs, Threat Modeling.</p>
       <div className="decisions">{C.feature_decisions.map((d: any) => <article key={d.h}><h4>{d.h}</h4><p>{d.b}</p></article>)}</div>
-      <Tags items={['Android Keystore', 'iOS Secure Enclave', 'Biometric CryptoObject', 'DexGuard', 'Frida-resistant', 'STRIDE', 'SSDLC', 'C4 Modeling', 'Preferences DataStore']} />
+      <Tags items={['Android Keystore', 'StrongBox', 'Biometric CryptoObject', 'AES-256', 'FIPS 140-2', 'DexGuard', 'DREAD', 'C4 Modeling', 'Preferences DataStore']} />
     </div>
   </section>
 );
 
 const PROJECTS = [
-  ['Commerce by Mobile1x', 'Scaled to and sustained 2,500 daily active users with zero-egress media caching. Razorpay, Cloudflare R2, carrier shipping APIs, OTP auth.', 'https://thea2zcollection.com'],
-  ['Smart Form Engine', 'Schema-driven dynamic JSON form engine decoupling UI rendering from schema definitions, cutting form-creation cycles by 50%.', ''],
+  ['Commerce by Mobile1x', 'Scaled to approx. 4,000 users, averaging 1,500–2,000 daily users over 6 months, with zero-egress asset delivery. Razorpay, Cloudflare R2, carrier shipping APIs, OTP auth.', 'https://thea2zcollection.com'],
+  ['Smart Form Engine', 'Schema-driven dynamic JSON form engine that generates forms from a prompt.', ''],
   ['AI Similarity', 'Maps Android and iOS APIs side by side, to translate concepts across both ecosystems.', 'https://www.aisimilarity.com'],
   ['CodeForumBlogs', 'Community platform for technical writing with real-time collaboration and code highlighting.', 'https://www.codeforumblogs.com'],
 ];
@@ -48,7 +48,7 @@ export const Projects = () => (
 );
 
 const TRAINING = [
-  ['Application Security', 'OWASP Top 10, OWASP Mobile Top 10, secure coding for Android/iOS and web APIs. Delivered OWASP Web Application Security sessions through Koenig as a freelance trainer.'],
+  ['Application Security', 'OWASP Top 10, OWASP Mobile Top 10, secure coding for Android/iOS and web APIs. Delivered a 10-day program for approx. 20 personnel at Bharat Petroleum Corporation Limited (BPCL), and OWASP Web Application Security sessions through Koenig as a freelance trainer.'],
   ['Android', 'Kotlin, Jetpack Compose, architecture (Clean Architecture, MVI/MVVM), performance and security hardening.'],
   ['iOS', 'Swift, SwiftUI, Combine, Secure Enclave and biometric authentication.'],
   ['Backend Engineering', 'Java with SQL — API design, data modelling, and production backend fundamentals.'],
@@ -61,7 +61,7 @@ export const Teaching = () => (
     <p className="note">I deliver corporate training, live-online and onsite, in:</p>
     <div className="why">{TRAINING.map(([h, p]) => <article key={h}><h4>{h}</h4><p>{p}</p></article>)}</div>
     <p className="note">Freelance training delivered for Koenig, Alchemy and Bitnest.</p>
-    <p className="note"><strong>Teaching proof:</strong> ran a Google-affiliated Android bootcamp in partnership with LTIMindtree — 41 engineers trained, 100% placed, full curriculum from fundamentals through production-grade development. 11+ years across Idira by Palo Alto Networks (formerly CyberArk), Conviva, Bankwest (Commonwealth Bank of Australia) and Wipro; M.Tech, BITS Pilani.</p>
+    <p className="note"><strong>Teaching proof:</strong> designed the curriculum and trained 41 engineers (Java, Kotlin) in an Android bootcamp for a Google client project with LTIMindtree. AI fundamentals cohorts with Skilldify: approx. 100+ learners so far across 5 batches. 12+ years across Idira by Palo Alto Networks (formerly CyberArk), Conviva, Bankwest (Commonwealth Bank of Australia) and Wipro; M.Tech, BITS Pilani.</p>
     <p className="note">For trainer empanelment, commercials or a sample session outline: <a href="mailto:therahulpahuja@gmail.com">therahulpahuja@gmail.com</a></p>
   </section>
 );
@@ -104,7 +104,7 @@ export const About = () => (
     <div className="why">
       <article><span>Education</span><h4>M.Tech, Computer Science</h4><p>BITS Pilani</p></article>
       <article><span>Based in</span><h4>Indore, India</h4><p>Open to roles worldwide</p></article>
-      <article><span>Currently</span><h4>Building Mobile1x</h4><p>Independent Systems Advisory and Engineering Lab</p></article>
+      <article><span>Currently</span><h4>Building Mobile1x</h4><p>Independent mobile security and architecture consulting</p></article>
     </div>
     <Links items={[['LinkedIn', 'https://www.linkedin.com/in/therahulpahuja/'], ['GitHub', 'https://github.com/rahulpahuja'], ['X', 'https://www.x.com/therahulpahuja'], ['Instagram', 'https://www.instagram.com/therahulpahuja'], ['YouTube', 'https://www.youtube.com/rahulpahuja1991'], ['Codementor', 'https://www.codementor.io/@rahulpahuja?refer=badge'], ['DeDup', 'https://dedup.space'], ['Mobile1x', 'https://mobile1x.com'], ['Call +91 8819091000', 'tel:+918819091000']]} />
   </section>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rahul Pahuja | 3D Portfolio</title>
-<meta name="description" content="Interactive 3D portfolio of Rahul Pahuja, Staff / Principal Mobile Systems Architect.">
+<meta name="description" content="Interactive 3D portfolio of Rahul Pahuja, Staff Software Engineer, Mobile Security.">
 <link rel="canonical" href="https://www.therahulpahuja.com/">
 <!-- Analytics (loads only after consent) -->
 <script src="/consent.js" data-ga="G-QS8D87DMKZ" data-clarity="zv29x798xz" data-ab="3d"></script>
@@ -122,10 +122,10 @@
   <section id="hero">
     <div class="panel">
       <div class="label">// Indore, India</div>
-      <h1>Rahul Pahuja<br>Staff / Principal<br><em>Mobile Systems Architect</em></h1>
-      <p class="tag">Enterprise Mobile Security • Hardware-Backed Cryptography • Multi-Million Dollar Scale</p>
-      <p class="lead">I architect the foundational security and high-concurrency client infrastructure that global enterprises build upon. 11+ years designing mission-critical mobile systems: from the zero-trust hardware-backed credential vault at Idira by Palo Alto Networks (formerly CyberArk), to real-time observability sensors processing 12B+ events/min at Conviva, to tier-1 digital banking at Bankwest (Commonwealth Bank of Australia), and enterprise supply chain and connected vehicle platforms for Chevron and Mahindra First Choice Wheels.</p>
-      <div class="status">🟢 Actively evaluating Staff / Principal Mobile Systems Architect roles (worldwide) • Open for Immediate Engagement</div>
+      <h1>Rahul Pahuja<br>Staff Software Engineer<br><em>Mobile Security</em></h1>
+      <p class="tag">Mobile App Security • App Shielding &amp; Runtime Protection • Android &amp; iOS</p>
+      <p class="lead">I build and secure mobile apps that enterprises and banks depend on. 12+ years across Android and iOS: from Secured Storage protecting data at rest for 1.5M users at Idira by Palo Alto Networks (formerly CyberArk), to player sensors powering 12B+ metric computations/min at Conviva, to mobile banking for Bankwest's 3.8M users (Commonwealth Bank of Australia), and enterprise supply chain and connected vehicle platforms for Chevron and Mahindra First Choice Wheels.</p>
+      <div class="status">🟢 Open to Staff / Lead mobile roles (open to relocation) • Available to join in 15 days</div>
       <div class="row">
         <a class="btn primary" href="/public/rahul_pahuja_resume.pdf" download>Download Staff Resume (PDF)</a>
         <a class="btn" href="mailto:therahulpahuja@gmail.com">Get In Touch / Contact</a>
@@ -139,10 +139,10 @@
       <div class="label">02 / Core impact at scale</div>
       <h2>Numbers that <em>moved</em> the business</h2>
       <div class="stats">
-        <div class="stat"><b>$240M+</b><i>Contract pipeline unlocked</i><span>Commercial contract pipeline unlocked by architecting the hardware-backed secure storage and offline feature baseline at Palo Alto Networks.</span></div>
-        <div class="stat"><b>12B+</b><i>Events / min</i><span>Events/min processed via Conviva Android/iOS sensors across ExoPlayer and Brightcove streaming pipelines.</span></div>
-        <div class="stat"><b>1M+</b><i>DAU</i><span>Enterprise identities secured at Palo Alto Networks and daily banking users on Bankwest (CBA).</span></div>
-        <div class="stat"><b>2.5K</b><i>DAU</i><span>Daily active users sustained on full-stack client e-commerce architecture with zero-egress Cloudflare R2 caching.</span></div>
+        <div class="stat"><b>$240M</b><i>Contracts tied to the offline feature</i><span>Enterprise contracts across 1M+ seats tied to the offline feature built on Secured Storage at Idira by Palo Alto Networks.</span></div>
+        <div class="stat"><b>12B+</b><i>Metric computations / min</i><span>Powered by Conviva ExoPlayer sensor integration on Android and Android TV.</span></div>
+        <div class="stat"><b>5M+</b><i>Users impacted</i><span>Bankwest mobile banking (3.8M) and Idira Identity (1.5M).</span></div>
+        <div class="stat"><b>4K</b><i>E-commerce users</i><span>Approx. 4,000 users on Commerce by Mobile1x, averaging 1,500–2,000 daily over 6 months, with zero-egress Cloudflare R2 asset delivery.</span></div>
       </div>
     </div>
   </section>
@@ -157,12 +157,12 @@
         <a class="btn ext" href="https://play.google.com/store/apps/details?id=com.centrify.mdm.samsung&amp;hl=en_IN" target="_blank" rel="noopener noreferrer">Google Play Store <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only">(opens in new tab)</span></a>
       </div>
       <div class="decisions">
-        <div class="decision"><h3>$240M Commercial Contract Impact</h3><p>Architected TeeSDK, a zero-trust encrypted storage foundation on Android Keystore and iOS Secure Enclave, establishing the offline baseline to unlock $240M in commercial contract value across 1M+ active enterprise seats.</p></div>
-        <div class="decision"><h3>Hardware-Enforced Biometric Defense</h3><p>Engineered cryptographic biometric tampering detection using Keystore CryptoObjects; closed zero-day memory-hooking and runtime Frida bypass vectors across the enterprise mobile attack surface.</p></div>
-        <div class="decision"><h3>Binary Hardening, Zero Performance Penalty</h3><p>Replaced baseline R8/ProGuard with customized DexGuard rulesets (control-flow virtualization, string encryption) and profiled class-loading paths to safeguard cold-start SLA budgets.</p></div>
+        <div class="decision"><h3>$240M Offline Feature</h3><p>Built Secured Storage, the base for the enterprise offline feature tied to $240M in contracts across 1M+ seats. It protects data at rest for 1.5M users with AES-256 and a NIST FIPS 140-2 compliant, TEE-backed key (Android Keystore + StrongBox).</p></div>
+        <div class="decision"><h3>Biometric Tampering Defense</h3><p>Architected the fallback to the app PIN when biometric tampering is detected (new enrollment or Keystore key invalidation), and designed key lifecycle handling so keys are invalidated and managed on logout.</p></div>
+        <div class="decision"><h3>DexGuard Obfuscation Beyond R8</h3><p>Added a custom DexGuard layer with string, class and logic encryption plus reflection. Verified in JADX-GUI that strings, classes and business logic were no longer readable; tested crash-free.</p></div>
         <div class="decision"><h3>Storage Architecture ADR (P50/P95/P99)</h3><p>Benchmarked tail latencies comparing Preferences DataStore vs. Proto DataStore; authored the company-wide ADR standardizing Preferences DataStore for atomic, non-blocking asynchronous I/O.</p></div>
-        <div class="decision"><h3>28% Latency Reduction</h3><p>Optimized TeeSDK cryptographic and I/O execution paths using multi-layer caching with DataStore, cutting cold-start initialization latency by 28%.</p></div>
-        <div class="decision"><h3>C4 Architecture Modeling</h3><p>Modeled system topologies across Context, Container, Component, and Code levels, driving STRIDE threat modeling and SSDLC compliance across mobile, backend, and security teams.</p></div>
+        <div class="decision"><h3>RASP Compatibility</h3><p>Worked closely with the teammate who integrated DexGuard RASP into the app, keeping the obfuscation layer and keep-rules compatible with its anti-debugging, hooking and tamper checks.</p></div>
+        <div class="decision"><h3>Threat Modeling, C4 and ADRs</h3><p>Ran DREAD-based threat modeling, mapped mobile security topologies across Context, Container, Component and Code levels, and authored foundational ADRs across mobile, backend and security teams.</p></div>
       </div>
     </div>
   </section>
@@ -170,12 +170,12 @@
   <section id="lab" class="right">
     <div class="panel wide">
       <div class="label">04 / Mobile1x</div>
-      <h2>Independent Systems Advisory &amp; <em>Engineering Lab</em></h2>
-      <p class="tag">Principal Mobile Systems Architect | Dec 2025 – Present</p>
+      <h2>Independent <em>Consulting</em></h2>
+      <p class="tag">Mobile Security &amp; Architecture Consultant | Dec 2025 – Present</p>
       <div class="apps">
         <div class="app">
           <h3>DeDup</h3><div class="sub">On-device duplicate media cleaner</div>
-          <p>Privacy-first: scanning and duplicate detection run on-device and your files are never uploaded. 700+ combined Android and iOS users. Kotlin, Jetpack Compose, On-Device ML, MediaStore, Coroutines Flow.</p>
+          <p>Privacy-first: scanning and duplicate detection run on-device and your files are never uploaded. 777 users across 70+ countries. Kotlin, Jetpack Compose, On-Device ML, MediaStore, Coroutines Flow.</p>
           <div class="row">
             <a class="btn ext" href="https://play.google.com/store/apps/details?id=com.rp.dedup" target="_blank" rel="noopener noreferrer">Google Play <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only">(opens in new tab)</span></a>
             <a class="btn ext" href="https://apps.apple.com/us/app/dedup-ai-photo-cleaner/id6814824281" target="_blank" rel="noopener noreferrer">App Store <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only">(opens in new tab)</span></a>
@@ -191,12 +191,12 @@
         </div>
         <div class="app">
           <h3>Commerce by Mobile1x</h3><div class="sub">Production e-commerce architecture</div>
-          <p>Sustained 2,500 DAU with zero-egress media caching. Razorpay, Cloudflare R2, automated carrier shipping APIs, resilient OTP auth.</p>
+          <p>Scaled to approx. 4,000 users, averaging 1,500–2,000 daily users over 6 months, with zero-egress asset delivery. Razorpay, Cloudflare R2, automated carrier shipping APIs, resilient OTP auth.</p>
           <div class="row"><a class="btn ext" href="https://thea2zcollection.com" target="_blank" rel="noopener noreferrer">Live solution <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg><span class="sr-only">(opens in new tab)</span></a></div>
         </div>
         <div class="app">
           <h3>Smart Form Engine</h3><div class="sub">Schema-driven dynamic forms</div>
-          <p>Dynamic JSON form engine decoupling UI rendering from schema definitions, cutting enterprise form-creation cycles by 50%.</p>
+          <p>Schema-driven JSON form engine that generates forms from a prompt.</p>
         </div>
       </div>
     </div>
@@ -207,12 +207,12 @@
       <div class="label">05 / Career</div>
       <h2>A linear <em>timeline</em></h2>
       <ol class="timeline">
-        <li><b>Principal Mobile Systems Architect <em>@ Independent Systems Advisory &amp; Engineering Lab (Mobile1x)</em></b><small>Dec 2025 – Present</small><p>DeDup, Notes, Commerce by Mobile1x and the Smart Form Engine.</p></li>
-        <li><b>Staff Software Engineer - Mobile Architecture <em>@ Idira by Palo Alto Networks (formerly CyberArk)</em></b><small>Nov 2024 – Dec 2025</small><p>TeeSDK on Android Keystore and iOS Secure Enclave; $240M in contract value across 1M+ seats; 28% cold-start latency reduction.</p></li>
-        <li><b>Technical Lead (Android &amp; iOS) <em>@ Coforge (Contract, Bankwest / Commonwealth Bank of Australia)</em></b><small>Mar 2024 – Nov 2024</small><p>Zero production rollbacks across features serving 1M+ daily users; 35% reduction in password-reset failures.</p></li>
-        <li><b>Senior Engineer (Android Sensors) <em>@ Conviva</em></b><small>May 2022 – Sep 2023</small><p>12B+ metric computations/min; 45% reduction in playback issues via ExoPlayer and Brightcove integrations.</p></li>
+        <li><b>Mobile Security &amp; Architecture Consultant <em>@ Mobile1x (Independent Consulting)</em></b><small>Dec 2025 – Present</small><p>DeDup, Notes, Commerce by Mobile1x and the Smart Form Engine.</p></li>
+        <li><b>Staff Software Engineer - Mobile Architecture <em>@ Idira by Palo Alto Networks (formerly CyberArk)</em></b><small>Nov 2024 – Dec 2025</small><p>Secured Storage for 1.5M users (AES-256, NIST FIPS 140-2, Android Keystore + StrongBox), the base for an offline feature tied to $240M in contracts across 1M+ seats; biometric tampering defense; DexGuard obfuscation beyond R8.</p></li>
+        <li><b>Technical Lead (Android &amp; iOS) <em>@ Coforge (Contract, Bankwest / Commonwealth Bank of Australia)</em></b><small>Mar 2024 – Nov 2024</small><p>Built the password reset flow within Self Service First for the Bankwest mobile banking app (3.8M users) and took its unit-test coverage from 0% to 60%; built term deposit redemption with currency conversion on iOS.</p></li>
+        <li><b>Senior Engineer (Android &amp; Android TV Sensors SDK) <em>@ Conviva</em></b><small>May 2022 – Sep 2023</small><p>12B+ metric computations/min; 45% reduction in playback issues via ExoPlayer and Brightcove integrations.</p></li>
         <li><b>Senior Software Engineer (Mobile SDK) <em>@ Intellicus Technologies</em></b><small>Dec 2019 – Apr 2022</small><p>32% crash-rate reduction and 40% faster dashboard loads via Kotlin modernization and SDK profiling.</p></li>
-        <li><b>Unified Mobile App Developer <em>@ Wipro Limited</em></b><small>Aug 2014 – Dec 2019</small><p>Chevron Lubricant Track &amp; Trace, ELCITA Citizen, and Mahindra First Choice Wheels connected-vehicle telematics.</p></li>
+        <li><b>Software Engineer to Senior Project Engineer <em>@ Wipro Limited</em></b><small>Aug 2014 – Dec 2019</small><p>Chevron Lubricant Track &amp; Trace, ELCITA Citizen, and Mahindra First Choice Wheels connected-vehicle telematics.</p></li>
       </ol>
     </div>
   </section>
@@ -222,7 +222,7 @@
       <div class="label">06 / Technical skills matrix</div>
       <h2>Built on <em>hardware-backed</em> trust</h2>
       <div class="skills">
-        <div><h3>Mobile Security &amp; Cryptography</h3><div class="pills"><span>Android Keystore</span><span>iOS Secure Enclave</span><span>Biometric CryptoObject</span><span>DexGuard</span><span>STRIDE Threat Modeling</span><span>OWASP Mobile Top 10</span><span>SSDLC</span><span>Zero-Trust Architecture</span><span>Snyk</span></div></div>
+        <div><h3>Mobile Security &amp; Cryptography</h3><div class="pills"><span>Android Keystore</span><span>iOS Secure Enclave</span><span>Biometric CryptoObject</span><span>DexGuard</span><span>RASP</span><span>Play Integrity</span><span>JADX &amp; apktool</span><span>Threat Modeling (DREAD, STRIDE, PASTA)</span><span>OWASP Mobile Top 10</span><span>SSDLC</span><span>Zero-Trust Architecture</span><span>Snyk</span></div></div>
         <div><h3>Client Architecture &amp; Platforms</h3><div class="pills"><span>Kotlin</span><span>Swift</span><span>Jetpack Compose</span><span>SwiftUI</span><span>Coroutines &amp; Flow</span><span>Combine</span><span>Clean Architecture</span><span>MVI</span><span>MVVM</span><span>Modularization</span><span>C4 Architecture Modeling</span><span>ADRs</span></div></div>
         <div><h3>Performance &amp; Benchmarking</h3><div class="pills"><span>P50/P95/P99 Tail-Latency Profiling</span><span>Preferences vs. Proto DataStore</span><span>Cold-Start Optimization</span><span>Memory Leak / OOM Profiling</span><span>ExoPlayer</span><span>AVFoundation</span></div></div>
         <div><h3>Cloud, Infrastructure &amp; Payments</h3><div class="pills"><span>Cloudflare R2</span><span>Razorpay</span><span>S3-Compatible Object Storage</span><span>CI/CD (Fastlane, GitHub Actions, TeamCity)</span><span>Docker</span></div></div>
@@ -238,7 +238,7 @@
 
 <footer>
   <span>© 2026 Rahul Pahuja</span>
-  <span>Staff / Principal Mobile Systems Architect · Indore</span>
+  <span>Staff Software Engineer, Mobile Security · Indore</span>
   <a href="https://www.codementor.io/@rahulpahuja?refer=badge" target="_blank" rel="noopener noreferrer"><img src="https://www.codementor.io/m-badges/rahulpahuja/find-me-on-cm-b.svg" alt="Codementor badge" width="97" height="36" loading="lazy"></a>
   <a href="/privacy/">Privacy Policy</a>
   <a href="/terms/">Terms of Use</a>
@@ -393,8 +393,8 @@ if (renderer) {
   const phones = [
     tex('/public/dedup-ss/dashboard-1.jpg'),
     tex('/public/notes-ss/home-1.jpg'),
-    panelTex(['Commerce by', 'Mobile1x'], 'Production e-commerce', ['2,500 DAU sustained', 'Razorpay payments', 'Cloudflare R2 caching', 'Carrier shipping APIs', 'Resilient OTP auth']),
-    panelTex(['Smart Form', 'Engine'], 'Schema-driven forms', ['JSON schema in', 'UI rendering out', '50% faster form', 'creation cycles']),
+    panelTex(['Commerce by', 'Mobile1x'], 'Production e-commerce', ['Approx. 4,000 users', 'Razorpay payments', 'Cloudflare R2 caching', 'Carrier shipping APIs', 'Resilient OTP auth']),
+    panelTex(['Smart Form', 'Engine'], 'Schema-driven forms', ['Prompt in', 'JSON schema', 'Rendered form out']),
   ].map((t, i) => {
     const w = 1.7, h = w * (952 / 440);
     const geo = new THREE.PlaneGeometry(w, h);

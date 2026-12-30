@@ -1,14 +1,16 @@
 export const TIMELINE = [
  {
-  "role": "Principal Mobile Systems Architect",
-  "co": "Independent Systems Advisory & Engineering Lab (Mobile1x)",
+  "role": "Mobile Security & Architecture Consultant",
+  "co": "Mobile1x (Independent Consulting)",
   "period": "Dec 2025 – Present",
-  "tag": "Systems Advisory",
+  "tag": "Security Consulting",
   "bullets": [
-   "DeDup: privacy-first, on-device duplicate media cleaner on Google Play and the App Store; 700+ combined Android and iOS users.",
+   "DeDup: privacy-first, on-device duplicate media cleaner on Google Play and the App Store; 777 users across 70+ countries on Android, iOS and web.",
    "Notes: Archive & Reflect, offline-first capture app in native Swift and Kotlin with a biometric vault, OCR and speech-to-text; 287 users across Android and iOS.",
-   "Commerce by Mobile1x: production e-commerce architecture (Razorpay, Cloudflare R2, carrier shipping APIs) sustained at 2,500 DAU.",
-   "Smart Form Engine: schema-driven JSON form engine that cut enterprise form-creation cycles by 50%."
+   "Commerce by Mobile1x: full-stack e-commerce (Razorpay, Cloudflare R2, carrier shipping APIs) scaled to approx. 4,000 users, averaging 1,500–2,000 daily over 6 months.",
+   "Smart Form: schema-driven JSON form engine that generates forms from a prompt.",
+   "Vajra SDK: building a Rust-based RASP SDK for Android, iOS and web from one core.",
+   "Android hardening engagements: APK audits with JADX and apktool, prioritized findings and DexGuard hardening configuration."
   ],
   "links": [
    {
@@ -31,10 +33,10 @@ export const TIMELINE = [
   "period": "Nov 2024 – Dec 2025",
   "tag": "Mobile Security",
   "bullets": [
-   "Architected TeeSDK (zero-trust encrypted storage on Android Keystore and iOS Secure Enclave), establishing the offline baseline that unlocked $240M in commercial contract value across 1M+ active enterprise seats.",
-   "Engineered hardware-enforced biometric tampering detection with Keystore CryptoObjects and hardened binaries with customized DexGuard rulesets without regressing cold-start budgets.",
-   "Authored the company-wide Preferences vs. Proto DataStore ADR from P50/P95/P99 benchmarks; multi-layer caching cut TeeSDK cold-start initialization latency by 28%.",
-   "Mapped mobile security topologies with C4 diagrams and authored foundational ADRs across mobile, backend and security teams."
+   "Built Secured Storage, the base for the enterprise offline feature tied to $240M in contracts across 1M+ seats; it protects data at rest for 1.5M users (AES-256, NIST FIPS 140-2, Android Keystore + StrongBox).",
+   "Architected the biometric tampering defense and a custom DexGuard layer (string, class and logic encryption) beyond R8, tested crash-free.",
+   "Authored the Preferences vs. Proto DataStore ADR from P50/P95/P99 benchmarks.",
+   "Led 2 engineers as Android team owner; mapped mobile security topologies with C4 diagrams and authored foundational ADRs across mobile, backend and security teams."
   ],
   "links": [
    {
@@ -53,9 +55,9 @@ export const TIMELINE = [
   "period": "Mar 2024 – Nov 2024",
   "tag": "Banking",
   "bullets": [
-   "Zero production rollbacks across digital banking features serving 1M+ daily users; 35% reduction in password-reset failures.",
-   "Architected self-service features: password reset, currency conversion, and account management across Android and iOS.",
-   "Established code coverage standards and CI test pipelines that reduced regression cycles significantly."
+   "Built the password reset flow within Self Service First (SSF) for the Bankwest mobile banking app (3.8M users).",
+   "Built term deposit redemption with currency conversion on iOS.",
+   "Took SSF unit-test coverage from 0% to 60% and groomed 2 testers into Android developers."
   ],
   "links": [
    {
@@ -69,7 +71,7 @@ export const TIMELINE = [
   ]
  },
  {
-  "role": "Senior Engineer (Android Sensors)",
+  "role": "Senior Engineer (Android & Android TV Sensors SDK)",
   "co": "Conviva",
   "period": "May 2022 – Sep 2023",
   "tag": "Observability",
@@ -100,15 +102,15 @@ export const TIMELINE = [
   ]
  },
  {
-  "role": "Unified Mobile App Developer",
+  "role": "Software Engineer to Senior Project Engineer",
   "co": "Wipro Limited",
   "period": "Aug 2014 – Dec 2019",
   "tag": "IoT, Supply Chain, Connected Cars",
   "bullets": [
    "Industrial Supply Chain (Chevron): Architected and delivered the native iOS Lubricant Track & Trace enterprise solution for industrial barcode tracking and supply chain verification.",
    "Smart Cities BU (ELCITA Bengaluru): Architected and shipped the ELCITA Citizen native iOS application for Electronic City municipal services, incident reporting, and civic infrastructure.",
-   "Connected Vehicles (Mahindra First Choice Wheels - AutoInsights): Engineered automotive telematics pipelines delivering \"Word of Car,\" \"Health of Car,\" and pioneering live location sharing ahead of mainstream platforms.",
-   "Automated SSIS data migration interfaces, cutting enterprise migration times by 95%."
+   "Connected Vehicles (Mahindra First Choice Wheels - AutoInsights): Engineered automotive telematics pipelines delivering \"Word of Car,\" \"Health of Car,\" and Live Location Sharing across Android and iOS.",
+   "Automated SSIS data migration interfaces, cutting each migration from 30 minutes to a few seconds (over 95% less time)."
   ],
   "links": [
    {
@@ -132,7 +134,13 @@ export const SKILLS = {
   "iOS Secure Enclave",
   "Biometric CryptoObject",
   "DexGuard",
-  "STRIDE Threat Modeling",
+  "ProGuard / R8",
+  "RASP",
+  "Play Integrity",
+  "JADX & apktool",
+  "AES-256 / FIPS 140-2",
+  "Threat Modeling (DREAD, STRIDE, PASTA)",
+  "OWASP ASVS & MASVS",
   "OWASP Mobile Top 10",
   "SSDLC",
   "Zero-Trust Architecture",
@@ -197,66 +205,66 @@ export const SKILLS = {
  ]
 };
 export const C = {
- "hero_headline": "Rahul Pahuja\nStaff / Principal\nMobile Systems Architect",
- "hero_tagline": "Enterprise Mobile Security • Hardware-Backed Cryptography • Multi-Million Dollar Scale",
- "hero_sub": "I architect the foundational security and high-concurrency client infrastructure that global enterprises build upon. 11+ years designing mission-critical mobile systems: from architecting the zero-trust hardware-backed credential vault at Idira by Palo Alto Networks (formerly CyberArk), to real-time observability sensors processing 12B+ events/min at Conviva, to tier-1 digital banking at Bankwest (Commonwealth Bank of Australia), and enterprise supply chain / connected vehicle platforms for Chevron and Mahindra First Choice Wheels.",
- "hero_status": "🟢 Actively evaluating Staff / Principal Mobile Systems Architect roles (Bangalore, Hyderabad, or Remote) • Open for Immediate Engagement",
+ "hero_headline": "Rahul Pahuja\nStaff Software Engineer\nMobile Security",
+ "hero_tagline": "Mobile App Security • App Shielding & Runtime Protection • Android & iOS",
+ "hero_sub": "I build and secure mobile apps that enterprises and banks depend on. 12+ years across Android and iOS: from Secured Storage protecting data at rest for 1.5M users at Idira by Palo Alto Networks (formerly CyberArk), to player sensors powering 12B+ metric computations/min at Conviva, to mobile banking for Bankwest's 3.8M users (Commonwealth Bank of Australia), and enterprise supply chain and connected vehicle platforms for Chevron and Mahindra First Choice Wheels.",
+ "hero_status": "🟢 Open to Staff / Lead mobile roles (open to relocation) • Available to join in 15 days",
  "hero_email": "therahulpahuja@gmail.com",
  "impact_stats": [
   {
-   "n": "$240M+",
-   "l": "Contract pipeline unlocked",
-   "d": "Commercial contract pipeline unlocked by architecting the hardware-backed secure storage and offline feature baseline at Palo Alto Networks."
+   "n": "$240M",
+   "l": "Contracts tied to the offline feature",
+   "d": "Enterprise contracts across 1M+ seats tied to the offline feature built on Secured Storage at Idira by Palo Alto Networks."
   },
   {
    "n": "12B+",
-   "l": "Events / min",
-   "d": "Events/min processed via Conviva Android/iOS sensors across ExoPlayer and Brightcove streaming pipelines."
+   "l": "Metric computations / min",
+   "d": "Powered by Conviva ExoPlayer sensor integration on Android and Android TV."
   },
   {
-   "n": "1M+",
-   "l": "DAU",
-   "d": "Enterprise identities secured at Palo Alto Networks & daily banking users on Bankwest (CBA)."
+   "n": "5M+",
+   "l": "Users impacted",
+   "d": "Bankwest mobile banking (3.8M) and Idira Identity (1.5M)."
   },
   {
-   "n": "2.5K",
-   "l": "DAU",
-   "d": "Daily active users sustained on full-stack client e-commerce architecture with zero-egress Cloudflare R2 caching."
+   "n": "4K",
+   "l": "E-commerce users",
+   "d": "Approx. 4,000 users on Commerce by Mobile1x, averaging 1,500–2,000 daily over 6 months, with zero-egress Cloudflare R2 asset delivery."
   }
  ],
  "impact_domain": "Four deep specialisms: mobile security & cryptography, client architecture, performance engineering, and cloud / payments infrastructure, proven across more than a decade of production systems.",
  "feature_title": "Idira by Palo Alto Networks",
  "feature_aside": "(formerly CyberArk)",
  "feature_sub": "Staff Software Engineer - Mobile Architecture | Nov 2024 – Dec 2025",
- "feature_desc": "Architected TeeSDK, the zero-trust, hardware-backed credential vault that secures 1M+ active enterprise seats on Android and iOS.",
+ "feature_desc": "Owned Android security end to end: Secured Storage for 1.5M users, DexGuard obfuscation beyond R8, and biometric tampering defense.",
  "feature_decisions": [
   {
-   "h": "$240M Commercial Contract Impact",
-   "b": "Architected TeeSDK, a zero-trust encrypted storage foundation on Android Keystore and iOS Secure Enclave, establishing the offline baseline to unlock $240M in commercial contract value across 1M+ active enterprise seats."
+   "h": "$240M Offline Feature",
+   "b": "Built Secured Storage, the base for the enterprise offline feature tied to $240M in contracts across 1M+ seats. It protects data at rest for 1.5M users with AES-256 and a NIST FIPS 140-2 compliant, TEE-backed key (Android Keystore + StrongBox)."
   },
   {
-   "h": "Hardware-Enforced Biometric Defense",
-   "b": "Engineered cryptographic biometric tampering detection using Keystore CryptoObjects; closed zero-day memory-hooking and runtime Frida bypass vectors across the enterprise mobile attack surface."
+   "h": "Biometric Tampering Defense",
+   "b": "Architected the fallback to the app PIN when biometric tampering is detected (new enrollment or Keystore key invalidation), and designed key lifecycle handling so keys are invalidated and managed on logout."
   },
   {
-   "h": "Binary Hardening with Zero Performance Penalty",
-   "b": "Replaced baseline R8/ProGuard with customized DexGuard rulesets (control-flow virtualization, string encryption) and profiled class-loading paths to safeguard cold-start SLA budgets."
+   "h": "DexGuard Obfuscation Beyond R8",
+   "b": "Added a custom DexGuard layer with string, class and logic encryption plus reflection. Verified in JADX-GUI that strings, classes and business logic were no longer readable; tested crash-free."
   },
   {
    "h": "Storage Architecture ADR (P50/P95/P99)",
    "b": "Benchmarked tail latencies comparing Preferences DataStore vs. Proto DataStore; authored the company-wide ADR standardizing Preferences DataStore to eliminate Protobuf serialization overhead while guaranteeing atomic, non-blocking asynchronous I/O."
   },
   {
-   "h": "28% Latency Reduction",
-   "b": "Optimized TeeSDK cryptographic and I/O execution paths using multi-layer caching with DataStore, cutting cold-start initialization latency by 28%."
+   "h": "RASP Compatibility",
+   "b": "Worked closely with the teammate who integrated DexGuard RASP into the app, keeping the obfuscation layer and keep-rules compatible with its anti-debugging, hooking and tamper checks."
   },
   {
-   "h": "C4 Architecture Modeling",
-   "b": "Modeled system topologies across Context, Container, Component, and Code levels, driving STRIDE threat modeling and SSDLC compliance across mobile, backend, and security teams."
+   "h": "Threat Modeling, C4 and ADRs",
+   "b": "Ran DREAD-based threat modeling, mapped mobile security topologies across Context, Container, Component and Code levels, and authored foundational ADRs across mobile, backend and security teams."
   }
  ],
  "music_bio": "Outside of systems architecture, I produce and DJ as Rellow, blending house, deep house, and ambient electronics. The same attention to structure and flow I bring to software, applied to sound.",
- "about_p1": "I'm a Staff / Principal Mobile Systems Architect who works on problems that require deep context: the kind where understanding the threat model, the hardware limitations, and the business constraints all at once is what separates a good solution from one that will cause an incident in 18 months.",
+ "about_p1": "I'm a Staff Software Engineer specializing in mobile security who works on problems that require deep context: the kind where understanding the threat model, the hardware limitations, and the business constraints all at once is what separates a good solution from one that will cause an incident in 18 months.",
  "about_p2": "I hold an M.Tech from BITS Pilani and have worked across Hyderabad, Bengaluru, and remotely for organizations from Wipro and Conviva through to CBA's Bankwest and Idira by Palo Alto Networks (formerly CyberArk). I write about what I build: security architecture, SDK design, mobile platform decisions.",
  "about_p3": "When I'm not writing Kotlin or Swift I'm in Ableton as DJ Rellow, and occasionally reading about the night sky."
 };

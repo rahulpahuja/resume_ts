@@ -4,10 +4,10 @@ import {Intro, Impact, Spotlight, Projects, Teaching, Blogs, About, Personal} fr
 import {TIMELINE} from './data.js';
 
 const METRICS = [
-  ['11+', 'Years in mobile', 'blue'],
-  ['$240M+', 'Contract pipeline unlocked, Palo Alto Networks', 'purple'],
-  ['12B+', 'Events per minute, Conviva', 'teal'],
-  ['1M+', 'Enterprise and banking users', 'orange'],
+  ['12+', 'Years of experience', 'blue'],
+  ['$240M', 'Contracts tied to the offline feature, Palo Alto Networks', 'purple'],
+  ['12B+', 'Metric computations per minute, Conviva', 'teal'],
+  ['5M+', 'Enterprise and banking users', 'orange'],
 ] as const;
 
 const LOGOS = [
@@ -24,15 +24,15 @@ const LOGOS = [
 const SKILLS = ['Kotlin', 'Swift', 'Jetpack Compose', 'SwiftUI', 'Android Keystore', 'Secure Enclave', 'SDK architecture', 'Clean Architecture', 'Threat modeling', 'C4 and ADRs', 'Performance profiling', 'CI/CD'];
 
 const WHY = [
-  ['Security architecture', 'Hardware-backed storage on Android Keystore and iOS Secure Enclave, plus threat modeling and ADRs.'],
-  ['Scale and performance', '12B+ metric computations per minute at Conviva. 28% faster TeeSDK cold start.'],
+  ['Security architecture', 'Hardware-backed storage on Android Keystore, DexGuard obfuscation, threat modeling and ADRs.'],
+  ['Scale and performance', '12B+ metric computations per minute at Conviva. Secured Storage for 1.5M users at Idira.'],
   ['Ships end to end', 'Own products live on Google Play and the App Store, from architecture to release.'],
 ];
 
 const PRODUCTS = [
  {
   "name": "DeDup",
-  "stat": "700+ users on Android and iOS",
+  "stat": "777 users across 70+ countries",
   "text": "Finds and removes duplicate media through local analysis. All scanning and duplicate detection run on-device; your files and their metadata are never uploaded.",
   "tech": "Kotlin, Jetpack Compose, On-Device ML, MediaStore, Coroutines Flow",
   "shots": [
@@ -110,10 +110,10 @@ export default function App() {
       <header className="hero" id="hero">
         <div className="wrap hero-grid">
           <div>
-            <p className="pill"><i /> Open to Staff / Principal roles, worldwide</p>
+            <p className="pill"><i /> Open to Staff / Lead roles, open to relocation</p>
             <p className="now">Currently building <a href="https://mobile1x.com">Mobile1x</a></p>
             <h1>Rahul Pahuja builds mobile systems <em>enterprises trust.</em></h1>
-            <p className="lead">Staff / Principal Mobile Systems Architect. Android and iOS, security, SDKs and scale.</p>
+            <p className="lead">Staff Software Engineer, Mobile Security. Android and iOS, app shielding, SDKs and scale.</p>
             <Actions />
           </div>
           <img className="photo" src="/public/profile.jpg" alt="Rahul Pahuja" />
@@ -151,7 +151,7 @@ export default function App() {
               <div className="shots">{p.shots.map((s, i) => <img key={s} src={s} alt={`${p.name} screenshot ${i + 1}`} loading="lazy" />)}</div>
             </article>
           ))}
-          <p className="also">Also: <a href="https://mobile1x.com">Mobile1x</a>, and Commerce by Mobile1x sustained at 2,500 daily active users.</p>
+          <p className="also">Also: <a href="https://mobile1x.com">Mobile1x</a>, and Commerce by Mobile1x scaled to approx. 4,000 users.</p>
         </div>
       </section>
 
@@ -162,8 +162,8 @@ export default function App() {
         <div className="why">
           <article><span>AI agents</span><h4>Agents for app reviews</h4></article>
           <article><span>Training</span><h4>Claude Code</h4></article>
-          <article><span>Training</span><h4><a href="https://skilldify.com/">Skilldify AI</a></h4></article>
-          <article><span>Training</span><h4>Android bootcamp, LTIMindtree</h4><p>Google-affiliated bootcamp: 41 engineers trained, 100% placed.</p></article>
+          <article><span>Training</span><h4><a href="https://skilldify.com/">Skilldify AI</a></h4><p>AI fundamentals: approx. 100+ learners so far across 5 batches.</p></article>
+          <article><span>Training</span><h4>Android bootcamp, LTIMindtree</h4><p>Google client project: designed the curriculum and trained 41 engineers.</p></article>
         </div>
       </section>
 
