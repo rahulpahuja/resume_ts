@@ -33,9 +33,10 @@
   .btn:hover{background:rgba(255,255,255,.1);border-color:rgba(148,170,210,.5);transform:translateY(-1px)}
   .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
   .btn.primary:hover{background:#2f6fe0}
-  .btn.game{background:#ffc800;border-color:#ffc800;color:#2b1608;box-shadow:0 0 0 3px rgba(255,200,0,.3)}
-  .btn.game:hover{background:#ffd640}
-  .btn.game img{display:block;border-radius:6px}
+  .btn.game{padding:9px 24px;font-size:19px;font-weight:700;background:linear-gradient(110deg,#ffc800 42%,#fff6c4 50%,#ffc800 58%) 100% 0/250% 100%;border-color:#ffc800;color:#2b1608;box-shadow:0 0 0 3px rgba(255,200,0,.3),0 0 24px rgba(255,180,0,.55);animation:game-shine 2.8s linear infinite}
+  @keyframes game-shine{0%,40%{background-position:100% 0}100%{background-position:0 0}}
+  @media (prefers-reduced-motion:reduce){.btn.game{animation:none}}
+  .btn.game img{display:block;border-radius:8px}
   .ext svg{width:.85em;height:.85em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
   nav.dots{position:fixed;right:clamp(10px,2vw,24px);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:12px}
@@ -132,7 +133,7 @@
       <div class="row">
         <a class="btn primary" href="/public/rahul_pahuja_resume.pdf" download>Download Staff Resume (PDF)</a>
         <a class="btn" href="mailto:therahulpahuja@gmail.com">Get In Touch / Contact</a>
-        <a class="btn game" href="/game/"><img src="/game/icon-192.png" alt="" width="24" height="24">Play Kati Patang</a>
+        <a class="btn game" href="/game/"><img src="/game/icon-192.png" alt="" width="32" height="32">Game</a>
       </div>
       <p class="contact"><a href="mailto:therahulpahuja@gmail.com">therahulpahuja@gmail.com</a> | <a href="tel:+918819091000">+91 8819091000</a></p>
     </div>
