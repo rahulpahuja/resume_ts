@@ -47,6 +47,8 @@ section[id],footer[id]{scroll-margin-top:64px}
 .nav a{color:#14132b;text-decoration:none;font-weight:600;font-size:14px}
 .nav a.resume{background:#4f35e8;color:#fff;padding:9px 18px;border-radius:99px}
 .hero .actions a:first-child{background:#4f35e8;color:#fff}
+.hero .actions a.game-btn,.cta .actions a.game-btn:not(:first-child){background:#ffc800;color:#2b1608;font-weight:700;box-shadow:0 0 0 3px rgba(255,200,0,.35)}
+.game-btn img{display:block;width:24px;height:24px;border-radius:6px}
 .metric{transition:transform .2s}.metric:hover{transform:translateY(-6px)}
 .why{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .why article{background:#fff;padding:30px;border-radius:24px;border:1px solid #14132b10}
