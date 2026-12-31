@@ -141,6 +141,8 @@ SOFTWARE.
   .ts { font-size: 18px; font-weight: 700; margin: 0 0 20px; text-shadow: 0 1px 6px #000; } #title label { font-weight: 700; display: block; margin-bottom: 6px; } #title .fld { margin-bottom: 4px; } #tErr { color: #ffb4a6; font-weight: 700; margin: 0 0 8px; min-height: 20px; font-size: 14px; }
   .blist { max-height: 46vh; overflow-y: auto; margin-bottom: 12px; touch-action: pan-y; } #eB { max-height: none; } .br { display: grid; grid-template-columns: 34px 1fr auto 58px; gap: 8px; align-items: center; min-height: 38px; padding: 0 8px; border-top: 1px solid rgba(255,255,255,.12); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; } .br span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .br span:nth-child(3) { font-size: 12px; font-weight: 500; color: #d8c3a5; } .br span:last-child { text-align: right; } .br.t1 span:first-child, .br.t2 span:first-child, .br.t3 span:first-child { color: var(--gold); font-size: 19px; } .br.me { background: var(--gold); color: var(--ink); border-radius: 5px; } .br.me span { color: var(--ink) !important; }
   .modes button:disabled { opacity: .62; cursor: default; } .gsec { grid-column: 1 / -1; font-weight: 800; color: #ffe08a; margin-top: 6px; } .sw { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; } .sw button { height: 44px; border-radius: 6px; border: 1.5px solid rgba(255,255,255,.25); } .sw .on { outline: 3px solid #fff; outline-offset: -5px; }
+  .zone { position: absolute; z-index: 4; pointer-events: none; bottom: calc(16px + var(--sb)); left: calc(14px + var(--sl)); font-size: 12px; line-height: 1.35; color: #fff; text-shadow: 0 1px 4px #000, 0 0 2px #000; opacity: .8; display: none; } .zone b { display: block; font-size: 19px; } #zr { left: auto; right: calc(14px + var(--sr)); text-align: right; } .zone.on b { color: var(--gold); } body.real .zone { display: block; }
+  body.real .pad, body.real #bGear, body.real #bSky, body.real .meters .m:nth-child(2), body.real #wind, body.real #cue { display: none !important; } body.real #tip { top: auto; bottom: calc(96px + var(--sb)); } body.real .meters { background: none; text-shadow: 0 1px 3px #000; } body.real .score { min-width: 118px; } body.real .score .n small { font-size: 12px; }
   .edge { position: absolute; top: 40%; left: 10px; z-index: 4; pointer-events: none; background: rgba(24, 17, 14, .82); border-radius: 4px; padding: 6px 11px; font-weight: 700; font-size: 14px; } .edge:empty { display: none; }
   #call { position: absolute; top: 25%; left: 50%; transform: translate(-50%, 8px) scale(.9); opacity: 0; z-index: 6; pointer-events: none; text-align: center;
     font-size: clamp(26px, 6vw, 50px); font-weight: 800; color: #fff; -webkit-text-stroke: 7px var(--terra-dark); paint-order: stroke fill; transition: opacity .18s, transform .18s; width: 94vw; line-height: 1.1; }
@@ -227,6 +229,7 @@ SOFTWARE.
     <button id="kheench2">Kheench</button>
   </div>
   <button class="ib hud" id="bFs" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button>
+  <div class="zone hud" id="zl"><b>Dheel</b>hold left side<br />tap to turn the other way</div><div class="zone hud" id="zr"><b>Kheench</b>hold right side</div>
   <div class="edge hud" id="edgel"></div><div class="edge hud" id="edger" style="left:auto;right:10px"></div>
   <div id="cue"></div>
   <div id="call" role="status"></div>
@@ -256,7 +259,8 @@ SOFTWARE.
     <h1>Kati Patang</h1>
     <p>Cross your manjha over a rival's string, win the pech, and rule the rooftops.</p>
     <div class="modes">
-      <button class="pri" id="bPlay">Play</button>
+      <button class="pri" id="bReal"></button>
+      <button id="bPlay">Play</button>
       <button id="bStages">Stages<small>15 stages, an Ustad guards each one</small></button>
       <button id="bCpu">Vs computer<small>One-on-one duel, three difficulties</small></button>
       <button id="bLocal">2 players, one device<small id="hLocal"></small></button>
@@ -270,6 +274,7 @@ SOFTWARE.
   </div></div>
 
   <div class="ov" id="help"><div class="box"><h2>How to play</h2>
+    <p><b>Asli Patangbazi:</b> you do not steer. The kite turns by itself. When its nose points where you want to go, kheench: it shoots that way. Dheel lets it sail far. In a pech keep the string moving, because a still string gets cut.</p>
     <ul class="how">
       <li><b>Steer</b><span id="hSteer"></span></li>
       <li><b>Kheench</b><span id="hPull"></span></li>
@@ -334,6 +339,7 @@ SOFTWARE.
     <label class="row">Shout when a kite is cut<input type="checkbox" id="sShout" /></label>
     <div class="opts" id="oCry"></div>
     <label class="row" id="rBuzz">Vibration<input type="checkbox" id="sBuzz" /></label>
+    <label class="row">Arrow at the kite's nose<input type="checkbox" id="sNose" /></label>
     <label class="row">Sparks and particles<input type="checkbox" id="sSpark" /></label>
     <p class="cred">© 2026 Rahul Pahuja, Indore, India. All rights reserved. City photos (Unsplash): Sohan Rayguru, Abhi Verma, Rushikesh Sonkusale, Sergio Capuzzimati, Martijn Vonk, Giuliano Gabella, shubham dodiya, Lalit Krishna, Shubham Sharma, Srivatsan Balaji, Akshitta Goud, Nitish Patel (Rajwada). Skies, surfaces and props: Poly Haven. People: Microsoft Rocketbox (MIT).</p>
     <button class="big" id="bSndX">Done</button>
@@ -400,7 +406,7 @@ THREADS.forEach((thread, t) => COATS.forEach((coat, c) => DYES.forEach(([dye, co
 const HUES = [["Crimson", 352], ["Scarlet", 6], ["Sindoor", 14], ["Tangerine", 24], ["Kesar", 33], ["Marigold", 42], ["Turmeric", 50], ["Lemon", 58], ["Lime", 78], ["Parrot", 98], ["Mehendi", 122], ["Emerald", 146], ["Jade", 162], ["Teal", 176], ["Aqua", 188], ["Sky", 200], ["Peacock", 212], ["Royal", 226], ["Indigo", 244], ["Violet", 264], ["Jamun", 284], ["Magenta", 304], ["Rani", 324], ["Rose", 340]];
 const hslHex = (h, s, l) => "#" + new THREE.Color().setHSL(h / 360, s, l).getHexString();
 const COLOURS = HUES.flatMap(([n, h]) => [["Neon", 1, .56], ["Deep", .85, .4], ["Pale", .75, .76], ["Dusty", .4, .56], ["Dark", .8, .27]].map(([p, sa, l]) => ({ name: p + " " + n, hex: hslHex(h, sa, l), fam: p }))).concat([["Paper White", "#f7f4ec"], ["Silver Glass", "#b9c2cc"], ["Steel", "#6d7782"], ["Kajal Black", "#1b1b20"], ["Zari Gold", "#cf9f2f"], ["Copper", "#a9602f"]].map(([name, hex]) => ({ name, hex, fam: "Metal" }))); // 126 thread colours
-let save = { kite: "k0", manjha: "m2", best: 0, level: 1, muted: false, hd: true, tipped: false, stars: {}, zoom: 1, name: "", dye: "", music: "dhol", vol: 70, shout: true, cry: "mix", size: 100, btn: 1, full: TOUCH, turn: "auto", cut: "full", cloth: "plain", slv: "#efe8da", sparks: false, buzz: true, roof: "mix", dens: TOUCH ? "normal" : "many" };
+let save = { kite: "k0", manjha: "m2", best: 0, level: 1, muted: false, hd: true, tipped: false, stars: {}, zoom: 1, name: "", dye: "", music: "dhol", vol: 70, shout: true, cry: "mix", size: 100, btn: 1, rl: 1, nose: true, rt: null, full: TOUCH, turn: "auto", cut: "full", cloth: "plain", slv: "#efe8da", sparks: false, buzz: true, roof: "mix", dens: TOUCH ? "normal" : "many" };
 try { Object.assign(save, JSON.parse(localStorage.getItem("patangbazi.v2") || "{}")); } catch (e) {}
 if (!["mix", "pakka", "kacha", "shade", "classic"].includes(save.roof)) save.roof = "mix";
 if (![100, 90, 80, 70].includes(save.size)) save.size = 100; if (![.85, 1, 1.2].includes(save.btn)) save.btn = 1;
@@ -1194,7 +1200,7 @@ const feed = new Thread(4, "#ffffff"), feedP = Array.from({ length: 4 }, () => n
 
 /* ============ 8. GAME ============ */
 const TOUR = [["jaipur", "sun"], ["ahmedabad", "evening"], ["indore", "rain"], ["delhi", "storm"], ["varanasi", "night"], ["indorepark", "sun"], ["delhi", "snow"], ["jaipur", "evening"], ["varanasi", "rain"], ["ahmedabad", "storm"], ["delhi", "night"], ["varanasi", "evening"], ["jaipur", "storm"], ["indorepark", "evening"], ["ahmedabad", "sun"]];
-save.level = clamp(save.level | 0, 1, TOUR.length);
+save.level = clamp(save.level | 0, 1, TOUR.length); save.rl = clamp(save.rl | 0, 1, TOUR.length);
 const NAMES = ["Pappu", "Chintu", "Bittu", "Golu", "Sonu", "Guddu", "Raju", "Pinky", "Munna", "Babli", "Lallan", "Dholu"], USTADS = ["Ustad Rafiq", "Ustad Kalu", "Ustad Birju", "Ustad Shamsher", "Ustad Mangal"];
 let mode = "menu", level = 1, score = 0, goal = 100, cuts = 0, looted = 0, lives = 3, combo = 0, comboT = 0, boss = null, bossDone = false, spawnT = 0, slow = 0, shake = 0, wind = .2, windTo = .3, windT = 0, clock = 0, winT = 0;
 let rivals = [], fallen = [], pech = null, B0 = { x: 14, lo: 6, hi: 21 };
@@ -1228,30 +1234,31 @@ function startLevel(n, keepSky, on) { // on: the run continues and points add up
   if (!keepSky) { const [c, w] = TOUR[(n - 1) % TOUR.length]; buildCity(c); setWeather(w); }
   meTag = makeTag("You", "#a8ffbf"); relaunch(); setMode("play"); hud(); say(`Stage ${n}: ${CITIES[cityKey].name}`, 1.9);
 }
-function relaunch() { me.len = me.vl = me.over = 0; me.lockU = false; view.roll = 0; if (view.pitch > 1) view.pitch = .5; me.dh = false; const x0 = duel ? 0 : view.yaw * R0; me.pos.set(x0 + 1.5, 6.5, -14); me.rot = me.av = me.flip = 0; me.lp = new Looper(1.2); me.vx = 0; me.vy = 7; me.tx = x0; me.ty = 15; me.hp = 100; me.ten = 0; me.out = 0; me.safe = 2.5; me.mesh.visible = me.line.r.m.visible = me.mesh.userData.tail.m.visible = true; }
+function relaunch() { me.len = me.vl = me.over = 0; me.lockU = false; view.roll = 0; if (view.pitch > 1) view.pitch = .5; me.dh = false; const x0 = duel ? 0 : view.yaw * R0; me.pos.set(x0 + 1.5, 6.5, -14); me.rot = me.av = me.flip = 0; me.lp = new Looper(1.2); me.vx = 0; me.vy = 7; me.tx = x0; me.ty = 15; me.hp = 100; me.ten = 0; me.out = 0; me.safe = 2.5; me.mesh.visible = me.line.r.m.visible = me.mesh.userData.tail.m.visible = true;  if (real) realLaunch(); else { const m = me.mesh; m.scale.setScalar(1); if (!m.material.depthTest) { m.material.depthTest = true; m.material.transparent = false; m.material.needsUpdate = true; m.renderOrder = 0; } me.line.r.m.material.depthTest = true; me.line.r.m.renderOrder = 0; } }
 function setMode(m) { mode = m; document.body.classList.toggle("playing", m === "play"); if (m !== "play") { input.dh.clear(); input2.dh.clear(); input.pull.clear(); input.keys.clear(); padUI(); $("cue").className = ""; $("tip").classList.remove("show"); $("call").classList.remove("show"); } ["start", "pause", "end"].forEach((i) => $(i).classList.toggle("open", i === { menu: "start", pause: "pause", end: "end" }[m])); if (m === "pause") $("pInfo").textContent = duel ? `${foe.name} vs ${meName()}: ${duel.s[1]} to ${duel.s[0]}.` : `Stage ${level}, ${CITIES[cityKey].name}. ${score} of ${goal} points, ${cuts} cuts.`; }
 
 function winCut(r, p) {
   combo = comboT > 0 ? combo + 1 : 1; comboT = 9; cuts++; const pts = (r.boss ? 50 : 15) + (combo - 1) * 5; score += pts;
   sfx.cut(); const cry = shout(); cheerAll(); slow = calm ? 0 : r.boss ? .9 : .45; shake = .5; buzz([90, 40, 60], 400);
   burst(p, ["#ffc800", "#ff7a1a", "#ffffff", "#ff3d6e", "#35d0ba"], r.boss ? 130 : 60, 13); say((r.boss ? "Ustad ki kati!" : combo > 1 ? `${cry} x${combo}` : cry) + `  +${pts}`);
-  letFall(r.mesh, r); r.mesh.userData.name = r.name; drop(r); me.hp = Math.min(100, me.hp + 12); me.ten = 0;
-  if (r.boss) { bossDone = true; winT = 2.4; } hud();
+  letFall(r.mesh, r); r.mesh.userData.name = r.name; drop(r); me.hp = Math.min(100, me.hp + (real ? 35 : 12)); me.ten = 0;
+  if (r.boss || (real && cuts >= target() && !bossDone)) { bossDone = true; winT = 2.4; } hud();
 }
 function loseKite() {
   sfx.lost(); shout(true); cheerAll(); lives--; combo = 0; shake = .8; $("flash").style.opacity = 1; buzz([140, 60, 220], 500);
-  letFall(me.mesh, me, true); const k = gK; me.mesh = makeKite(k); me.mesh.visible = me.line.r.m.visible = me.mesh.userData.tail.m.visible = false; me.out = 1.8; endPech();
+  if (real) { const q = me.mesh.position; nose.visible = false; letFall(me.mesh, { pos: new THREE.Vector3(me.pos.x, q.y, CZ - Math.hypot(q.x, q.z - CZ)), vx: me.vx, vy: 2, rot: me.rot, av: me.av }, true); } else letFall(me.mesh, me, true); const k = gK; me.mesh = makeKite(k); me.mesh.visible = me.line.r.m.visible = me.mesh.userData.tail.m.visible = false; me.out = 1.8; endPech();
   say(lives ? "Kat gayi!" : "Last kite gone"); if (!lives) me.out = 2.2; hud();
 }
 function finish(win) {
-  const stars = win ? lives : 0; if (score > save.best) save.best = score; if (win) { save.level = Math.min(TOUR.length, Math.max(save.level, level + 1)); save.stars[level] = Math.max(save.stars[level] || 0, stars); } persist(); $("bAgain").textContent = "Replay this stage"; $("bNext").disabled = false; $("bGearE").hidden = false;
+  const stars = win ? lives : 0; if (score > save.best) save.best = score; if (win && real) save.rl = Math.min(TOUR.length, Math.max(save.rl, level + 1)); else if (win) { save.level = Math.min(TOUR.length, Math.max(save.level, level + 1)); save.stars[level] = Math.max(save.stars[level] || 0, stars); } persist(); $("bAgain").textContent = "Replay this stage"; $("bNext").disabled = false; $("bGearE").hidden = false;
   const rk = bankRun(), tot = runBase + score; endBoard(rk || { rank: 0 }); if (win) runBase = tot; runLive = false; const got = score;
   $("eT").textContent = win ? "You rule this sky!" : "All kites cut";
-  $("eP").textContent = `${got} points, ${cuts} cuts, ${looted} kites looted. ${save.name || "Player"}, this run: ${tot} points. ` + (rk ? (rk.rank ? `Your rank: ${rk.rank} of ${board.length}${rk.best ? "" : `, from your best run of ${rk.top}`}.` : "Not in the top 100 yet.") : "Score points to get a rank.") + (win ? "" : " Give dheel while the rival pulls tight, then kheench when their line goes slack.");
+  $("eP").textContent = `${got} points, ${cuts} cuts, ${looted} kites looted. ${save.name || "Player"}, this run: ${tot} points. ` + (rk ? (rk.rank ? `Your rank: ${rk.rank} of ${board.length}${rk.best ? "" : `, from your best run of ${rk.top}`}.` : "Not in the top 100 yet.") : "Score points to get a rank.") + (win ? "" : (real ? " Keep your string moving in a pech, and stay above the roofs." : " Give dheel while the rival pulls tight, then kheench when their line goes slack."));
   $("eS").innerHTML = [1, 2, 3].map((i) => `<i class="${i <= stars ? "on" : ""}"></i>`).join(""); $("eS").style.display = win ? "" : "none";
   const nx = TOUR[level % TOUR.length], fin = win && level === TOUR.length; if (fin) $("eT").textContent = "Festival champion!"; $("bNext").textContent = fin ? "Fly stage 1 again" : win ? `Next: ${CITIES[nx[0]].name}, ${WEATHER[nx[1]].name.toLowerCase()}` : "Try again"; $("bNext").dataset.win = win ? 1 : ""; $("bAgain").hidden = !win; setMode("end");
 }
 function thumka(p = me) {
+  if (real) return;
   if (mode !== "play" || p.cd > 0 || p.out > 0) return; p.cd = 1.3; p.jerk = .22; p.sd = p.sd || 1; p.base = (p.base || 0) + TAU * p.sd; p.flip = (p.flip || 0) + TAU; p.vy += 5; p.vx += (p.tx - p.pos.x) * 1.4; p.jn = (p.jn || 0) + 1; sfx.jerk(); if (p === me) buzz(22, 0);
   if (duel) { if (duel.pe && !duel.guest) duelJerk(p); return; }
   if (pech) { const r = pech.r, s = .75 + gM.sharpness / 200;
@@ -1262,6 +1269,7 @@ function say(t, d = 1.4) { $("call").textContent = t; $("call").classList.add("s
 const seen = {};
 function tip(k, t, d = 5) { if (save.tipped || seen[k]) return; seen[k] = 1; $("tip").textContent = t; $("tip").classList.add("show"); tipT = d; }
 function hud() {
+  if (real) { $("vScore").textContent = cuts; $("vGoal").textContent = " / " + target() + " cuts"; $("vLevel").textContent = `Stage ${level}, ${score} points`; $("vProg").style.width = clamp(cuts / target() * 100, 0, 100) + "%"; $("lives").innerHTML = [1, 2, 3].map((i) => `<i class="${i > lives ? "off" : ""}"></i>`).join(""); return; }
   if (duel) { $("vScore").textContent = duel.s[1] + " : " + duel.s[0]; $("vGoal").textContent = ""; $("vLevel").textContent = "First to " + WINS; return; }
   $("vScore").textContent = score; $("vGoal").textContent = " / " + goal; $("vLevel").textContent = boss && !bossDone ? `Stage ${level}: beat the Ustad` : `Stage ${level}, ${cuts} cut${cuts === 1 ? "" : "s"}`;
   $("vProg").style.width = clamp(score / goal * 100, 0, 100) + "%"; $("lives").innerHTML = [1, 2, 3].map((i) => `<i class="${i > lives ? "off" : ""}"></i>`).join("");
@@ -1277,7 +1285,7 @@ function stepPlayer(dt, time) {
   me.cd = Math.max(0, me.cd - dt); me.jerk = Math.max(0, me.jerk - dt); me.safe = Math.max(0, me.safe - dt);
   if (me.out > 0) { if (duel) return; me.out -= dt; if (me.out <= 0) { if (lives > 0) { relaunch(); say("Fresh patang up!", 1); } else finish(false); } return; }
   if (mode !== "play") { me.tx += 1.9 * dt; me.ty = 14 + Math.sin(time * .5) * 3; } // the menu slowly looks all the way round
-  fly(me, input.keys, pulling() && mode === "play", dt, time);
+  if (real) flyReal(dt, time); else fly(me, input.keys, pulling() && mode === "play", dt, time);
 }
 let windDir = Math.random() < .5 ? 1 : -1, windTurn = 10, windS = 0; // windS: slow average that all free kites lean on
 const GRAV = 24;
@@ -1335,7 +1343,7 @@ function stepRival(r, dt, time) {
     if (Math.random() < .5 + level * .04 && me.out <= 0 && !pech) { const s = Math.sign(me.pos.x - ax) || 1; r.tx = me.pos.x + s * rnd(3, 6); r.ty = clamp(me.pos.y + rnd(-5, 1), 8, B0.hi); r.t = rnd(2, 3.4); }
     else { r.tx = ax + rnd(-15, 15); r.ty = rnd(10, B0.hi); r.t = rnd(1.8, 3.6); }
   }
-  const hunt = lull > (r.boss ? 4 : 6) && r === rivals[0] && me.out <= 0; if (hunt) { r.tx = me.pos.x + (Math.sign(me.pos.x - ax) || 1) * 4; r.ty = clamp(me.pos.y - 2 + Math.sin(time * .9) * 5, 8, B0.hi); }
+  const hunt = lull > (real ? 2.5 : r.boss ? 4 : 6) && r === rivals[0] && me.out <= 0; if (hunt) { r.tx = me.pos.x + (Math.sign(me.pos.x - ax) || 1) * 4; r.ty = clamp(me.pos.y - 2 + Math.sin(time * .9) * 5, 8, B0.hi); }
   const sp = (hunt ? 9 : r.boss ? 6.5 : 4.4 + level * .3) * (engaged ? .35 : 1), slack = engaged && r.phase === "slack", L = r.lp;
   r.vx += (clamp((r.tx - r.pos.x) * 2, -sp, sp) - r.vx) * dt * 2.4; r.vy += (clamp((r.ty - r.pos.y) * 2, -sp, sp) - r.vy) * dt * 2.4 - (slack ? 3 * dt : 0);
   r.pos.x += (r.vx + wind * windAt(r.pos.x) * .5) * dt; r.pos.y += r.vy * dt; const v = Math.hypot(r.vx, r.vy);
@@ -1355,6 +1363,49 @@ function bump(dt) { // paper meets paper: both kites are knocked apart, flutter 
   for (const r of rivals) if (hit(r.mesh, r.pos, (x, y) => { r.vx += x; r.vy += y; r.av += 5; })) { r.age = Math.max(r.age, 1.6); r.cool = 0; return; }
   for (const p of folk) if (!p.busy && !p.own && hit(p.amb.m, p.amb.pos, (x, y) => { p.amb.v.x += x; p.amb.v.y += y; })) { if (!pech && me.safe <= 0 && !bossDone && p.d < 46 && rivals.length < 6) spawn(false, p).age = 1.6; return; } // touch someone's kite and the fight is on
 }
+/* ============ 8c. REAL FLYING: no steering, only the string ============ */
+// The kite lives on a full sphere around you. Held line: it turns on the spot. Kheench: it shoots along its nose. Dheel: line runs out and the wind takes it.
+let real = false; const vec = () => new THREE.Vector3(), R = { u: vec(), h: vec(), v: vec(), cu: vec(), up: vec(), om: 0, sd: 1, act: 0, at: 0, calm: 0, ph: 0, lx: 0, ly: 0, scrape: 0, left: false, pull: 0, r: vec(), l: vec() }, EYE = new THREE.Vector3(0, 6.4, CZ), UP = new THREE.Vector3(0, 1, 0), qa = vec(), qb = vec(), qc = vec(), qd = vec(), MB = new THREE.Matrix4(), LOW = -.23;
+const target = () => Math.min(12, 2 + level), northOf = (u, out) => { out.copy(UP).addScaledVector(u, -u.y); return out.lengthSq() < 1e-5 ? out.set(0, 0, 1) : out.normalize(); };
+const nose = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: .8, depthTest: false, depthWrite: false, side: THREE.DoubleSide, fog: false, toneMapped: false })); nose.geometry.setAttribute("position", new THREE.Float32BufferAttribute([-.3, 0, 0, .3, 0, 0, 0, .42, 0], 3)); nose.visible = false; nose.frustumCulled = false; nose.renderOrder = 6; scene.add(nose);
+function setReal(on) { real = on; document.body.classList.toggle("real", on); reel.visible = !on; rH.rotation.z = on ? .8 : 0; lH.rotation.z = on ? -.8 : 0; if (!on) { nose.visible = false; resize(); } }
+function realLaunch() { const a = view.yaw; R.u.set(Math.sin(a) * Math.cos(.3), Math.sin(.3), -Math.cos(a) * Math.cos(.3)); northOf(R.u, R.h); R.v.copy(R.h).multiplyScalar(.25); R.cu.copy(R.u); R.up.copy(R.h); R.om = 0; R.calm = 1.3; R.act = R.at = R.scrape = 0; me.len = .02; me.vx = R.lx = 0; me.vy = R.ly = 0; }
+function flyReal(dt, time) {
+  const pl = pulling() && mode === "play", dh = dheeling(me), act = pl ? 1 : dh ? 2 : 0, ag = .8 + me.k.agility / 260, k = reach(me), u = R.u, h = R.h, v = R.v, fight = !!pech; if (act !== R.act) { R.act = act; R.at = 0; } R.at += dt; R.calm = Math.max(0, R.calm - dt);
+  const east = qa.crossVectors(h, u), no = northOf(u, qb), ea = qc.crossVectors(u, no).normalize(); if (input.keys.has("r")) R.sd = 1; if (input.keys.has("l")) R.sd = -1;
+  const ix = me.vx - R.lx, iy = me.vy - R.ly; if (Math.abs(ix) + Math.abs(iy) > .5) { v.addScaledVector(ea, ix / R0 * .8).addScaledVector(no, iy / R0 * .8); R.om += pick([-1, 1]) * 4; } // a knock from another kite
+  const turn = R.calm > 0 && !dh ? 0 : R.sd * ((dh ? 2.7 : 1.95) * ag + .5 * Math.sin(time * 2.1)); R.om += ((pl ? 0 : turn) - R.om) * Math.min(1, dt * (pl ? 16 : 3.4)); h.applyAxisAngle(u, R.om * dt);
+  const vm = (pl ? .84 * ag * Math.min(1, .35 + R.at * 3) / Math.pow(k, .42) : R.calm > 0 ? .1 : dh ? .09 : .06) * (fight ? .32 : 1), drift = (dh ? .11 : .025) * wind, sink = mode !== "play" || R.calm > 0 || pl ? 0 : dh ? .075 : .03;
+  qd.copy(h).multiplyScalar(vm).addScaledVector(no, -sink); qd.x += drift; qd.addScaledVector(u, -qd.dot(u)); v.lerp(qd, Math.min(1, dt * (pl ? 7 : 2.3))); u.addScaledVector(v, dt).normalize(); h.addScaledVector(u, -h.dot(u)).normalize(); v.addScaledVector(u, -v.dot(u));
+  me.vl = (me.vl || 0) + ((dh ? .15 + Math.abs(wind) * .3 : pl ? (fight ? -.012 : -.05) : 0) - (me.vl || 0)) * (dh ? 2.6 : 5) * dt; me.len = clamp(me.len + me.vl * dt, 0, 1); if (me.len === 0 || me.len === 1) me.vl = 0;
+  let el = Math.asin(clamp(u.y, -1, 1)); const az = Math.atan2(u.x, -u.z);
+  if (el < LOW) { el = LOW; u.set(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)); northOf(u, qb); const d = v.dot(qb); if (d < 0) v.addScaledVector(qb, -d); h.addScaledVector(u, -h.dot(u)).normalize(); if (mode === "play") { me.hp -= 20 * dt; if ((R.scrape -= dt) < 0) { R.scrape = .16; hiss(900, .1, .12); buzz(24, 0); } rtip("low", "Too low, it is scraping the roofs. Wait until the nose points up, then kheench."); if (me.hp <= 0) return loseKite(); } }
+  else if (!fight) me.hp = Math.min(100, me.hp + 6 * dt);
+  northOf(u, qb); qc.crossVectors(u, qb).normalize(); me.pos.x = near(az * R0, me.pos.x); me.pos.y = yOf(el); me.pos.z = -14; me.tx = me.pos.x; me.ty = me.pos.y; me.vx = R.lx = v.dot(qc) * R0; me.vy = R.ly = v.dot(qb) * R0; me.rot = Math.atan2(-h.dot(qc), h.dot(qb)); me.av = R.om; me.ten = 0;
+  const m = me.mesh, dist = R0 / Math.max(.77, Math.cos(el)) * k, big = 1.1 * Math.pow(k, .46); m.position.copy(EYE).addScaledVector(u, dist); qa.copy(u).negate(); qd.crossVectors(h, qa).normalize(); MB.makeBasis(qd, h, qa); m.quaternion.setFromRotationMatrix(MB); m.rotateX(-.16 + Math.sin(time * 9) * (pl ? .02 : .07)); m.rotateY(Math.sin(time * 5.3) * (dh ? .16 : .05)); m.scale.setScalar(big);
+  if (m.material.depthTest) { m.material.depthTest = false; m.material.transparent = true; m.material.needsUpdate = true; m.renderOrder = 5; } if (me.line.r.m.material.depthTest) { me.line.r.m.material.depthTest = false; me.line.r.m.renderOrder = 4; }
+  nose.visible = save.nose && mode === "play"; const s = big * Math.pow(k, .22) * .85; nose.position.copy(m.position).addScaledVector(h, big * 1.35 + s * .25); nose.quaternion.setFromRotationMatrix(MB); nose.scale.setScalar(s); nose.material.opacity = pl ? 1 : .7;
+  if (mode === "play") { rtip("a", TOUCH ? "Your kite turns by itself. When its nose points where you want to go, hold the RIGHT side: kheench." : "Your kite turns by itself. When its nose points where you want to go, hold the mouse button: kheench."); if (seenR.a && tipT <= 0) rtip("b", TOUCH ? "Hold the LEFT side to give dheel. The kite sails far away." : "Hold right-click or Q to give dheel. The kite sails far away."); if (seenR.b && tipT <= 0) rtip("c", TOUCH ? "Tap the left side to make it turn the other way." : "Quick right-click, or arrow keys, to make it turn the other way."); }
+}
+const seenR = {}; function rtip(k, t) { if (seenR[k] || (save.rt || {})[k]) return seenR[k] = 1; if (tipT > 0) return; seenR[k] = 1; save.rt = { ...(save.rt || {}), [k]: 1 }; persist(); $("tip").textContent = t; $("tip").classList.add("show"); tipT = 6; }
+function realCam(raw, sh) { // locked on the kite, in every direction, even straight over your head
+  const c = R.cu, up = R.up; c.lerp(R.u, 1 - Math.exp(-raw * 6.5)).normalize(); up.addScaledVector(c, -up.dot(c)).normalize(); northOf(c, qa); const c2 = 1 - c.y * c.y, a = Math.atan2(c.dot(qb.crossVectors(up, qa)), up.dot(qa)); up.applyAxisAngle(c, a * (1 - Math.exp(-raw * 2.6 * c2 * c2)));
+  const T = Math.tan(camera.fov * Math.PI / 360), d = Math.atan(T * (camera.aspect < 1 ? .5 : .42)); qa.crossVectors(c, up).normalize(); qb.copy(c).applyAxisAngle(qa, -d); qc.copy(up).applyAxisAngle(qa, -d); view.yaw = Math.atan2(qb.x, -qb.z); view.pitch = clamp(Math.asin(clamp(qb.y, -1, 1)), 0, .6); view.roll = 0;
+  camera.position.set(rnd(-sh, sh), 6.4 + rnd(-sh, sh), CZ); MB.makeBasis(qa, qc, qb.negate()); camera.quaternion.setFromRotationMatrix(MB); camera.updateMatrixWorld();
+}
+function realHands(raw, time) { // one hand over the other on the bare string, no charkhi
+  const k = 1 / zoom, pl = pulling() && mode === "play", dh = dheeling(me), y0 = rH.userData.y + (camera.aspect < 1 ? .1 : .1) * k, e = Math.min(1, raw * 20); if (pl) R.ph += raw * TAU * 1.45; const c = Math.cos(R.ph), s = Math.sin(R.ph), st = .15 * k; R.left = pl && s < 0; R.pull += ((pl ? 1 : 0) - R.pull) * Math.min(1, raw * 9);
+  const to = (g, x, y, z) => { const q = g === rH ? R.r : R.l; q.x += (x - q.x) * e; q.y += (y - q.y) * e; q.z += (z - q.z) * e; g.position.copy(q); g.scale.setScalar(k * 1.12); };
+  to(rH, (.13 + (pl ? .07 * Math.max(0, -s) : 0)) * k, y0 + (pl ? c * st : dh ? Math.sin(time * 23) * .008 : 0), -1.65 - (pl ? c * .06 : 0)); to(lH, (-.13 - (1 - R.pull) * .5 - (pl ? .07 * Math.max(0, s) : 0)) * k, y0 - (1 - R.pull) * .55 * k - (pl ? c * st : 0), -1.62 + (pl ? c * .06 : 0)); rig.updateMatrixWorld(true);
+  const H = R.left ? lH : rH; handW.set(0, .125, -.07); H.localToWorld(handW); feedP[0].copy(handW); camera.worldToLocal(qa.copy(handW)); for (let i = 1; i < 4; i++) { qb.set(qa.x + Math.sin(time * (pl ? 13 : 3) + i * 1.7) * .018 * i * (pl || dh ? 1 : .4), qa.y - .26 * i * k, qa.z + .05 * i); feedP[i].copy(camera.localToWorld(qb)); } feed.set(feedP, .95, time);
+}
+function pechReal(dt, r) { // string on string: a string that moves cuts, a string that stands still gets cut
+  r.pt -= dt; if (r.pt <= 0) { const lazy = Math.max(.1, .46 - level * .018), q = Math.random(); r.sl = q < lazy ? 0 : 1; r.phase = q < lazy || q > .55 + lazy / 2 ? "slack" : "pull"; r.pt = r.sl ? rnd(.7, 1.4) : rnd(.45, 1); r.pa = 0; } r.pa = (r.pa || 0) + dt;
+  const mine = R.act ? Math.min(1, R.at / .16) * (R.at < 1.25 ? 1 : Math.max(.3, 1 - (R.at - 1.25) * .8)) : .06, his = r.sl ? Math.min(1, r.pa / .2) : .08, sharp = .75 + gM.sharpness / 200, dur = 1.35 - gM.durability / 160, tough = .58 + level * .016;
+  r.hp -= (3 + 46 * mine) * (1.2 - .6 * his) * sharp / (1.2 + level * .035) * dt; me.hp -= (4 + 30 * his) * (1.35 - .85 * mine) * dur * tough * dt; if (Math.random() < dt * (6 + 26 * mine)) { burst(pech.p, ["#ffffff", "#ffe27a"], 2, 5); if (Math.random() < .5) sfx.saw(); }
+  rtip("pech", "Strings crossed! Keep your string moving: kheench, then dheel, then kheench. If you stand still you get cut."); buzz(mine > .5 ? 24 : 10, mine > .5 ? 80 : 190); if (r.hp <= 0) return winCut(r, pech.p); if (me.hp <= 0) loseKite();
+}
+function directReal(dt) { if (winT > 0) { winT -= dt; if (winT <= 0) finish(true); return; } if (bossDone || me.out > 0) return; spawnT -= dt; comboT -= dt; if (comboT <= 0) combo = 0; if (spawnT <= 0 && rivals.length < Math.min(5, 2 + Math.ceil(level / 3))) { spawn(); spawnT = 1.6; } }
 let lull = 0;
 function stepPech(dt) {
   lull = pech ? 0 : lull + dt;
@@ -1362,6 +1413,7 @@ function stepPech(dt) {
   if (!pech && me.safe <= 0 && pulling() && !bossDone && rivals.length < 6) for (const p of folk) if (!p.busy && !p.own && p.d < 46 && p.amb.m.visible && crossing(me.line, p.amb.line)) { if ((p.touch = (p.touch || 0) + dt) > .35) { p.touch = 0; const r = spawn(false, p); r.age = 1.6; break; } } else p.touch = 0;
   if (!pech) { if (me.safe > 0) return; for (const r of rivals) { if (r.age < 1.6 || r.cool > 0) continue; const p = meet(me.line, r.line, me.mesh, r.mesh); if (p) { buzz([45, 30, 45], 0); pech = { r, p, gap: 0, t: 0 }; r.phase = "slack"; r.pt = 1.1; document.body.classList.add("pech"); $("rName").textContent = r.name; break; } } if (!pech) return; }
   const r = pech.r, p = meet(me.line, r.line, me.mesh, r.mesh); pech.t += dt; if (p) { pech.p = p; pech.gap = 0; } else if ((pech.gap += dt) > .4) return endPech(); else cling(me.line, r.line);
+  if (real) return pechReal(dt, r);
   r.pt -= dt; r.pa = (r.pa || 0) + dt; if (r.pt <= 0) { r.phase = r.phase === "slack" ? "pull" : "slack"; r.pa = 0; const q = r.phase === "slack" ? Math.max(.75, 1.35 - level * .05) : Math.min(1.5, .95 + level * .04); r.pt = q * rnd(.85, 1.25); }
   const pl = pulling(), slack = r.phase === "slack", ease = clamp(r.pa / .32, 0, 1), sharp = .75 + gM.sharpness / 200, dur = 1.35 - gM.durability / 160, tough = (.62 + (level - 1) * .045) * (r.boss ? 1.2 : 1);
   const dh = dheeling(me); r.hp -= (slack ? (pl ? 46 : dh ? .5 : 1.5) : dh ? 26 * ease : pl ? 9 : .5) * sharp / r.full * dt; me.hp -= (slack ? 2.5 : pl ? 30 * ease : dh ? 2 : 8) * dur * tough * dt;
@@ -1379,6 +1431,7 @@ function stepFallen(dt, time) { // no line, no lift: it tumbles round and round,
     if (f.t > 90 || p.y < -8) { freeKite(m); fallen.splice(i, 1); } }
 }
 function director(dt) {
+  if (real) return directReal(dt);
   if (winT > 0) { winT -= dt; if (winT <= 0) finish(true); return; }
   if (bossDone || me.out > 0) return; spawnT -= dt; comboT -= dt; if (comboT <= 0) combo = 0;
   if (!boss && score >= goal) { boss = spawn(true); say(`${boss.name} is here!`, 2.2); hud(); return; }
@@ -1489,24 +1542,26 @@ function tick(raw) {
   if (W.lant > .02) { const a = lanterns.geometry.attributes.position; for (let i = 0; i < a.count; i++) { let y = a.getY(i) + dt * .7; if (y > 50) y = 0; a.setY(i, y); a.setX(i, a.getX(i) + wind * dt * .8); } a.needsUpdate = true; }
 
   // camera leans toward the kite; hands follow the camera
-  if (ptr.on && mode === "play") aimNow();
+  if (ptr.on && mode === "play" && !real) aimNow();
   const hf = Math.atan(Math.tan(camera.fov * Math.PI / 360) * camera.aspect), off = ang(me.pos.x / R0 - view.yaw), dead = hf * (zoom > 1 ? .25 : .42), tk = (input.turn || 0) * 1.3 * raw; shake = Math.max(0, shake - raw * 1.8); const sh = calm ? 0 : shake * .25;
-  const nr = narrow(me.pos.y); if (duel) view.yaw = ang(view.yaw) * Math.exp(-raw * 5); else { if (me.out <= 0 && Math.abs(off) * nr > dead) view.yaw += (off - Math.sign(off) * dead / nr) * raw * 2.3; if (tk) { view.yaw += tk; me.tx += tk * R0; } } // push your kite to the edge and the whole world turns
+  const nr = narrow(me.pos.y); if (real) ; else if (duel) view.yaw = ang(view.yaw) * Math.exp(-raw * 5); else { if (me.out <= 0 && Math.abs(off) * nr > dead) view.yaw += (off - Math.sign(off) * dead / nr) * raw * 2.3; if (tk) { view.yaw += tk; me.tx += tk * R0; } } // push your kite to the edge and the whole world turns
+  if (real) realCam(raw, sh); else {
   camera.position.set(rnd(-sh, sh), 6.4 + rnd(-sh, sh), CZ); lookX.y += ((zoom > 1 && !duel && me.out <= 0 ? 7 + Math.min(YK, me.pos.y) * .62 : LY) - lookX.y) * raw * 2.6; const base = Math.atan((lookX.y - 6.4) / 37.5), hold1 = Math.atan(Math.tan(camera.fov * Math.PI / 360)) * .66, up = duel || me.out > 0 ? base : Math.max(base, elev(me.pos.y) - hold1); view.pitch += (up - view.pitch) * (1 - Math.exp(-raw * (view.roll ? 2.4 : 4))); view.roll *= Math.exp(-raw * 2.6); if (Math.abs(view.roll) < .003) view.roll = 0; // your head tips back to follow it up
-  camera.rotation.order = "YXZ"; camera.rotation.set(view.pitch, -view.yaw, view.roll); camera.updateMatrixWorld();
+  camera.rotation.order = "YXZ"; camera.rotation.set(view.pitch, -view.yaw, view.roll); camera.updateMatrixWorld(); }
   const pl = pulling() && mode === "play", dy = me.jerk > 0 ? -.16 : pl ? -.07 + Math.sin(time * 22) * .012 : Math.sin(time * 1.8) * .008;
   rH.position.y += (rH.userData.y + dy - rH.position.y) * Math.min(1, raw * 18); rH.position.z = rH.userData.z + (pl ? .07 : 0); lH.position.y = lH.userData.y + Math.sin(time * 1.5) * .008; reel.rotation.x += (pl ? 13 : dheeling(me) ? -9 - (me.vl || 0) * 60 : 1.2 + Math.abs(me.vy) * .4) * dt; rig.updateMatrixWorld(true);
   handW.set(.0, .125, -.07); rH.localToWorld(handW);
   for (const [h, open] of [[rH, dheeling(me)], [fH, foe && dheeling(foe)]]) { const q = h.userData.mesh.morphTargetInfluences; q[0] += ((open ? 1 : 0) - q[0]) * Math.min(1, raw * 12); }
   if (duel) { fH.position.set(-rH.position.x, rH.userData.y + (foe.jerk > 0 ? -.16 : foe.pl ? -.07 : 0), rH.position.z); fH.updateWorldMatrix(true, false); footW.set(.0, .125, -.07); fH.localToWorld(footW); rH.position.x = rH.userData.dx; } else rH.position.x = rH.userData.x;
 
+  if (real) realHands(raw, time);
   stepPlayer(dt, time); if (mode === "end") me.mesh.visible = me.out <= 0;
-  me.line.set(handW, me.mesh.position, pl ? .2 : dheeling(me) ? 4 + me.len * 20 : 1.7 + me.len * 6, wind * windAt(me.pos.x) * (pl ? .5 : 1.8), time, pl, .95); trailTail(me.mesh, dt, time);
-  me.mesh.material.opacity = 1; feedP[0].copy(handW); reel.localToWorld(feedP[3].set(0, .12, .03)); feedP[1].lerpVectors(handW, feedP[3], .33).y -= .04; feedP[2].lerpVectors(handW, feedP[3], .66).y -= .05; feed.set(feedP, .95, time);
+  me.line.set(handW, me.mesh.position, pl ? .2 : real ? (dheeling(me) ? 2 + me.len * 6 : .9 + me.len * 2.4) : dheeling(me) ? 4 + me.len * 20 : 1.7 + me.len * 6, wind * windAt(me.pos.x) * (pl ? .5 : 1.8), time, pl, .95); trailTail(me.mesh, dt, time);
+  me.mesh.material.opacity = 1; if (!real) { feedP[0].copy(handW); reel.localToWorld(feedP[3].set(0, .12, .03)); feedP[1].lerpVectors(handW, feedP[3], .33).y -= .04; feedP[2].lerpVectors(handW, feedP[3], .66).y -= .05; feed.set(feedP, .95, time); }
   folk.forEach((p) => p.tick(dt, time)); extras.forEach((e) => e.tick(dt, time));
   if (mode === "menu") { if (rivals.length < 3) spawn(); }
   [...rivals].forEach((r) => { stepRival(r, dt, time); trailTail(r.mesh, dt, time, r.s); putTag(r.tag, r.mesh, 2.3 * r.s); });
-  if (!duel && meTag) putTag(meTag, me.mesh);
+  if (!duel && meTag) { putTag(meTag, me.mesh); if (real) meTag.visible = false; }
   bump(dt);
   if (duel) stepDuel(dt, time); else if (mode === "play") { stepPech(dt); if (mode === "play") director(dt); } stepFallen(dt, time); moveParts(dt);
 
@@ -1514,8 +1569,8 @@ function tick(raw) {
     scaleBar("vLine", me.hp, me.hp < 35 ? "#ff6b57" : "#4ade80"); scaleBar("vTen", me.ten, me.ten > 75 ? "#ff6b57" : "#ffc800"); if (pech) scaleBar("vRiv", pech.r.hp); if (duel) { scaleBar("vRiv", foe.hp); scaleBar("vFT", foe.ten, foe.ten > 50 ? "#ff6b57" : "#ffc800"); $("cd2").style.transform = `scaleY(${foe.cd / 1.3})`; } $("cd").style.transform = `scaleY(${me.cd / 1.3})`;
     const s = Math.abs(wind), txt = (s < .22 ? "Light wind" : s < .55 ? "Steady wind" : "Strong gusts"); if (txt !== windShown) $("windTxt").textContent = windShown = txt; $("windArrow").style.transform = wind * Math.cos(view.yaw) < 0 ? "scaleX(-1)" : "";
     const mt = Math.round(30 * reach(me)); if (mt !== edges.mt) $("vLen").textContent = (edges.mt = mt) + " m";
-    edges(hf); if (!duel && seen.steer && tipT <= 0) tip("turn", "Take your kite to the edge of the view to turn. The city is all around you.", 6);
-    if (!duel) tip("steer", TOUCH ? "Drag anywhere to steer. Lay your string across a rival's string." : "Move the mouse or use WASD. Lay your string across a rival's string.", 6);
+    edges(hf); if (!duel && !real && seen.steer && tipT <= 0) tip("turn", "Take your kite to the edge of the view to turn. The city is all around you.", 6);
+    if (!duel && !real) tip("steer", TOUCH ? "Drag anywhere to steer. Lay your string across a rival's string." : "Move the mouse or use WASD. Lay your string across a rival's string.", 6);
   }
   const fl = $("flash"); if (+fl.style.opacity > 0) fl.style.opacity = Math.max(0, fl.style.opacity - raw * 1.4);
   if (callT > 0 && (callT -= raw) <= 0) $("call").classList.remove("show"); if (tipT > 0 && (tipT -= raw) <= 0) { $("tip").classList.remove("show"); if (seen.pech && seen.loot) { save.tipped = true; persist(); } }
@@ -1544,18 +1599,20 @@ function nudge(p, d, e) { if (p === me && me.over > 0) { d.x = (e.clientX - box.
 canvas.addEventListener("pointerdown", (e) => {
   audio(); if (mode !== "play") return; const now = performance.now(), mouse = e.pointerType === "mouse";
   if (duel && duel.kind === "local") { if (!mouse) drags.set(e.pointerId, { p: (e.clientX - box.x) < box.w / 2 ? foe : me, x: (e.clientX - box.x), y: (e.clientY - box.y) }); return; }
+  if (real) { const left = mouse ? e.button === 2 : e.clientX - box.x < box.w / 2, id = "p" + e.pointerId; (left ? input.dh : input.pull).add(id); if (left) tapAt = now; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} return padUI(); }
   if (mouse && e.button === 2) return thumka();
   if (now - lastTap < 280) thumka(); lastTap = now;
   if (mouse) { aim(e); input.pull.add("m"); padUI(); } else if (!drag) drag = { id: e.pointerId, x: (e.clientX - box.x), y: (e.clientY - box.y) };
   try { canvas.setPointerCapture(e.pointerId); } catch (x) {}
 });
+let tapAt = 0;
 canvas.addEventListener("pointermove", (e) => {
-  if (mode !== "play") return; if (duel && duel.kind === "local") { const d = drags.get(e.pointerId); if (d) nudge(d.p, d, e); return; } if (e.pointerType === "mouse") return aim(e);
+  if (mode !== "play" || real) return; if (duel && duel.kind === "local") { const d = drags.get(e.pointerId); if (d) nudge(d.p, d, e); return; } if (e.pointerType === "mouse") return aim(e);
   if (drag && drag.id === e.pointerId) nudge(me, drag, e);
 });
-const up = (e) => { drags.delete(e.pointerId); if (drag && drag.id === e.pointerId) drag = null; if (e.pointerType === "mouse") { input.pull.delete("m"); padUI(); } };
+const up = (e) => { const id = "p" + e.pointerId; if (input.dh.delete(id) && real && performance.now() - tapAt < 220) R.sd = -R.sd; if (input.pull.delete(id) || real) padUI(); drags.delete(e.pointerId); if (drag && drag.id === e.pointerId) drag = null; if (e.pointerType === "mouse") { input.pull.delete("m"); padUI(); } };
 addEventListener("pointerup", up); addEventListener("pointercancel", up); canvas.addEventListener("contextmenu", (e) => e.preventDefault());
-function padUI() { $("dheel").classList.toggle("on", input.dh.size > 0); $("dheel2").classList.toggle("on", input2.dh.size > 0); $("kheench").classList.toggle("on", pulling()); $("kheench2").classList.toggle("on", input2.pull.size > 0); }
+function padUI() { $("zl").classList.toggle("on", input.dh.size > 0); $("zr").classList.toggle("on", pulling()); $("dheel").classList.toggle("on", input.dh.size > 0); $("dheel2").classList.toggle("on", input2.dh.size > 0); $("kheench").classList.toggle("on", pulling()); $("kheench2").classList.toggle("on", input2.pull.size > 0); }
 [["kheench", input], ["kheench2", input2]].forEach(([id, inp]) => { const kb = $(id); kb.addEventListener("pointerdown", (e) => { e.preventDefault(); audio(); inp.pull.add("b"); padUI(); try { kb.setPointerCapture(e.pointerId); } catch (x) {} });
 ["pointerup", "pointercancel", "lostpointercapture"].forEach((n) => kb.addEventListener(n, () => { inp.pull.delete("b"); padUI(); })); kb.addEventListener("contextmenu", (e) => e.preventDefault()); });
 $("thumka").addEventListener("pointerdown", (e) => { e.preventDefault(); audio(); thumka(); });
@@ -1598,7 +1655,7 @@ $("hPull").textContent = (TOUCH ? "Hold the big button" : "Hold mouse button or 
 $("hDheel").textContent = (TOUCH ? "Hold Dheel" : "Hold Q") + " to let line run. The wind carries the kite far away while it spins and sinks a little. Let go and it stays out there";
 $("hJerk").textContent = (TOUCH ? "Tap the small button or double-tap" : "Shift or right-click") + " for a sharp cut";
 $("hLocal").textContent = TOUCH ? "Each player gets half the screen" : "WASD, Space, Q, E against arrows, Enter, slash, Shift";
-const refreshStart = () => { const [c, w] = TOUR[save.level - 1]; $("bPlay").innerHTML = `Play stage ${save.level}<small>${CITIES[c].name}, ${WEATHER[w].name.toLowerCase()}</small>`; };
+const refreshStart = () => { const [c, w] = TOUR[save.level - 1]; $("bPlay").innerHTML = `Easy flying: stage ${save.level}<small>Steer with your finger. ${CITIES[c].name}, ${WEATHER[w].name.toLowerCase()}</small>`; const [c2, w2] = TOUR[save.rl - 1]; $("bReal").innerHTML = `Asli Patangbazi: stage ${save.rl}<small>Real flying with kheench and dheel. ${CITIES[c2].name}, ${WEATHER[w2].name.toLowerCase()}</small>`; };
 const click = (id, f) => $(id).addEventListener("click", () => { audio(); f(); });
 const SHEETS = ["help", "stages", "duel", "net", "board", "title", "leave", "scr", "legal"];
 const TERMS_ON = "2026-12-31"; $("tOk").checked = save.agreed === TERMS_ON; $("tName").value = save.name || ""; const drawName = () => { $("bName").textContent = `Name: ${save.name || "Player"}`; const at = board.findIndex((e) => keyOf(e.n) === keyOf(save.name || "Player")); $("hBoard").textContent = at < 0 ? "Top 100 kite fighters" : `Your rank: ${at + 1} of ${board.length}`; };
@@ -1608,16 +1665,16 @@ click("bBoard", showBoard); click("bBoardE", showBoard); click("bBoardX", closeS
 click("bLeave", () => { const net1 = duel && duel.kind === "net"; if (!net1) setMode("pause"); $("lInfo").textContent = duel ? "This duel ends and does not count." : runBase + score > 0 ? `Your ${runBase + score} points will go on the leaderboard.` : "You have no points yet in this run."; openSheet("leave"); }); click("bStay", () => { closeSheets(); if (mode === "pause") setMode("play"); }); click("bLeaveY", goHome);
 function openSheet(id) { closeSheets(); $(id).classList.add("open"); document.body.classList.add("sheet"); }
 function closeSheets() { SHEETS.forEach((i) => $(i).classList.remove("open")); document.body.classList.remove("sheet"); }
-function goHome() { bankRun(); runLive = false; runBase = 0; netClose(); endDuel(); clearSky(); closeSheets(); boss = null; relaunch(); refreshStart(); drawName(); setMode("menu"); }
+function goHome() { bankRun(); setReal(false); runLive = false; runBase = 0; netClose(); endDuel(); clearSky(); closeSheets(); boss = null; relaunch(); refreshStart(); drawName(); setMode("menu"); }
 function doPause() { if (duel && duel.kind === "net") { $("pInfo").textContent = "The duel keeps going while this is open."; $("bRetry").hidden = $("bHD").hidden = true; $("pause").classList.add("open"); return; } $("bRetry").hidden = $("bHD").hidden = false; $("bRetry").textContent = duel ? "Restart duel" : "Restart stage"; setMode("pause"); }
-click("bPlay", () => startLevel(save.level)); click("bHelp", () => openSheet("help")); ["bHelpX", "bStagesX", "bDuelX"].forEach((b) => click(b, closeSheets)); click("bNetX", () => { netClose(); closeSheets(); }); click("bHome", goHome); click("bHomeP", goHome);
+click("bReal", () => { setReal(true); startLevel(save.rl); }); click("bPlay", () => { setReal(false); startLevel(save.level); }); click("bHelp", () => openSheet("help")); ["bHelpX", "bStagesX", "bDuelX"].forEach((b) => click(b, closeSheets)); click("bNetX", () => { netClose(); closeSheets(); }); click("bHome", goHome); click("bHomeP", goHome);
 click("bStages", () => {
-  const G = $("sGrid"); G.innerHTML = ""; TOUR.forEach(([c, w], i) => { const n = i + 1, b = document.createElement("button"), st = save.stars[n] || 0; b.disabled = n > save.level; b.innerHTML = `<b>${n}</b>${CITIES[c].name}<small>${b.disabled ? "Locked" : WEATHER[w].name}</small>` + (b.disabled ? "" : `<span class="pips">${[1, 2, 3].map((k) => `<i class="${k <= st ? "on" : ""}"></i>`).join("")}</span>`); b.onclick = () => { closeSheets(); startLevel(n); }; G.appendChild(b); }); openSheet("stages");
+  const G = $("sGrid"); G.innerHTML = ""; TOUR.forEach(([c, w], i) => { const n = i + 1, b = document.createElement("button"), st = save.stars[n] || 0; b.disabled = n > save.level; b.innerHTML = `<b>${n}</b>${CITIES[c].name}<small>${b.disabled ? "Locked" : WEATHER[w].name}</small>` + (b.disabled ? "" : `<span class="pips">${[1, 2, 3].map((k) => `<i class="${k <= st ? "on" : ""}"></i>`).join("")}</span>`); b.onclick = () => { closeSheets(); setReal(false); startLevel(n); }; G.appendChild(b); }); openSheet("stages");
 });
 let setup = "cpu"; const skyName = () => `${CITIES[cityKey].name}, ${WEATHER[W.key].name.toLowerCase()} (change)`;
 function drawDuel() { $("dT").textContent = setup === "cpu" ? "Vs computer" : "2 players, one device"; $("dP").textContent = setup === "cpu" ? "First to 3 cuts wins. Fly past your opponent so the strings cross." : TOUCH ? "First to 3 cuts wins. Each player drags on their own half and uses the buttons in their corner. Works best sideways." : "First to 3 cuts wins. Left: WASD to steer, Space kheench, Q dheel, E thumka. Right: arrows, Enter kheench, / dheel, right Shift thumka."; $("dDiff").hidden = setup !== "cpu"; $("bDuelSky").textContent = skyName();
   $("oDiff").innerHTML = ""; for (const k in DIFF) { const b = document.createElement("button"); b.className = k === diff ? "on" : ""; b.innerHTML = `${DIFF[k].name}<small>${DIFF[k].sub}</small>`; b.onclick = () => { diff = k; drawDuel(); }; $("oDiff").appendChild(b); } }
-click("bCpu", () => { setup = "cpu"; drawDuel(); openSheet("duel"); }); click("bLocal", () => { setup = "local"; drawDuel(); openSheet("duel"); }); click("bDuel", () => { closeSheets(); startDuel(setup); }); click("bDuelSky", () => { closeSheets(); drawSky(); sheet("sky"); skyBack = true; });
+click("bCpu", () => { setup = "cpu"; drawDuel(); openSheet("duel"); }); click("bLocal", () => { setup = "local"; drawDuel(); openSheet("duel"); }); click("bDuel", () => { closeSheets(); setReal(false); startDuel(setup); }); click("bDuelSky", () => { closeSheets(); drawSky(); sheet("sky"); skyBack = true; });
 click("bNet", () => { $("nName").value = save.name; $("nForm").hidden = false; nmsg("The host's city and weather are used."); openSheet("net"); }); click("bHost", () => netOpen(true)); click("bJoin", () => netOpen(false));
 const drawZoom = () => ($("bZoom").textContent = { .8: "Wide", 1: "1x", 1.5: "Close" }[zoom]);
 function setZoom(z) { zoom = save.zoom = z; persist(); drawZoom(); resize(); } click("bZoom", () => setZoom(ZOOMS[(ZOOMS.indexOf(zoom) + 1) % 3])); drawZoom();
@@ -1658,9 +1715,9 @@ function drawSky() {
   mk($("oCity"), CITIES, cityKey, buildCity); mk($("oWea"), WEATHER, W.key, setWeather); mk($("oRoof"), ROOFTYPES, save.roof, setRoof); mk($("oDens"), DENSITY, save.dens, setDensity);
 }
 function drawCry() { const h = $("oCry"); h.innerHTML = ""; for (const [k, n, w] of [["mix", "Surprise me", "A different shout each time"], ...Object.keys(CRIES).map((k) => [k, CRIES[k].name, CRIES[k].word])]) { const b = document.createElement("button"); b.className = k === save.cry ? "on" : ""; b.innerHTML = `${n}<small>${w}</small>`; b.onclick = () => { audio(); save.cry = k; save.shout = $("sShout").checked = true; persist(); drawCry(); lastShout = -9; shout(false, k === "mix" ? "" : k); }; h.appendChild(b); } }
-function drawSnd() { drawCry(); const h = $("oMus"); h.innerHTML = ""; for (const k in TRACKS) { const b = document.createElement("button"); b.className = k === save.music ? "on" : ""; b.innerHTML = `${TRACKS[k].name}<small>${TRACKS[k].sub}</small>`; b.onclick = () => { audio(); save.music = k; beatN = 0; persist(); drawSnd(); }; h.appendChild(b); } $("sVol").value = save.vol; $("sShout").checked = save.shout; $("sSpark").checked = save.sparks; $("sBuzz").checked = save.buzz; $("rBuzz").style.display = canBuzz && TOUCH ? "" : "none"; }
+function drawSnd() { drawCry(); const h = $("oMus"); h.innerHTML = ""; for (const k in TRACKS) { const b = document.createElement("button"); b.className = k === save.music ? "on" : ""; b.innerHTML = `${TRACKS[k].name}<small>${TRACKS[k].sub}</small>`; b.onclick = () => { audio(); save.music = k; beatN = 0; persist(); drawSnd(); }; h.appendChild(b); } $("sVol").value = save.vol; $("sShout").checked = save.shout; $("sSpark").checked = save.sparks; $("sNose").checked = save.nose; $("sBuzz").checked = save.buzz; $("rBuzz").style.display = canBuzz && TOUCH ? "" : "none"; }
 ["bSnd", "bSnd0"].forEach((b) => click(b, () => { drawSnd(); $("snd").classList.add("open"); document.body.classList.add("sheet"); })); click("bSndX", () => { $("snd").classList.remove("open"); document.body.classList.remove("sheet"); });
-$("sVol").addEventListener("input", (e) => { save.vol = +e.target.value; persist(); }); $("sShout").addEventListener("change", (e) => { save.shout = e.target.checked; persist(); lastShout = -9; if (save.shout) shout(); }); $("sBuzz").addEventListener("change", (e) => { save.buzz = e.target.checked; persist(); buzz([40, 40, 40], 0); }); $("sSpark").addEventListener("change", (e) => { save.sparks = e.target.checked; persist(); });
+$("sVol").addEventListener("input", (e) => { save.vol = +e.target.value; persist(); }); $("sShout").addEventListener("change", (e) => { save.shout = e.target.checked; persist(); lastShout = -9; if (save.shout) shout(); }); $("sNose").addEventListener("change", (e) => { save.nose = e.target.checked; persist(); }); $("sBuzz").addEventListener("change", (e) => { save.buzz = e.target.checked; persist(); buzz([40, 40, 40], 0); }); $("sSpark").addEventListener("change", (e) => { save.sparks = e.target.checked; persist(); });
 let tab = "k";
 function fillFilter() { $("gF").innerHTML = ["All", ...(tab === "k" ? SIL : tab === "m" ? THREADS : ["Neon", "Deep", "Pale", "Dusty", "Dark", "Metal"])].map((o) => `<option>${o}</option>`).join(""); }
 const stat = (n, v) => `<div class="st"><span>${n}</span><div class="bar"><i style="width:${v}%"></i></div></div>`;
