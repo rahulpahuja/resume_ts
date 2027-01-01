@@ -97,6 +97,7 @@ const Actions = () => (
     <Button label="Email me" variant="secondary" size="lg" href="mailto:therahulpahuja@gmail.com" />
     <Button label="LinkedIn" variant="secondary" size="lg" href="https://linkedin.com/in/therahulpahuja" />
     <Button label="GitHub" variant="secondary" size="lg" href="https://github.com/rahulpahuja" />
+    <Button label="View in 3D" variant="secondary" size="lg" href="/?v=3d" />
     <Button label="App Icon Resizer" variant="secondary" size="lg" href="/app-icon-resizer/" />
     <Button label="Game" variant="secondary" size="lg" href="/game/" className="game-btn" icon={<img src="/game/icon-192.png" alt="" width={32} height={32} />} />
   </div>
