@@ -32,7 +32,7 @@ SOFTWARE.
   Third-party photos, models and libraries stay under their own licences, listed in the game and below.
 -->
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-knS7zsjZYWhibHMrXTHHdaqM+36qBZm+wMF1kIosHOI=' 'sha256-vMI6FTHAvvxrRJBQsSFUaRHM3NNxGfvSEKr34YD28Ew=' 'sha256-aVMMOsCkui3lYog0XVFODeUTo9ipKk+zhFTPjRyhl3o='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-knS7zsjZYWhibHMrXTHHdaqM+36qBZm+wMF1kIosHOI=' 'sha256-vMI6FTHAvvxrRJBQsSFUaRHM3NNxGfvSEKr34YD28Ew=' 'sha256-Kf0mglztDNzzvmEuhwTVXopJgoDYQkhQ/4xKeXmfDH4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="description" content="Kati Patang: a 3D kite fighting game over the rooftops of India." />
 <meta name="author" content="Rahul Pahuja" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -239,6 +239,7 @@ SOFTWARE.
     <div class="col"><button id="thumka2"><span class="cd" id="cd2"></span>Thumka</button><button id="dheel2" class="dheel">Dheel</button></div>
     <button id="kheench2">Kheench</button>
   </div>
+  <button class="ib hud" id="bFs" hidden></button>
   <div class="hud" id="walk" role="group" aria-label="Walk"><i class="wu"></i><i class="wl"></i><i class="wr"></i><i class="wd"></i><span>Walk</span></div>
   <div class="zone hud" id="zl"><b>Dheel</b>hold left side<br />tap to turn the other way</div><div class="zone hud" id="zr"><b>Kheench</b>hold right side<br />quick tap: thumka</div>
   <div class="edge hud" id="edgel"></div><div class="edge hud" id="edger" style="left:auto;right:10px"></div>
@@ -2109,6 +2110,12 @@ const docEl = document.documentElement, canFull = docEl.requestFullscreen || doc
 const installed = navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone), (display-mode: fullscreen)").matches); let askInstall = null;
 addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); askInstall = e; }); addEventListener("appinstalled", () => ($("bA2h").hidden = true)); $("bA2h").hidden = !!installed;
 click("bA2h", async () => { if (askInstall) { const a = askInstall; askInstall = null; a.prompt(); try { const r = await a.userChoice; if (r.outcome === "accepted") $("bA2h").hidden = true; } catch (e) {} return; } const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1), h = $("a2L"); h.textContent = ""; for (const t of ios ? ["Tap the Share button in Safari", "Choose Add to Home Screen", "Tap Add"] : ["Open your browser menu", "Choose Add to home screen or Install app", "Confirm"]) { const l = document.createElement("li"); l.textContent = t; h.appendChild(l); } openSheet("a2h"); }); click("bA2x", closeSheets);
+// Full screen: one button to enter and leave. Where the browser has no full screen (iPhone), it shows the home screen steps instead
+const isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+function goFull(on) { if (on === isFull()) return; try { const p = on ? canFull.call(docEl, { navigationUI: "hide" }) : (document.exitFullscreen || document.webkitExitFullscreen).call(document); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+const showFs = () => { const on = isFull(); $("bFs").hidden = !TOUCH || !!installed; $("bFs").innerHTML = `<svg viewBox="0 0 24 24"><path d="${on ? "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" : "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"}"/></svg><span>${on ? "Exit" : "Full screen"}</span>`; $("bFs").setAttribute("aria-label", on ? "Exit full screen" : "Enter full screen"); };
+["fullscreenchange", "webkitfullscreenchange"].forEach((n) => document.addEventListener(n, () => { showFs(); resize(); setTimeout(settle, 250); }));
+click("bFs", () => { if (canFull) return goFull(!isFull()); if (mode === "play") doPause(); $("bA2h").click(); }); showFs();
 const pickRow = (id, list, cur, fn) => { const h = $(id); h.innerHTML = ""; list.forEach(([v, name]) => { const b = document.createElement("button"); b.textContent = name; b.className = v === cur ? "on" : ""; b.setAttribute("aria-pressed", v === cur); b.onclick = () => { fn(v); persist(); drawScr(); resize(); tick(.0001); }; h.appendChild(b); }); };
 function drawScr() { pickRow("oSize", [[100, "Full"], [90, "90%"], [80, "80%"], [70, "70%"]], save.size, (v) => (save.size = v)); pickRow("oBtn", [[.85, "Small"], [1, "Normal"], [1.2, "Large"]], save.btn, (v) => (save.btn = v)); }
 ["bScr", "bScr0"].forEach((b) => click(b, () => { drawScr(); openSheet("scr"); })); click("bScrX", closeSheets);
