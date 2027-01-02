@@ -32,7 +32,7 @@ SOFTWARE.
   Third-party photos, models and libraries stay under their own licences, listed in the game and below.
 -->
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-knS7zsjZYWhibHMrXTHHdaqM+36qBZm+wMF1kIosHOI=' 'sha256-vMI6FTHAvvxrRJBQsSFUaRHM3NNxGfvSEKr34YD28Ew=' 'sha256-xNN+yN4u74K2eFfc9RAN9u1SxEGCgixCTMnSdZsXfH4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-knS7zsjZYWhibHMrXTHHdaqM+36qBZm+wMF1kIosHOI=' 'sha256-vMI6FTHAvvxrRJBQsSFUaRHM3NNxGfvSEKr34YD28Ew=' 'sha256-iR2WQTPpoGLe6yqeiljiVIx2v3/dTe9ucXJX7KW4Wao='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="description" content="Kati Patang: a 3D kite fighting game over the rooftops of India." />
 <meta name="author" content="Rahul Pahuja" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -147,7 +147,7 @@ SOFTWARE.
   .blist { max-height: 46vh; overflow-y: auto; margin-bottom: 12px; touch-action: pan-y; } #eB { max-height: none; } .br { display: grid; grid-template-columns: 34px 1fr auto 58px; gap: 8px; align-items: center; min-height: 38px; padding: 0 8px; border-top: 1px solid rgba(255,255,255,.12); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; } .br span:nth-child(2) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .br span:nth-child(3) { font-size: 12px; font-weight: 500; color: #d8c3a5; } .br span:last-child { text-align: right; } .br.t1 span:first-child, .br.t2 span:first-child, .br.t3 span:first-child { color: var(--gold); font-size: 19px; } .br.me { background: var(--gold); color: var(--ink); border-radius: 5px; } .br.me span { color: var(--ink) !important; }
   .modes button:disabled { opacity: .62; cursor: default; } .gsec { grid-column: 1 / -1; font-weight: 800; color: #ffe08a; margin-top: 6px; } .sw { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; } .sw button { height: 44px; border-radius: 6px; border: 1.5px solid rgba(255,255,255,.25); } .sw .on { outline: 3px solid #fff; outline-offset: -5px; }
   #walk { position: absolute; z-index: 5; left: calc(12px + var(--sl)); bottom: calc(14px + var(--sb)); width: 124px; height: 124px; border-radius: 50%; background: rgba(21,17,15,.5); border: 2px solid rgba(255,236,204,.4); touch-action: none; transform: scale(min(var(--bs, 1), 1)); transform-origin: 0 100%; cursor: pointer; } #walk span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; font-weight: 700; pointer-events: none; } #walk i { position: absolute; width: 0; height: 0; border: 13px solid transparent; pointer-events: none; opacity: .85; } .wu { left: 47px; top: -3px; border-bottom-color: #ffeccc !important; } .wd { left: 47px; bottom: -3px; border-top-color: #ffeccc !important; } .wl { top: 47px; left: -3px; border-right-color: #ffeccc !important; } .wr { top: 47px; right: -3px; border-left-color: #ffeccc !important; } #walk .wu.on { border-bottom-color: var(--gold) !important; } #walk .wd.on { border-top-color: var(--gold) !important; } #walk .wl.on { border-right-color: var(--gold) !important; } #walk .wr.on { border-left-color: var(--gold) !important; } body.duel #walk, body.duel #mLeft { display: none; } #mLeft span { overflow: visible !important; text-overflow: clip !important; white-space: nowrap; letter-spacing: -.02em; } #mLeft.low b { color: #ff8d78; }
-  body.free .prog, body.free .lives, body.free .meters .m:nth-child(1), body.free .meters .m:nth-child(2) { display: none !important; } body.free .score { min-width: 128px; }
+  body.free .prog, body.free .lives, body.free:not(.fp) .meters .m:nth-child(1), body.free .meters .m:nth-child(2) { display: none !important; } body.free .score { min-width: 128px; }
   .a2h { display: flex; align-items: center; justify-content: center; gap: 8px; } .a2h[hidden] { display: none; } .a2h svg { width: 20px; height: 20px; fill: none; stroke: var(--gold); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; } .a2l { padding-left: 22px; font-size: 17px; line-height: 1.6; margin: 0 0 12px; }
   .home h1 { font-size: 46px; text-align: center; margin-bottom: 4px; } .hello { text-align: center; margin: 0 0 16px; font-size: 15px; } .lk.mid { display: block; margin: -2px auto 14px; } .seg { display: grid; grid-template-columns: 1fr 1fr; background: #150e0b; border-radius: 10px; padding: 4px; margin-bottom: 12px; } .seg button { border: 0; background: none; color: var(--paper); border-radius: 7px; padding: 9px 6px; display: grid; gap: 1px; text-align: center; font-size: 15px; } .seg small { font-size: 12px; opacity: .85; } .seg .on { background: #4a382e; box-shadow: inset 0 0 0 2px var(--gold); } .go { min-height: 68px; font-size: 24px; display: grid; align-content: center; justify-items: center; border-radius: 10px; } .go small { font-size: 13px; font-weight: 600; } .go[hidden] { display: none; }
   .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; } .tiles button { border: 0; border-radius: 10px; background: #33261f; color: var(--paper); padding: 12px 8px; display: grid; justify-items: center; gap: 2px; } .tiles svg { width: 54px; height: 36px; } .tiles b { font-size: 16px; } .tiles small { font-size: 12px; opacity: .85; } .dock { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(255,255,255,.14); margin: 0 -8px -8px; padding-top: 8px; } .dock button { border: 0; background: none; color: var(--paper); font-size: 12px; font-weight: 700; display: grid; justify-items: center; gap: 4px; min-height: 52px; align-content: center; } .dock svg { width: 24px; height: 24px; fill: none; stroke: var(--gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -205,6 +205,16 @@ SOFTWARE.
   @media (max-height: 480px) { .box { padding: 16px 20px 12px; max-width: 560px; } .box h1 { font-size: 28px; } .modes { grid-template-columns: 1fr 1fr; } #kheench { width: 92px; height: 92px; font-size: 15px; } #thumka { width: 62px; height: 62px; font-size: 13px; } .dheel { width: 72px; height: 72px; font-size: 14px; } .pad small { display: none; } .pad { bottom: calc(10px + var(--sb)); gap: 10px; } .pad .col { gap: 6px; } .meters { top: calc(12px + var(--st)); left: calc(306px + var(--sl)); width: 172px; padding: 5px 9px; } .m { height: 15px; } #call { top: 18%; } #tip { bottom: auto; top: calc(116px + var(--st)); max-width: 46vw; font-size: 13px; }
     body.duel .meters { left: calc(174px + var(--sl)); } }
   @media (max-width: 480px) { .meters { width: 176px; } .score { min-width: 112px; padding-left: 14px; } .topleft { gap: 5px; } .ib { padding: 0 8px; min-width: 42px; } }
+  /* Clean sky: while flying, only what you need right now is on screen. The rest lives in the pause menu */
+  #bLeave, #mLen, #wind, #vLevel, .pad small { display: none !important; } #mLeft:not(.low) { display: none !important; }
+  body.duel .meters .m:nth-child(2), body.duel #mFoeT { display: none; } body.duel.pull1 .meters .m:nth-child(2), body.duel.pull2 #mFoeT { display: grid; }
+  body.duel .meters { background: none; text-shadow: 0 1px 3px #000, 0 0 2px #000; }
+  #game #kheench { width: 74px; height: 74px; font-size: 13.5px; opacity: .88; } #game #thumka, #game #dheel { width: 54px; height: 54px; font-size: 11.5px; opacity: .88; } .pad { gap: 10px !important; } .pad button { border-width: 2px; }
+  body.local #game #kheench, body.local #game #kheench2 { width: 64px; height: 64px; font-size: 12.5px; } body.local #game :is(#thumka, #thumka2, #dheel, #dheel2) { width: 52px; height: 52px; font-size: 11px; }
+  .score { background: none !important; clip-path: none !important; text-shadow: 0 1px 4px #000, 0 0 2px #000; } .score::before, .score::after { display: none !important; }
+  #walk { background: rgba(21,17,15,.18); border-color: rgba(255,236,204,.25); } #walk span { display: none; } #walk i { opacity: .55; }
+  .edge { background: none !important; font-size: 13px; opacity: .85; text-shadow: 0 1px 3px #000, 0 0 2px #000; }
+  #bFs { position: static; width: 100%; justify-content: center; } #tip { font-size: 14px; font-weight: 600; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -240,7 +250,6 @@ SOFTWARE.
     <div class="col"><button id="thumka2"><span class="cd" id="cd2"></span>Thumka</button><button id="dheel2" class="dheel">Dheel</button></div>
     <button id="kheench2">Kheench</button>
   </div>
-  <button class="ib hud" id="bFs" hidden></button>
   <div class="hud" id="walk" role="group" aria-label="Walk"><i class="wu"></i><i class="wl"></i><i class="wr"></i><i class="wd"></i><span>Walk</span></div>
   <div class="zone hud" id="zl"><b>Dheel</b>hold left side<br />tap to turn the other way</div><div class="zone hud" id="zr"><b>Kheench</b>hold right side<br />quick tap: thumka</div>
   <div class="edge hud" id="edgel"></div><div class="edge hud" id="edger" style="left:auto;right:10px"></div>
@@ -267,8 +276,9 @@ SOFTWARE.
 
   <div class="ov" id="legal"><div class="box" style="max-width:560px"><h2 id="gT"></h2><div class="legal" id="gB"></div><button class="sec" id="bWipe">Delete my data</button><button class="big" id="bLegalX">Done</button></div></div>
 
-  <div class="ov" id="free"><div class="box"><h2>Freestyle flying</h2><p>Nobody can cut you here. Just fly and try tricks.</p>
-    <button class="prow" id="rPlace"><span>Fly from</span><b></b></button><div class="grp">Controls</div><div class="opts" id="oFly"></div>    <button class="big" id="bFreeGo">Start flying</button><button class="sec" id="bFreeX">Back</button></div></div>
+  <div class="ov" id="free"><div class="box"><h2>Freestyle flying</h2><p>Fly as long as you like, at any place. No lives, no end.</p>
+    <button class="prow" id="rPlace"><span>Fly from</span><b></b></button><div class="grp" style="margin-top:14px">Other kites</div><div class="opts" id="oPech"></div><div class="grp">Controls</div><div class="opts" id="oFly"></div>
+    <button class="big" id="bFreeGo">Start flying</button><button class="sec" id="bFreeX">Back</button></div></div>
 
   <div class="ov" id="leave"><div class="box"><h2>Leave this game?</h2><p id="lInfo"></p><button class="big" id="bStay">Keep flying</button><button class="sec" id="bLeaveY">Leave game</button></div></div>
 
@@ -278,7 +288,7 @@ SOFTWARE.
     <div class="seg" role="group" aria-label="How do you want to fly?"><button id="sgR"><b>Real flying</b><small>Pull and release the string</small></button><button id="sgE"><b>Easy flying</b><small>Drag to steer</small></button></div>
     <button class="big go" id="bReal"></button><button class="big go" id="bPlay"></button>
     <button class="prow" id="bWhere"><span>Play at</span><b></b></button><button class="lk mid" id="bStages">Choose another stage</button>
-    <div class="tiles"><button id="bFree"><svg viewBox="0 0 48 32"><path d="M24 3l11 11-11 13L13 14z" fill="#ffc800"/><path d="M24 3v24M14 13c6-6 14-6 20 0" stroke="#5a2a12" stroke-width="1.6" fill="none"/></svg><b>Freestyle</b><small>Fly alone, no fights</small></button><button id="bVs"><svg viewBox="0 0 48 32"><path d="M15 5l9 9-9 11-9-11z" fill="#e0452f"/><path d="M34 5l9 9-9 11-9-11z" fill="#37a0e0"/><path d="M15 5v20M34 5v20" stroke="#3a1a0c" stroke-width="1.5"/></svg><b>1 vs 1</b><small>Computer or a friend</small></button></div>
+    <div class="tiles"><button id="bFree"><svg viewBox="0 0 48 32"><path d="M24 3l11 11-11 13L13 14z" fill="#ffc800"/><path d="M24 3v24M14 13c6-6 14-6 20 0" stroke="#5a2a12" stroke-width="1.6" fill="none"/></svg><b>Freestyle</b><small>Cut kites, no limits</small></button><button id="bVs"><svg viewBox="0 0 48 32"><path d="M15 5l9 9-9 11-9-11z" fill="#e0452f"/><path d="M34 5l9 9-9 11-9-11z" fill="#37a0e0"/><path d="M15 5v20M34 5v20" stroke="#3a1a0c" stroke-width="1.5"/></svg><b>1 vs 1</b><small>Computer or a friend</small></button></div>
     <button class="sec a2h" id="bA2h"><svg viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M5 19h14"/></svg>Add to home screen</button>
     <div class="dock"><button id="bGear0"><svg viewBox="0 0 24 24"><path d="M12 3l7 7-7 9-7-9zM12 3v16"/></svg>Kites</button><button id="bBoard"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>Ranks</button><button id="bSet"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6"/></svg>Settings</button><button id="bHelp"><svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 18v.5"/></svg>Help</button></div><span id="hBoard" hidden></span>
   </div></div>
@@ -304,14 +314,14 @@ SOFTWARE.
       <li><b>Thumka</b><span id="hJerk"></span></li>
       <li><b>Walk</b><span id="hWalk"></span></li>
       <li><b>Thread</b><span>Your charkhi holds 2,000 m. Every kite you lose takes its line with it</span></li>
-      <li><b>Freestyle</b><span>Fly alone from a street, a park, a beach or a rooftop. Nobody can cut you</span></li>
+      <li><b>Freestyle</b><span>Fly at any place with no lives to lose. Cut kite after kite, or switch pench off and only do tricks</span></li>
       <li><b>Loot</b><span>Catch a cut kite as it falls for bonus points</span></li>
     </ul>
     <p>In duels, short pulls cut best because a tense line cuts less. Watch your opponent's tension: past half, a thumka hits hardest.</p>
     <button class="big" id="bHelpX">Done</button>
   </div></div>
 
-  <div class="ov" id="stages"><div class="box" style="max-width:640px"><h2>Stages</h2>
+  <div class="ov" id="stages"><div class="box" style="max-width:640px"><h2>50 stages</h2>
     <div class="stg" id="sGrid"></div><button class="sec" id="bStagesX">Back</button>
   </div></div>
 
@@ -333,7 +343,7 @@ SOFTWARE.
     <h2>Paused</h2><p id="pInfo"></p>
     <button class="big" id="bResume">Resume</button>
     <div class="two"><button class="sec" id="bGear">Kites and dress</button><button class="sec" id="bSky">City and weather</button></div>
-    <div class="two"><button class="sec" id="bMute"></button><button class="sec" id="bZoom"></button></div>
+    <div class="two"><button class="sec" id="bMute"></button><button class="sec" id="bZoom"></button><button class="sec" id="bFs" hidden></button></div>
     <div class="two"><button class="sec" id="bSnd">Music, effects</button><button class="sec" id="bScr">Screen, buttons</button></div>
     <div class="two"><button class="sec" id="bRetry">Restart</button><button class="sec" id="bHomeP">Leave game</button></div>
   </div></div>
@@ -443,7 +453,7 @@ THREADS.forEach((thread, t) => COATS.forEach((coat, c) => DYES.forEach(([dye, co
 const HUES = [["Crimson", 352], ["Scarlet", 6], ["Sindoor", 14], ["Tangerine", 24], ["Kesar", 33], ["Marigold", 42], ["Turmeric", 50], ["Lemon", 58], ["Lime", 78], ["Parrot", 98], ["Mehendi", 122], ["Emerald", 146], ["Jade", 162], ["Teal", 176], ["Aqua", 188], ["Sky", 200], ["Peacock", 212], ["Royal", 226], ["Indigo", 244], ["Violet", 264], ["Jamun", 284], ["Magenta", 304], ["Rani", 324], ["Rose", 340]];
 const hslHex = (h, s, l) => "#" + new THREE.Color().setHSL(h / 360, s, l).getHexString();
 const COLOURS = HUES.flatMap(([n, h]) => [["Neon", 1, .56], ["Deep", .85, .4], ["Pale", .75, .76], ["Dusty", .4, .56], ["Dark", .8, .27]].map(([p, sa, l]) => ({ name: p + " " + n, hex: hslHex(h, sa, l), fam: p }))).concat([["Paper White", "#f7f4ec"], ["Silver Glass", "#b9c2cc"], ["Steel", "#6d7782"], ["Kajal Black", "#1b1b20"], ["Zari Gold", "#cf9f2f"], ["Copper", "#a9602f"]].map(([name, hex]) => ({ name, hex, fam: "Metal" }))); // 126 thread colours
-let save = { kite: "k0", manjha: "m2", best: 0, level: 1, muted: false, hd: true, tipped: false, stars: {}, zoom: 1, name: "", dye: "", music: "dhol", vol: 70, shout: true, cry: "mix", size: 100, btn: 1, rl: 1, fplace: "beach", where: "", fstyle: "real", fwea: "sun", ftricks: 0, roofCity: "", arrow: false, multi: true, sky2: "folk", seenFolk: false, sky3: "normal", dayc: true, floors: 3, fly: "real", rt: null, full: TOUCH, turn: "auto", cut: "full", cloth: "plain", slv: "#efe8da", sparks: false, vib: true, roof: "mix", dens: TOUCH ? "normal" : "many" };
+let save = { kite: "k0", manjha: "m2", best: 0, level: 1, muted: false, hd: true, tipped: false, stars: {}, zoom: 1, name: "", dye: "", music: "dhol", vol: 70, shout: true, cry: "mix", size: 100, btn: 1, rl: 1, fplace: "beach", where: "", fpech: true, fcuts: 0, fstyle: "real", fwea: "sun", ftricks: 0, roofCity: "", arrow: false, multi: true, sky2: "folk", seenFolk: false, sky3: "normal", dayc: true, floors: 3, fly: "real", rt: null, full: TOUCH, turn: "auto", cut: "full", cloth: "plain", slv: "#efe8da", sparks: false, vib: true, roof: "mix", dens: TOUCH ? "normal" : "many" };
 try { Object.assign(save, JSON.parse(Vault.get("patangbazi.v2") || "{}")); } catch (e) {}
 if (!["mix", "pakka", "kacha", "shade", "classic"].includes(save.roof)) save.roof = "mix";
 if (![100, 90, 80, 70].includes(save.size)) save.size = 100; if (![.85, 1, 1.2].includes(save.btn)) save.btn = 1;
@@ -467,7 +477,7 @@ function audio() {
     const n = ac.createBufferSource(); n.buffer = noiseBuf; n.loop = true;
     const f = ac.createBiquadFilter(); f.type = "bandpass"; f.frequency.value = 420; f.Q.value = .6;
     windGain = ac.createGain(); windGain.gain.value = .03; n.connect(f); f.connect(windGain); windGain.connect(master); n.start();
-    warmCries(); loadClips();
+    warmThumka(); warmCries(); loadClips();
   }
   if (ac.state === "suspended") ac.resume().catch(() => {});
   return ac;
@@ -483,15 +493,22 @@ function hiss(freq, dur, vol, at = 0, type = "bandpass", bus = master) {
   n.buffer = noiseBuf; f.type = type; f.frequency.value = freq; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0008, t + dur);
   n.connect(f); f.connect(g); g.connect(bus); n.start(t, rnd(1)); n.stop(t + dur + .02);
 }
-// Thumka: the kite whips round. Air rushing over paper, the paper rattling on its bamboo, and the string snapping tight
-function whooshTo(c, out, noise, t, v) {
-  const env = (pts) => { const g = c.createGain(); g.gain.setValueAtTime(.0001, t); pts.forEach(([a, b]) => g.gain.linearRampToValueAtTime(b * v + .0001, t + a)); g.connect(out); return g; }, src = (rate) => { const n = c.createBufferSource(); n.buffer = noise; n.loop = true; n.playbackRate.value = rate; n.start(t, Math.random()); n.stop(t + .85); return n; };
-  const air = c.createBiquadFilter(); air.type = "bandpass"; air.Q.value = 1.1; air.frequency.setValueAtTime(240, t); air.frequency.exponentialRampToValueAtTime(1500, t + .17); air.frequency.exponentialRampToValueAtTime(330, t + .62); src(1).connect(air); air.connect(env([[.05, .35], [.17, 1.5], [.34, .6], [.7, 0]]));
-  const low = c.createBiquadFilter(); low.type = "lowpass"; low.frequency.setValueAtTime(160, t); low.frequency.linearRampToValueAtTime(420, t + .16); low.frequency.linearRampToValueAtTime(120, t + .6); src(.6).connect(low); low.connect(env([[.14, .95], [.6, 0]]));
-  const pap = c.createBiquadFilter(), trem = c.createGain(), lfo = c.createOscillator(), dep = c.createGain(); pap.type = "bandpass"; pap.frequency.value = 2900; pap.Q.value = .8; trem.gain.value = .5; lfo.type = "square"; lfo.frequency.setValueAtTime(46, t); lfo.frequency.linearRampToValueAtTime(21, t + .6); dep.gain.value = .5; lfo.connect(dep); dep.connect(trem.gain); lfo.start(t); lfo.stop(t + .85); src(1.3).connect(pap); pap.connect(trem); trem.connect(env([[.08, .1], [.2, .55], [.42, .3], [.72, 0]]));
-  const s = c.createOscillator(), sg = env([[.006, .16], [.07, .03], [.12, 0]]); s.type = "triangle"; s.frequency.setValueAtTime(880, t); s.frequency.exponentialRampToValueAtTime(240, t + .1); s.connect(sg); s.start(t); s.stop(t + .14);
+// Thumka: six takes of a tissue kite being tugged, worked out sample by sample. The string thuds on the finger, the paper cracks tight
+// and then rattles on its bamboo while air rushes past. Each flap is its own little crackle, so no two sound machine-made.
+// [flaps a second at the start, at the end, rattle length, paper brightness in Hz, air, string pitch, crack, second tug at]
+const THUMKA = [[62, 24, .34, 2300, .5, 128, .9, 0], [78, 30, .26, 2900, .35, 150, 1.1, 0], [48, 19, .46, 1900, .7, 112, .7, 0], [70, 26, .3, 2500, .45, 138, 1, .13], [88, 36, .2, 3300, .3, 165, 1.2, 0], [55, 21, .4, 2100, .85, 120, .6, 0]];
+function renderThumka(sr, [f0, f1, len, bright, air, hz, crack, again]) {
+  const n = Math.floor(sr * (len * 1.7 + .22)), out = new Float32Array(n), band = (q) => { let lo = 0, bp = 0; return (x, f) => { const g = Math.min(.9, 2 * Math.sin(Math.PI * Math.min(f, sr / 7) / sr)); lo += g * bp; bp += g * (x - lo - q * bp); return bp; }; }, pa = band(.9), pb = band(.7), ar = band(1.1), rumble = band(1.3); let flap = 0, amp = 1, since = 9, tug = 0;
+  for (let i = 0; i < n; i++) { const t = i / sr, w = Math.random() * 2 - 1; if (again && !tug && t > again) { tug = t; flap = 1; } const u = t - tug, on = Math.max(0, u - .012), e = (1 - Math.exp(-on / .014)) * Math.exp(-on / (len * .42));
+    flap += (f1 + (f0 - f1) * Math.exp(-on / (len * .5))) / sr; if (flap >= 1) { flap -= 1 + (Math.random() - .5) * .5; amp = .45 + Math.random() * .75; since = 0; } since += 1 / sr; // uneven flaps, like real paper
+    const slap = amp * (Math.exp(-since / .0045) + .22 * Math.exp(-since / .016)), paper = (pa(w, bright) * .8 + pb(w, bright * .42) * .9) * slap * e, rush = ar(w, 260 + 900 * Math.exp(-(((u - .09) / .08) ** 2))) * air * Math.exp(-(((u - .1) / .1) ** 2)) * .55, body = rumble(w, 190) * slap * e * .7;
+    const snap = u < .03 ? w * crack * Math.exp(-u / .0035) * .5 : 0, thud = (Math.sin(TAU * hz * u * (1 + .5 * Math.exp(-u / .012))) + .35 * Math.sin(TAU * hz * 2.76 * u)) * Math.exp(-u / .032) * .38; out[i] = Math.tanh((paper * 1.5 + rush + body + snap + thud) * 1.15) * Math.min(1, (n - i) / (sr * .03)) * Math.min(1, t / .0012); }
+  let top = 0; for (const v of out) top = Math.max(top, Math.abs(v)); for (let i = 0; i < n; i++) out[i] *= .85 / top; return out;
 }
-const whoosh = (v = 1) => { if (ac) whooshTo(ac, master, noiseBuf, ac.currentTime + .005, v * .8); };
+let thumkas = [], lastTh = -1; const warmThumka = () => THUMKA.forEach((c, i) => setTimeout(() => { const d = renderThumka(ac.sampleRate, c), b = ac.createBuffer(1, d.length, ac.sampleRate); b.getChannelData(0).set(d); thumkas.push(b); }, 60 * i));
+function whoosh(v = 1) { // a random take, never the same one twice in a row, and a little faster or slower each time
+  if (!ac || !thumkas.length) return; let i = Math.floor(Math.random() * thumkas.length); if (i === lastTh) i = (i + 1) % thumkas.length; lastTh = i; const n = ac.createBufferSource(), g = ac.createGain(), f = ac.createBiquadFilter(); n.buffer = thumkas[i]; n.playbackRate.value = rnd(.93, 1.08); f.type = "lowpass"; f.frequency.value = v < .8 ? 2600 : 9000; g.gain.value = v * .75; n.connect(f); f.connect(g); g.connect(master); n.start();
+}
 // "Kaaai po cheee!" shouted by a rooftop crowd: a small formant voice synthesiser, rendered once into a buffer
 /*VOICE*/
   // time, F1, F2, F3, voice, noise, noise frequency, pitch
@@ -794,7 +811,7 @@ function buildMidCity(key, D) { const K = new Kit(), g = new THREE.Group(), tint
     const nx = Math.round(w / 2.6); for (let f = 0; f < 4; f++) for (let q = 0; q < nx; q++) { const X = ((q + .5) / nx - .5) * w * .94, Y = -2.5 - f * 3.2; K.box("flat", X, Y, dp / 2 + .02, 1, 1.4, .06, { c: pick(["#2b3a40", "#3a2c24", "#2f4b3a", "#33424a"]) }); if (r < 4) K.box("floor", X, Y + 1.45, dp / 2 + .22, 1.4, .08, .5, { c: "#e2d8ca" }); } } }
   K.base = null; K.build(g); for (const [a, d, y] of kidSpots) folk.push(new Person(pick(KIDS), Math.sin(a) * d, y, CZ - Math.cos(a) * d, rnd() < .5)); }
 function buildCity(key, force) {
-  if (cityKey === key && !force) return; cityKey = key; const D = CITIES[key];
+  if (cityKey === key && !force) return; cityKey = key; const D = CITIES[key]; if (rivals.length) { clearSky(); boss = null; } // rivals belong to the people of the old place
   if (city) { scene.remove(city); folk.forEach((p) => p.free()); city.traverse((o) => { if (o.userData.own) { o.geometry.dispose(); if (o.material.map) o.material.map.dispose(); o.material.dispose(); } if (o.isInstancedMesh) o.dispose(); if (o.userData.kit) o.geometry.dispose(); }); }
   city = new THREE.Group(); folk = []; const sq = clamp(camera.aspect * .8, .6, 1); cityW = sq; buildRing(key);
   const cast = FOLK.slice().sort(() => rnd() - .5); let ci = 0; puddles = []; if (!D.free) buildMyRoof(); if (myRoof) myRoof.visible = !D.free;
@@ -1346,7 +1363,7 @@ function makeKite(kite) {
 }
 const BRG = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute([0, .95, .03, 0, .1, .7, 0, -.5, .03, 0, .1, .7], 3)), BRM = new THREE.LineBasicMaterial({ color: "#f1ece0", transparent: true, opacity: .75, fog: false, toneMapped: false }), towV = new THREE.Vector3(), tow = (m) => { m.updateMatrixWorld(); return towV.set(0, .1, .7).applyMatrix4(m.matrixWorld); }; // the V of thread the string is tied to
 function giveTail(m, col, on) { m.userData.hasTail = on; m.userData.tail = new Tail(col); m.userData.tp = Array.from({ length: 18 }, () => new THREE.Vector3()); m.userData.tail.m.visible = false; }
-function freeKite(m) { scene.remove(m); kiteMats.delete(m.material); m.material.map.dispose(); m.material.dispose(); m.userData.tail.free(); }
+function freeKite(m) { scene.remove(m); if (m.userData.cut) { scene.remove(m.userData.cut); m.userData.cut.geometry.dispose(); m.userData.cut = null; } kiteMats.delete(m.material); m.material.map.dispose(); m.material.dispose(); m.userData.tail.free(); }
 function makeTag(name, col = "#fff4dc") {
   const c = document.createElement("canvas"), g = c.getContext("2d"), f = "700 44px 'Trebuchet MS','Noto Sans',sans-serif"; g.font = f; c.width = Math.ceil(g.measureText(name).width) + 28; c.height = 64;
   g.font = f; g.textBaseline = "middle"; g.lineJoin = "round"; g.lineWidth = 10; g.strokeStyle = "#1d1613"; g.strokeText(name, 14, 33); g.fillStyle = col; g.fillText(name, 14, 33);
@@ -1534,7 +1551,9 @@ fH.visible = false;
 const feed = new Thread(4, "#ffffff"), feedP = Array.from({ length: 4 }, () => new THREE.Vector3());
 
 /* ============ 8. GAME ============ */
-const TOUR = [["jaipur", "sun"], ["ahmedabad", "evening"], ["indore", "rain"], ["delhi", "storm"], ["varanasi", "night"], ["indorepark", "sun"], ["delhi", "snow"], ["jaipur", "evening"], ["varanasi", "rain"], ["ahmedabad", "storm"], ["delhi", "night"], ["varanasi", "evening"], ["jaipur", "storm"], ["indorepark", "evening"], ["ahmedabad", "sun"]];
+const TOUR = [["jaipur", "sun"], ["ahmedabad", "evening"], ["indore", "rain"], ["delhi", "storm"], ["varanasi", "night"], ["indorepark", "sun"], ["delhi", "snow"], ["jaipur", "evening"], ["varanasi", "rain"], ["ahmedabad", "storm"], ["delhi", "night"], ["varanasi", "evening"], ["jaipur", "storm"], ["indorepark", "evening"], ["ahmedabad", "sun"],
+  ["taj", "sun"], ["gateway", "evening"], ["charminar", "night"], ["hawamahal", "storm"], ["beach", "sun"], ["pyramids", "evening"], ["parthenon", "rain"], ["colosseum", "sun"], ["maidan", "storm"], ["pisa", "evening"], ["delhi", "snow"], ["eiffel", "night"], ["venice", "rain"], ["windmills", "storm"], ["road", "evening"], ["bigben", "rain"], ["brandenburg", "snow"], ["indiagate", "night"], ["golden", "evening"], ["stonehenge", "storm"], ["chichen", "sun"], ["sydney", "night"], ["castle", "rain"], ["varanasi", "storm"], ["brooklyn", "night"], ["arc", "snow"], ["moai", "storm"], ["beach", "night"], ["machu", "rain"], ["redsquare", "snow"], ["towerbridge", "storm"], ["greatwall", "evening"], ["pyramids", "night"], ["fuji", "snow"], ["taj", "storm"]];
+const hard = () => (level <= 15 ? level : 15 + (level - 15) * .22); // every stage is harder than the last, all 50 can be won
 save.level = clamp(save.level | 0, 1, TOUR.length); save.rl = clamp(save.rl | 0, 1, TOUR.length);
 const NAMES = ["Pappu", "Chintu", "Bittu", "Golu", "Sonu", "Guddu", "Raju", "Pinky", "Munna", "Babli", "Lallan", "Dholu"], USTADS = ["Ustad Rafiq", "Ustad Kalu", "Ustad Birju", "Ustad Shamsher", "Ustad Mangal"];
 let mode = "menu", level = 1, score = 0, goal = 100, cuts = 0, looted = 0, lives = 3, combo = 0, comboT = 0, boss = null, bossDone = false, spawnT = 0, slow = 0, shake = 0, wind = .2, windTo = .3, windT = 0, clock = 0, winT = 0;
@@ -1551,39 +1570,43 @@ function spawn(isBoss, chosen) {
   if (!chosen && !folk.some((p) => !p.busy)) { if (!isBoss || !rivals.length) return null; letGo(rivals[0]); } // small places have few flyers: wait for one, or free one for the boss
   const free = folk.filter((p) => !p.busy && !p.own && p.d < 46 && Math.abs(near(p.fx, me.pos.x) - me.pos.x) < 34), side = isBoss ? pick([-1, 1]) : rivals.reduce((s, r) => s + Math.sign(near(r.who.fx, me.pos.x) - me.pos.x), 0) > 0 ? -1 : 1;
   const who = chosen || pick(free.filter((p) => (near(p.fx, me.pos.x) - me.pos.x) * side > 1)) || pick(free) || pick(folk.filter((p) => !p.busy)), amb = who.amb, kite = isBoss ? pick([10, 25, 40, 55, 70, 85, 100, 115].map((q) => KITES[q]).filter((q) => !twin(q))) : amb.kite, m = { hex: amb.hex }; who.busy = true; amb.show(false);
-  const r = { who, lp: new Looper(rnd(1, 4)), a: who.hand, pos: amb.pos.clone(), vx: amb.v.x, vy: amb.v.y, tx: amb.pos.x, ty: rnd(13, B0.hi), t: rnd(2, 4), hp: 100, full: isBoss ? 2.7 + level * .09 : 1.3 + (level - 1) * .09, boss: !!isBoss, name: isBoss ? USTADS[(level - 1) % 5] : pick(NAMES.filter((n) => !rivals.some((q) => q.name === n))), phase: "slack", pt: .9, age: 0, cool: 0, kite, mesh: makeKite(kite), line: new Line(isBoss ? "#cf9f2f" : m.hex) };
+  const r = { who, lp: new Looper(rnd(1, 4)), a: who.hand, pos: amb.pos.clone(), vx: amb.v.x, vy: amb.v.y, tx: amb.pos.x, ty: rnd(13, B0.hi), t: rnd(2, 4), hp: 100, full: isBoss ? 2.7 + hard() * .09 : 1.3 + (hard() - 1) * .09, boss: !!isBoss, name: isBoss ? USTADS[(level - 1) % 5] : pick(NAMES.filter((n) => !rivals.some((q) => q.name === n))), phase: "slack", pt: .9, age: 0, cool: 0, kite, mesh: makeKite(kite), line: new Line(isBoss ? "#cf9f2f" : m.hex) };
   r.s = isBoss ? 1.35 : amb.s; r.line.p.forEach((q, i) => q.copy(amb.line.p[i])); r.line.s.set(amb.line.s); r.line.lt = clock; r.line.g = [...amb.line.g]; r.rot = amb.rot; r.av = 0; r.sd = pick([-1, 1]); r.mesh.rotation.order = "YXZ"; r.mesh.scale.setScalar(r.s); r.tag = makeTag(r.name, isBoss ? "#ffc800" : undefined); rivals.push(r); return r;
 }
 function letGo(r) { // you turned away: this kite goes back to flying on its own
   const A = r.who.amb, boss0 = r.boss, hp = r.hp; freeKite(r.mesh); drop(r); A.pos.copy(r.pos); A.v.set(r.vx, r.vy); A.show(true); if (boss0) { boss = spawn(true); boss.hp = hp; } }
 function drop(r) { rivals.splice(rivals.indexOf(r), 1); r.line.free(); freeTag(r.tag); r.who.busy = r.who.pull = false; r.who.cheer = 0; r.who.amb.launch(); if (pech && pech.r === r) endPech(); }
 function endPech() { if (pech) pech.r.cool = 1.1; pech = null; document.body.classList.remove("pech", "cuePull", "cueEase"); $("cue").className = ""; }
-function letFall(mesh, from, mine) { mesh.rotation.order = "YXZ"; fallen.push({ mesh, p: from.pos.clone(), vx: from.vx, vy: -from.vy * .4, rot: from.rot || 0, av: (Math.sign(from.av) || pick([-1, 1])) * rnd(5, 9), t: 0, mine }); }
+const cutMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: .75, fog: false }), CUTN = 14;
+function letFall(mesh, from, mine) { // the cut end of the string hangs from it all the way down
+  mesh.rotation.order = "YXZ"; mesh.material.depthTest = true; mesh.renderOrder = 0; if (mesh.userData.tail) mesh.userData.tail.m.material.depthTest = true; const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(CUTN * 3), 3)); const cut = new THREE.Line(g, cutMat); cut.frustumCulled = false; cut.visible = false; scene.add(cut); mesh.userData.cut = cut;
+  fallen.push({ mesh, p: from.pos.clone(), vx: from.vx, vy: -from.vy * .4, rot: from.rot || 0, av: (Math.sign(from.av) || pick([-1, 1])) * rnd(5, 9), t: 0, mine, side: Math.sign(wind * windAt(from.pos.x)) || 1, z: mine ? Math.min(from.pos.z, -14) - 70 : Math.min(from.pos.z, -14) }); }
+function hangCut(f, time) { const c = f.mesh.userData.cut; if (!c) return; const a = c.geometry.attributes.position, s = f.mesh.scale.x, q = f.mesh.position; c.visible = f.mesh.visible; for (let i = 0; i < CUTN; i++) { const k = i / (CUTN - 1); a.setXYZ(i, q.x + (Math.sin(time * 3.2 - k * 5) * .9 - f.vx * .16) * k * s, q.y + (k * 5.5 - k * k * 2) * s * Math.min(1, f.t * 2), q.z + Math.cos(time * 2.4 - k * 4) * .5 * k * s); } a.needsUpdate = true; }
 
 function clearSky() { others.length = 0; [...rivals].forEach((r) => { freeKite(r.mesh); drop(r); }); fallen.forEach((f) => freeKite(f.mesh)); fallen = []; endPech(); }
 function goTo(k) { if (k !== cityKey) { walk.x = walk.z = walk.vx = walk.vz = 0; buildCity(k); } } // save.where: the place picked for stages and duels, or "" for each stage's own city
 function startLevel(n, keepSky, on) { if (free) setFree(false); // on: the run continues and points add up
   if (!on) { bankRun(); runBase = 0; } runLive = true; nextTune();
   endDuel();
-  level = n; goal = 100 + (n - 1) * 15; score = cuts = looted = combo = 0; lives = 3; stock = CAP; boss = null; bossDone = false; spawnT = .4; winT = 0;
+  level = n; goal = 100 + (Math.min(n, 15) - 1) * 15 + Math.max(0, n - 15) * 2; score = cuts = looted = combo = 0; lives = 3; stock = CAP; boss = null; bossDone = false; spawnT = .4; winT = 0;
   clearSky();
   if (Math.abs(clamp(camera.aspect * .8, .6, 1) - cityW) > .1) buildCity(cityKey, true);
   if (!keepSky) { const [c, w] = TOUR[(n - 1) % TOUR.length]; goTo(CITIES[save.where] ? save.where : c); setWeather(w); }
   meTag = makeTag("You", "#a8ffbf"); relaunch(); setMode("play"); hud(); say(`Stage ${n}: ${CITIES[cityKey].name}`, 1.9);
 }
 function relaunch() { me.len = me.vl = me.over = 0; me.lockU = false; view.roll = 0; if (view.pitch > 1) view.pitch = .5; me.dh = false; const x0 = duel ? 0 : view.yaw * R0; me.pos.set(x0 + 1.5, 6.5, -14); me.rot = me.av = me.flip = 0; me.lp = new Looper(1.2); me.vx = 0; me.vy = 7; me.tx = x0; me.ty = 15; me.hp = 100; me.ten = 0; me.out = 0; me.safe = 2.5; me.mesh.visible = me.line.r.m.visible = me.mesh.userData.tail.m.visible = true;  if (real) realLaunch(); else { const m = me.mesh; m.scale.setScalar(1); if (!m.material.depthTest) { m.material.depthTest = true; m.material.transparent = false; m.material.needsUpdate = true; m.renderOrder = 0; } me.line.r.m.material.depthTest = true; me.line.r.m.renderOrder = 0; } }
-function setMode(m) { mode = m; document.body.classList.toggle("playing", m === "play"); if (m !== "play") { walk.stop(); input.dh.clear(); input2.dh.clear(); input.pull.clear(); input.keys.clear(); padUI(); $("cue").className = ""; $("tip").classList.remove("show"); $("call").classList.remove("show"); } ["start", "pause", "end"].forEach((i) => $(i).classList.toggle("open", i === { menu: "start", pause: "pause", end: "end" }[m])); if (m === "pause") $("pInfo").textContent = free ? CITIES[cityKey].name : duel ? `${foe.name} vs ${meName()}: ${duel.s[1]} to ${duel.s[0]}.` : `Stage ${level}, ${CITIES[cityKey].name}. ${score} of ${goal} points, ${cuts} cuts.`; }
+function setMode(m) { mode = m; document.body.classList.toggle("playing", m === "play"); if (m !== "play") { walk.stop(); input.dh.clear(); input2.dh.clear(); input.pull.clear(); input.keys.clear(); padUI(); $("cue").className = ""; $("tip").classList.remove("show"); $("call").classList.remove("show"); } ["start", "pause", "end"].forEach((i) => $(i).classList.toggle("open", i === { menu: "start", pause: "pause", end: "end" }[m])); if (m === "pause") $("pInfo").textContent = free ? `${CITIES[cityKey].name}. ` + (save.fpech ? `${cuts} cuts, best ${save.fcuts || 0}. ` : "") + `${FR.n} tricks, best ${save.ftricks || 0}.` : duel ? `${foe.name} vs ${meName()}: ${duel.s[1]} to ${duel.s[0]}.` : `Stage ${level}, ${CITIES[cityKey].name}. ${score} of ${goal} points, ${cuts} cuts.`; }
 
 function winCut(r, p) {
-  combo = comboT > 0 ? combo + 1 : 1; comboT = 9; cuts++; const pts = (r.boss ? 50 : 15) + (combo - 1) * 5; score += pts;
+  combo = comboT > 0 ? combo + 1 : 1; comboT = 9; cuts++; if (free && cuts > (save.fcuts || 0)) { save.fcuts = cuts; persist(); } const pts = (r.boss ? 50 : 15) + (combo - 1) * 5; score += pts;
   sfx.cut(); const cry = shout(); cheerAll(); slow = calm ? 0 : r.boss ? .9 : .45; shake = .5; buzz([90, 40, 60], 400, true);
   burst(p, ["#ffc800", "#ff7a1a", "#ffffff", "#ff3d6e", "#35d0ba"], r.boss ? 130 : 60, 13); say((r.boss ? "Ustad ki kati!" : combo > 1 ? `${cry} x${combo}` : cry) + `  +${pts}`);
   letFall(r.mesh, r); r.mesh.userData.name = r.name; drop(r); me.hp = Math.min(100, me.hp + (real ? 35 : 12)); me.ten = 0;
-  if (r.boss || (real && cuts >= target() && !bossDone)) { bossDone = true; winT = 2.4; } hud();
+  if (r.boss || (real && !free && cuts >= target() && !bossDone)) { bossDone = true; winT = 2.4; } hud();
 }
 function loseKite() {
-  if (free) { me.hp = 100; me.ten = 0; return; }
-  const gone = spendThread(); sfx.lost(); shout(true); cheerAll(); lives--; if (stock < 60) lives = 0; combo = 0; shake = .8; $("flash").style.opacity = 1; buzz([140, 60, 220], 500, true);
+  if (free && !save.fpech) { me.hp = 100; me.ten = 0; return; }
+  const gone = spendThread(); if (free) { stock = CAP; lives = 4; } // freestyle: a fresh kite every time sfx.lost(); shout(true); cheerAll(); lives--; if (stock < 60) lives = 0; combo = 0; shake = .8; $("flash").style.opacity = 1; buzz([140, 60, 220], 500, true);
   if (real) { const q = me.mesh.position; nose.visible = false; letFall(me.mesh, { pos: new THREE.Vector3(me.pos.x, q.y, CZ - Math.hypot(q.x, q.z - CZ)), vx: me.vx, vy: 2, rot: me.rot, av: me.av }, true); } else letFall(me.mesh, me, true); const k = gK; me.mesh = makeKite(k); me.mesh.visible = me.line.r.m.visible = me.mesh.userData.tail.m.visible = false; me.out = 1.8; endPech();
   say(stock < 60 ? "Thread finished!" : lives ? `Kat gayi! ${gone} m thread gone` : "Last kite gone", 2); if (!lives) me.out = 2.2; hud();
 }
@@ -1607,7 +1630,7 @@ function say(t, d = 1.4) { $("call").classList.toggle("minor", !/kati|poo|kaat|k
 const seen = {};
 function tip(k, t, d = 5) { if (save.tipped || seen[k]) return; seen[k] = 1; $("tip").textContent = t; $("tip").classList.add("show"); tipT = d; }
 function hud() {
-  if (free && !duel) { const m = Math.floor(FR.t / 60), q = Math.floor(FR.t % 60); $("vScore").textContent = FR.n; $("vGoal").textContent = FR.n === 1 ? " trick" : " tricks"; $("vLevel").textContent = `Flying ${m}:${q < 10 ? 0 : ""}${q}, best ${save.ftricks || 0}`; return; }
+  if (free && !duel) { const m = Math.floor(FR.t / 60), q = Math.floor(FR.t % 60); const N = save.fpech ? cuts : FR.n; $("vScore").textContent = N; $("vGoal").textContent = (save.fpech ? " cut" : " trick") + (N === 1 ? "" : "s"); $("vLevel").textContent = `Flying ${m}:${q < 10 ? 0 : ""}${q}, best ${save.ftricks || 0}`; return; }
   if (real) { $("vScore").textContent = cuts; $("vGoal").textContent = " / " + target() + " cuts"; $("vLevel").textContent = `Stage ${level}, ${score} points`; $("vProg").style.width = clamp(cuts / target() * 100, 0, 100) + "%"; $("lives").innerHTML = [1, 2, 3].map((i) => `<i class="${i > lives ? "off" : ""}"></i>`).join(""); return; }
   if (duel) { $("vScore").textContent = duel.s[1] + " : " + duel.s[0]; $("vGoal").textContent = ""; $("vLevel").textContent = "First to " + WINS; return; }
   $("vScore").textContent = score; $("vGoal").textContent = " / " + goal; $("vLevel").textContent = boss && !bossDone ? `Stage ${level}: beat the Ustad` : `Stage ${level}, ${cuts} cut${cuts === 1 ? "" : "s"}`;
@@ -1684,7 +1707,7 @@ function stepRival(r, dt, time) {
     else { r.tx = ax + rnd(-15, 15); r.ty = rnd(10, B0.hi); r.t = rnd(1.8, 3.6); }
   }
   const hunt = (lull > (real ? 2.5 : r.boss ? 4 : 6) ? r === chaser : save.multi && !duel && level > 3 && pech && !engaged && r === chaser) && me.out <= 0; if (!hunt && r.vs && !engaged) { const q = r.vs, sx = Math.sin(time * 1.1 + ax) * 4; r.tx = near(q.pos.x, r.pos.x) + (r.pos.x < near(q.pos.x, r.pos.x) ? 3 : -3) + sx; r.ty = clamp(q.pos.y + Math.cos(time * .8 + ax) * 4, 9, B0.hi); } if (hunt) { r.tx = me.pos.x + (Math.sign(me.pos.x - ax) || 1) * 4; r.ty = clamp(me.pos.y - 2 + Math.sin(time * .9) * 5, 8, B0.hi); }
-  if (r !== chaser && !r.boss && !engaged && !duel && me.out <= 0) { const q = near(r.pos.x, me.pos.x) - me.pos.x; if (Math.abs(q) < 11) r.tx = me.pos.x + (q < 0 ? -1 : 1) * 15; } const sp = (hunt ? 9 : r.boss ? 6.5 : 4.4 + level * .3) * (engaged ? .35 : 1), slack = engaged && r.phase === "slack", L = r.lp;
+  if (r !== chaser && !r.boss && !engaged && !duel && me.out <= 0) { const q = near(r.pos.x, me.pos.x) - me.pos.x; if (Math.abs(q) < 11) r.tx = me.pos.x + (q < 0 ? -1 : 1) * 15; } const sp = (hunt ? 9 : r.boss ? 6.5 : 4.4 + hard() * .3) * (engaged ? .35 : 1), slack = engaged && r.phase === "slack", L = r.lp;
   r.vx += (clamp((r.tx - r.pos.x) * 2, -sp, sp) - r.vx) * dt * 2.4; r.vy += (clamp((r.ty - r.pos.y) * 2, -sp, sp) - r.vy) * dt * 2.4 - (slack ? 3 * dt : 0);
   r.pos.x += (r.vx + wind * windAt(r.pos.x) * .5) * dt; r.pos.y += r.vy * dt; const v = Math.hypot(r.vx, r.vy);
   if (slack) { r.av += (r.sd * 6.5 - r.av) * Math.min(1, dt * 4); r.rot += r.av * dt; } else if (!L.on) steer(r, v > 3 && !engaged ? Math.atan2(-r.vx, r.vy) : clamp(noseOf(r.line), -1.2, 1.2), 60, 11, dt);
@@ -1722,7 +1745,7 @@ function showThread(pl) { const out = me.out > 0 ? 0 : Math.round(Math.min(stock
 /* ============ 8c. REAL FLYING: no steering, only the string ============ */
 // The kite lives on a full sphere around you. Held line: it turns on the spot. Kheench: it shoots along its nose. Dheel: line runs out and the wind takes it.
 let real = false; const vec = () => new THREE.Vector3(), R = { u: vec(), h: vec(), v: vec(), cu: vec(), up: vec(), om: 0, sd: 1, act: 0, at: 0, calm: 0, ph: 0, lx: 0, ly: 0, scrape: 0, left: false, pull: 0, r: vec(), l: vec() }, UP = new THREE.Vector3(0, 1, 0), qa = vec(), qb = vec(), qc = vec(), qd = vec(), MB = new THREE.Matrix4(), LOW = -.23;
-const target = () => Math.min(12, 2 + level), northOf = (u, out) => { out.copy(UP).addScaledVector(u, -u.y); return out.lengthSq() < 1e-5 ? out.set(0, 0, 1) : out.normalize(); };
+const target = () => (level <= 10 ? 2 + level : 12 + Math.floor((level - 10) / 8)), northOf = (u, out) => { out.copy(UP).addScaledVector(u, -u.y); return out.lengthSq() < 1e-5 ? out.set(0, 0, 1) : out.normalize(); };
 const nose = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: .8, depthTest: false, depthWrite: false, side: THREE.DoubleSide, fog: false, toneMapped: false })); nose.geometry.setAttribute("position", new THREE.Float32BufferAttribute([-.3, 0, 0, .3, 0, 0, 0, .42, 0], 3)); nose.visible = false; nose.frustumCulled = false; nose.renderOrder = 6; scene.add(nose);
 function setReal(on) { real = on; document.body.classList.toggle("real", on); reel.visible = lH.visible = feed.m.visible = true; lM.visible = false; rH.rotation.z = 0; turnHands(3.7); resize(); if (!on) { nose.visible = false; resize(); } }
 function realLaunch() { const a = view.yaw; R.u.set(Math.sin(a) * Math.cos(.3), Math.sin(.3), -Math.cos(a) * Math.cos(.3)); northOf(R.u, R.h); R.v.copy(R.h).multiplyScalar(.25); R.cu.copy(R.u); R.up.copy(R.h); R.om = 0; R.calm = 1.3; R.act = R.at = R.scrape = 0; me.len = .02; me.vx = R.lx = 0; me.vy = R.ly = 0; }
@@ -1759,21 +1782,21 @@ function realHands(raw, time) { // left hand holds the charkhi, right hand works
   gripOf(rH, handW); feedP[0].copy(handW); reel.localToWorld(feedP[3].set(0, .12, .03)); const sag = (pl ? .1 + .05 * c : dh ? .03 : .05) * k; feedP[1].lerpVectors(handW, feedP[3], .33).y -= sag; feedP[2].lerpVectors(handW, feedP[3], .66).y -= sag; feed.set(feedP, .95, time);
 }
 function pechReal(dt, r) { // string on string: a string that moves cuts, a string that stands still gets cut
-  r.pt -= dt; if (r.pt <= 0) { const lazy = Math.max(.1, .46 - level * .018), q = Math.random(); r.sl = q < lazy ? 0 : 1; r.phase = q < lazy || q > .55 + lazy / 2 ? "slack" : "pull"; r.pt = r.sl ? rnd(.7, 1.4) : rnd(.45, 1); r.pa = 0; } r.pa = (r.pa || 0) + dt;
-  const mine = R.act ? Math.min(1, R.at / .16) * (R.at < 1.25 ? 1 : Math.max(.3, 1 - (R.at - 1.25) * .8)) : .06, his = r.sl ? Math.min(1, r.pa / .2) : .08, sharp = .75 + gM.sharpness / 200, dur = 1.35 - gM.durability / 160, tough = .58 + level * .016;
-  r.hp -= (3 + 46 * mine) * (1.2 - .6 * his) * sharp / (1.2 + level * .035) * dt; me.hp -= loadK * (4 + 30 * his) * (1.35 - .85 * mine) * dur * tough * dt; if (Math.random() < dt * (6 + 26 * mine)) { burst(pech.p, ["#ffffff", "#ffe27a"], 2, 5); if (Math.random() < .5) sfx.saw(); }
+  r.pt -= dt; if (r.pt <= 0) { const lazy = Math.max(.1, .46 - hard() * .018), q = Math.random(); r.sl = q < lazy ? 0 : 1; r.phase = q < lazy || q > .55 + lazy / 2 ? "slack" : "pull"; r.pt = r.sl ? rnd(.7, 1.4) : rnd(.45, 1); r.pa = 0; } r.pa = (r.pa || 0) + dt;
+  const mine = R.act ? Math.min(1, R.at / .16) * (R.at < 1.25 ? 1 : Math.max(.3, 1 - (R.at - 1.25) * .8)) : .06, his = r.sl ? Math.min(1, r.pa / .2) : .08, sharp = .75 + gM.sharpness / 200, dur = 1.35 - gM.durability / 160, tough = .58 + hard() * .016;
+  r.hp -= (3 + 46 * mine) * (1.2 - .6 * his) * sharp / (1.2 + hard() * .035) * dt; me.hp -= loadK * (4 + 30 * his) * (1.35 - .85 * mine) * dur * tough * dt; if (Math.random() < dt * (6 + 26 * mine)) { burst(pech.p, ["#ffffff", "#ffe27a"], 2, 5); if (Math.random() < .5) sfx.saw(); }
   rtip("pech", "Strings crossed! Keep your string moving: kheench, then dheel, then kheench. If you stand still you get cut."); buzz(mine > .5 ? 40 : 24, mine > .5 ? 90 : 170); if (r.hp <= 0) return winCut(r, pech.p); if (me.hp <= 0) loseKite();
 }
-function directReal(dt) { const extra = save.multi ? 1 : 0; if (winT > 0) { winT -= dt; if (winT <= 0) finish(true); return; } if (bossDone || me.out > 0) return; spawnT -= dt; comboT -= dt; if (comboT <= 0) combo = 0; if (spawnT <= 0 && rivals.length < Math.min(6, 2 + extra + Math.ceil(level / 3))) { spawn(); spawnT = 1.6; } }
-/* ============ 8d. FREESTYLE: no rivals, no lives, just flying and tricks ============ */
+function directReal(dt) { const extra = save.multi ? 1 : 0; if (winT > 0) { winT -= dt; if (winT <= 0) finish(true); return; } if (bossDone || me.out > 0) return; spawnT -= dt; comboT -= dt; if (comboT <= 0) combo = 0; if (spawnT <= 0 && rivals.length < Math.min(6, (free ? 5 : 2) + extra + Math.ceil(level / 3))) { spawn(); spawnT = 1.6; } }
+/* ============ 8d. FREESTYLE: no lives and no end. Pench with everyone around, or only tricks (save.fpech) ============ */
 const FR = { t: 0, n: 0, turn: 0, ang: 0, round: 0, lx: 0, low: 0, top: -9, far: 0, over: false, cool: 0, sec: -1 }, PLACES = ["roof", ...Object.keys(WORLD), "road", "maidan", "beach"], lowEl = () => (CITIES[cityKey].free ? .03 : LOW);
-function setFree(on) { free = on; document.body.classList.toggle("free", on); if (!on && CITIES[cityKey] && CITIES[cityKey].free) buildCity(save.roofCity && CITIES[save.roofCity] && !CITIES[save.roofCity].free ? save.roofCity : "jaipur"); }
+function setFree(on) { free = on; document.body.classList.toggle("free", on); document.body.classList.toggle("fp", on && save.fpech); if (!on && CITIES[cityKey] && CITIES[cityKey].free) buildCity(save.roofCity && CITIES[save.roofCity] && !CITIES[save.roofCity].free ? save.roofCity : "jaipur"); }
 function startFree() {
-  bankRun(); runBase = 0; runLive = false; nextTune(); endDuel(); free = true; document.body.classList.add("free"); setReal(save.fstyle !== "easy"); level = 1; goal = 1e9; score = cuts = looted = combo = 0; lives = 3; stock = CAP; boss = null; bossDone = true; winT = 0; clearSky(); walk.x = walk.z = walk.vx = walk.vz = 0; view.yaw = 0;
+  bankRun(); runBase = 0; runLive = false; nextTune(); endDuel(); free = true; document.body.classList.add("free"); document.body.classList.toggle("fp", save.fpech); setReal(save.fstyle !== "easy"); level = 1; goal = 1e9; score = cuts = looted = combo = 0; lives = 3; stock = CAP; boss = null; bossDone = !save.fpech; spawnT = 1; winT = 0; clearSky(); walk.x = walk.z = walk.vx = walk.vz = 0; view.yaw = 0;
   if (!CITIES[cityKey].free) save.roofCity = cityKey; const c = save.fplace === "roof" || !CITIES[save.fplace] ? (save.roofCity && !CITIES[save.roofCity].free ? save.roofCity : "indore") : save.fplace; buildCity(c); setWeather(WEATHER[save.fwea] ? save.fwea : "sun"); Object.assign(FR, { t: 0, n: 0, turn: 0, round: 0, low: 0, top: -9, far: 0, over: false, cool: 0, sec: -1 }); meTag = makeTag("You", "#a8ffbf"); relaunch(); FR.lx = me.pos.x; setMode("play"); hud(); say(CITIES[c].name, 1.9); }
 function trick(name) { if (FR.cool > 0) return; FR.cool = .8; FR.n++; say(name, 1.1); hiss(5200, .12, .05); tone("sine", 720, 1180, .14, .07); buzz(28, 0); if (FR.n > (save.ftricks || 0)) { save.ftricks = FR.n; persist(); } hud(); }
 function stepFree(dt) {
-  if (mode !== "play" || me.out > 0) return; FR.t += dt; FR.cool -= dt; me.hp = 100; me.ten = Math.min(me.ten, 60); if (Math.floor(FR.t) !== FR.sec) { FR.sec = Math.floor(FR.t); hud(); } const el = elev(me.pos.y), sp = Math.hypot(me.vx, me.vy), m = metres(me);
+  if (mode !== "play" || me.out > 0) return; FR.t += dt; FR.cool -= dt; if (!save.fpech) { me.hp = 100; me.ten = Math.min(me.ten, 60); } if (Math.floor(FR.t) !== FR.sec) { FR.sec = Math.floor(FR.t); hud(); } const el = elev(me.pos.y), sp = Math.hypot(me.vx, me.vy), m = metres(me);
   if (sp > 4.5) { const a = Math.atan2(me.vx, me.vy); FR.turn += clamp(ang(a - FR.ang), -.6, .6); FR.ang = a; if (Math.abs(FR.turn) > TAU) { FR.turn = 0; trick("Loop!"); } } else FR.turn *= Math.exp(-dt * .5);
   if (el > 1.42 && !FR.over) { FR.over = true; if (real) trick("Right over your head!"); } if (el < 1.1) FR.over = false; const dx = ang((me.pos.x - FR.lx) / R0); FR.lx = me.pos.x; if (el < 1.3) FR.round += dx; if (Math.abs(FR.round) > TAU) { FR.round = 0; trick("Full circle around you!"); }
   const fl = lowEl(); if (el < fl + .14 && sp > 5) { FR.low += dt; if (FR.low > .9) { FR.low = -3; trick("Low skim!"); } } else if (FR.low > 0) FR.low = 0; else FR.low = Math.min(0, FR.low + dt); if (el > .85) FR.top = FR.t; if (el < .32 && FR.t - FR.top < 2.4) { FR.top = -9; trick("Deep dive!"); }
@@ -1791,10 +1814,10 @@ function drawTouch(dt) { let i = 0; const live = mode === "play" && me.out <= 0;
 let chaser = null, chaseT = 0, pairT = 0, lastOut = 0; const bouts = [];
 const shown = (o) => o.line.r.m.visible, endBout = (b) => { b.a.vs = b.b.vs = null; bouts.splice(bouts.indexOf(b), 1); };
 function skirmish(dt) {
-  if (duel || mode === "end") return; chaseT -= dt; lastOut += dt; if (!rivals.includes(chaser) || chaseT < 0) { chaser = rivals.find((r) => r.boss) || pick(rivals.filter((r) => !r.vs)) || rivals[0] || null; chaseT = rnd(12, 20); }
+  if (mode === "end") return; chaseT -= dt; lastOut += dt; if (!rivals.includes(chaser) || chaseT < 0) { chaser = rivals.find((r) => r.boss) || pick(rivals.filter((r) => !r.vs)) || rivals[0] || null; chaseT = rnd(12, 20); }
   if (chaser && chaser.vs) { const b = bouts.find((q) => q.a === chaser || q.b === chaser); if (b) endBout(b); }
-  if ((pairT -= dt) < 0) { pairT = 1; const join = (L, d) => { const o = L.filter((q) => !q.vs); while (o.length > 1) { const a = o.shift(), i = o.reduce((m, q, j) => { const e = Math.abs(near(q.pos.x, a.pos.x) - a.pos.x); return e < m[0] ? [e, j] : m; }, [d, -1])[1]; if (i < 0) continue; const b = o.splice(i, 1)[0]; a.vs = b; b.vs = a; bouts.push({ a, b, t: 0, cut: rnd(1.8, 4), age: 0, riv: !!a.mesh }); } }; join(rivals.filter((r) => r !== chaser && !r.boss && r.age > 1.5 && !tangled(r)), 40); join(folk.filter((p) => !p.busy && p.amb && p.amb.on && rnd() < .5).map((p) => p.amb), 26); }
-  for (const b of [...bouts]) { const ok = (o) => (b.riv ? rivals.includes(o) && !tangled(o) : o.on && !o.who.busy && folk.includes(o.who)); b.age += dt; if (!ok(b.a) || !ok(b.b) || b.age > 26) { endBout(b); continue; } if (!shown(b.a) || !shown(b.b)) continue;
+  if ((pairT -= dt) < 0) { pairT = 1; const join = (L, d) => { const o = L.filter((q) => !q.vs); while (o.length > 1) { const a = o.shift(), i = o.reduce((m, q, j) => { const e = Math.abs(near(q.pos.x, a.pos.x) - a.pos.x); return e < m[0] ? [e, j] : m; }, [d, -1])[1]; if (i < 0) continue; const b = o.splice(i, 1)[0]; a.vs = b; b.vs = a; bouts.push({ a, b, t: 0, cut: rnd(1.8, 4), age: 0, riv: !!a.mesh }); } }; join(rivals.filter((r) => r !== chaser && !r.boss && r.age > 1.5 && !tangled(r)), 40); join(folk.filter((p) => !p.busy && p.amb && p.amb.on && rnd() < .8).map((p) => p.amb), 26); join(extras.filter((e) => e.on && rnd() < .6), 34); }
+  for (const b of [...bouts]) { const ok = (o) => (b.riv ? rivals.includes(o) && !tangled(o) : o.on && !o.who.busy && (folk.includes(o.who) || extras.includes(o))); b.age += dt; if (!ok(b.a) || !ok(b.b) || b.age > 26) { endBout(b); continue; } if (!shown(b.a) || !shown(b.b)) continue;
     const p = crossing(b.a.line, b.b.line); if (!p) continue; b.t += dt; if (b.t < b.cut || (b.riv && (lastOut < 5 || rivals.length < 3))) continue; const lose = rnd() < .5 ? b.a : b.b, win = lose === b.a ? b.b : b.a; endBout(b);
     if (b.riv) { lastOut = 0; letFall(lose.mesh, lose); lose.mesh.userData.name = lose.name; if (mode === "play") say(`${win.name} beat ${lose.name}`, 1); win.who.cheer = 2; drop(lose); } else { const m = makeKite(lose.kite); scene.add(m); m.scale.setScalar(lose.s); letFall(m, { pos: lose.pos, vx: lose.v.x, vy: lose.v.y, rot: lose.rot, av: lose.av }); win.who.cheer = 2.4; lose.launch(); } }
 }
@@ -1810,8 +1833,8 @@ function pechOne(dt) {
   if (!pech) { if (me.safe > 0) return; for (const r of rivals) { if (r.age < 1.6 || r.cool > 0) continue; const p = meet(me.line, r.line, me.mesh, r.mesh); if (p) { touched(p); pech = { r, p, gap: 0, t: 0 }; r.phase = "slack"; r.pt = 1.1; document.body.classList.add("pech"); $("rName").textContent = r.name; break; } } if (!pech) return; }
   const r = pech.r, p = meet(me.line, r.line, me.mesh, r.mesh); pech.t += dt; if (p) { pech.p = p; pech.gap = 0; } else if ((pech.gap += dt) > .4) return endPech(); else cling(me.line, r.line);
   if (real) return pechReal(dt, r);
-  r.pt -= dt; r.pa = (r.pa || 0) + dt; if (r.pt <= 0) { r.phase = r.phase === "slack" ? "pull" : "slack"; r.pa = 0; const q = r.phase === "slack" ? Math.max(.75, 1.35 - level * .05) : Math.min(1.5, .95 + level * .04); r.pt = q * rnd(.85, 1.25); }
-  const pl = pulling(), slack = r.phase === "slack", ease = clamp(r.pa / .32, 0, 1), sharp = .75 + gM.sharpness / 200, dur = 1.35 - gM.durability / 160, tough = (.62 + (level - 1) * .045) * (r.boss ? 1.2 : 1);
+  r.pt -= dt; r.pa = (r.pa || 0) + dt; if (r.pt <= 0) { r.phase = r.phase === "slack" ? "pull" : "slack"; r.pa = 0; const q = r.phase === "slack" ? Math.max(.75, 1.35 - hard() * .05) : Math.min(1.5, .95 + hard() * .04); r.pt = q * rnd(.85, 1.25); }
+  const pl = pulling(), slack = r.phase === "slack", ease = clamp(r.pa / .32, 0, 1), sharp = .75 + gM.sharpness / 200, dur = 1.35 - gM.durability / 160, tough = (.62 + (hard() - 1) * .045) * (r.boss ? 1.2 : 1);
   const dh = dheeling(me); r.hp -= (slack ? (pl ? 46 : dh ? .5 : 1.5) : dh ? 26 * ease : pl ? 9 : .5) * sharp / r.full * dt; me.hp -= loadK * (slack ? 2.5 : pl ? 30 * ease : dh ? 2 : 8) * dur * tough * dt;
   if (Math.random() < dt * (pl ? 34 : 12)) { burst(pech.p, pl && slack ? ["#ffffff", "#ffe27a", "#8dffb0"] : ["#ffb04a", "#ff6b3d"], 2, 5); if (Math.random() < .5) sfx.saw(); }
   document.body.classList.toggle("cuePull", slack); document.body.classList.toggle("cueEase", !slack); showCue(pech.p, slack ? "Slack: kheench!" : "Tight: dheel do!", slack ? "pull" : "ease");
@@ -1821,9 +1844,10 @@ function pechOne(dt) {
 }
 function stepFallen(dt, time) { // no line, no lift: it tumbles round and round, flutters side to side and drifts with the wind
   for (let i = fallen.length - 1; i >= 0; i--) { const f = fallen[i], m = f.mesh, p = f.p; f.t += dt; const flat = Math.abs(Math.cos(f.t * 2.1)); // paper lying flat catches air, on edge it slices down
-    f.vx += (wind * windAt(p.x) * 7 - f.vx) * dt * 1.2; f.vy += (GRAV * .42 - f.vy * (1.4 + flat * 2.2)) * dt; f.av += (Math.sign(f.av) * 6.2 - f.av) * dt; f.rot += f.av * dt; p.x += (f.vx + Math.sin(f.t * 2.1) * 3.4) * dt; p.y -= f.vy * dt; p.z += (-14 - p.z) * dt; W3(p, m.position); m.rotation.set(Math.sin(f.t * 2.1) * .85, -p.x / R0 + Math.sin(f.t * 1.3) * .5, f.rot); trailTail(m, dt, time);
-    if (!f.mine && f.t > .7 && me.out <= 0 && mode === "play" && Math.hypot(near(p.x, me.pos.x) - me.pos.x, p.y - me.pos.y) < 2.9) { score += 10; looted++; me.hp = Math.min(100, me.hp + 20); sfx.loot(); buzz([20, 30, 20], 0); burst(m.position, ["#ffc800", "#ffffff"], 24, 7); say("Looted!  +10", .9); hud(); f.t = 99; }
-    if (!f.mine && f.t > .9) tip("loot", "Fly into the falling kite to loot it for +10.", 4);
+    f.vx += ((f.mine ? f.side * 11 : wind * windAt(p.x) * 7) - f.vx) * dt * 1.2; f.vy += (GRAV * .42 - f.vy * (1.4 + flat * 2.2)) * dt; f.av += (Math.sign(f.av) * 6.2 - f.av) * dt; f.rot += f.av * dt; p.x += (f.vx + Math.sin(f.t * 2.1) * 3.4) * dt; p.y -= f.vy * dt; p.z += (f.z - p.z) * dt * (f.mine ? .5 : 1); W3(p, m.position); // every kite falls where it was cut. Your own sails off downwind, never back at you
+     m.rotation.set(Math.sin(f.t * 2.1) * .85, -p.x / R0 + Math.sin(f.t * 1.3) * .5, f.rot); trailTail(m, dt, time); hangCut(f, time);
+    if (!f.mine && f.z > -30 && f.t > .7 && me.out <= 0 && mode === "play" && Math.hypot(near(p.x, me.pos.x) - me.pos.x, p.y - me.pos.y) < 2.9) { score += 10; looted++; me.hp = Math.min(100, me.hp + 20); sfx.loot(); buzz([20, 30, 20], 0); burst(m.position, ["#ffc800", "#ffffff"], 24, 7); say("Looted!  +10", .9); hud(); f.t = 99; }
+    if (!f.mine && f.z > -30 && f.t > .9) tip("loot", "Fly into the falling kite to loot it for +10.", 4);
     if (f.t > 90 || p.y < -8) { freeKite(m); fallen.splice(i, 1); } }
 }
 function director(dt) {
@@ -1831,7 +1855,7 @@ function director(dt) {
   if (winT > 0) { winT -= dt; if (winT <= 0) finish(true); return; }
   if (bossDone || me.out > 0) return; spawnT -= dt; comboT -= dt; if (comboT <= 0) combo = 0;
   if (!boss && score >= goal) { boss = spawn(true); say(`${boss.name} is here!`, 2.2); hud(); return; }
-  const cap = boss ? 1 : Math.min(5, 2 + (save.multi ? 1 : 0) + Math.floor(level / 2)); if (spawnT <= 0 && rivals.length < cap) { spawn(); spawnT = Math.max(1.2, 3.2 - level * .25); }
+  const cap = boss ? 1 : Math.min(5, (free ? 4 : 2) + (save.multi ? 1 : 0) + Math.floor(level / 2)); if (spawnT <= 0 && rivals.length < cap) { spawn(); spawnT = Math.max(1.2, 3.2 - level * .25); }
 }
 
 /* ============ 8b. DUELS: computer, second player, online ============ */
@@ -1963,7 +1987,7 @@ function tick(raw) {
   if (duel) stepDuel(dt, time); else if (mode === "play") { stepPech(dt); if (mode === "play") director(dt); } skirmish(dt); stepFallen(dt, time); moveParts(dt); drawTouch(dt);
 
   if (mode === "play") {
-    scaleBar("vLine", me.hp, me.hp < 35 ? "#ff6b57" : "#4ade80"); document.body.classList.toggle("tense", me.ten > 30); scaleBar("vTen", me.ten, me.ten > 75 ? "#ff6b57" : "#ffc800"); if (pech) scaleBar("vRiv", pech.r.hp); if (duel) { scaleBar("vRiv", foe.hp); scaleBar("vFT", foe.ten, foe.ten > 50 ? "#ff6b57" : "#ffc800"); $("cd2").style.transform = `scaleY(${foe.cd / 1.3})`; } $("cd").style.transform = `scaleY(${me.cd / 1.3})`;
+    scaleBar("vLine", me.hp, me.hp < 35 ? "#ff6b57" : "#4ade80"); document.body.classList.toggle("tense", me.ten > 30); document.body.classList.toggle("pull1", !!duel && me.ten > 5); document.body.classList.toggle("pull2", !!duel && foe.ten > 5); scaleBar("vTen", me.ten, me.ten > 75 ? "#ff6b57" : "#ffc800"); if (pech) scaleBar("vRiv", pech.r.hp); if (duel) { scaleBar("vRiv", foe.hp); scaleBar("vFT", foe.ten, foe.ten > 50 ? "#ff6b57" : "#ffc800"); $("cd2").style.transform = `scaleY(${foe.cd / 1.3})`; } $("cd").style.transform = `scaleY(${me.cd / 1.3})`;
     const s = Math.abs(wind), txt = (s < .22 ? "Light wind" : s < .55 ? "Steady wind" : "Strong gusts"); if (txt !== windShown) $("windTxt").textContent = windShown = txt; $("windArrow").style.transform = wind * Math.cos(view.yaw) < 0 ? "scaleX(-1)" : "";
     const mt = Math.round(duel ? metres(me) : Math.min(stock, metres(me))); if (mt !== edges.mt) $("vLen").textContent = (edges.mt = mt).toLocaleString("en-IN") + " m"; showThread();
     edges(hf); if (!duel && !real && seen.steer && tipT <= 0) tip("turn", "Take your kite to the edge of the view to turn. The city is all around you.", 6);
@@ -2060,15 +2084,15 @@ addEventListener("blur", away); document.addEventListener("visibilitychange", ()
 
 /* ============ 10b. LEADERBOARD: best run of every player, top 100 ============ */
 const TOP = 100, BKEY = "katipatang.board"; let board = [], runBase = 0, runLive = false, runOf = "";
-try { const b = JSON.parse(Vault.get(BKEY) || "[]"); if (Array.isArray(b)) board = b.filter((e) => e && typeof e.n === "string" && Number.isFinite(e.s)).map((e) => ({ n: cleanName(e.n) || "Player", s: Math.max(0, Math.floor(e.s)), st: e.st | 0, c: e.c | 0, d: +e.d || 0 })).sort((a, b) => b.s - a.s || a.d - b.d).slice(0, TOP); } catch (e) {}
+try { const b = JSON.parse(Vault.get(BKEY) || "[]"); if (Array.isArray(b)) board = b.filter((e) => e && typeof e.n === "string" && Number.isFinite(e.s)).map((e) => ({ n: cleanName(e.n) || "Player", s: Math.max(0, Math.floor(e.s)), st: e.st | 0, m: Math.max(e.m | 0, e.st | 0), c: e.c | 0, d: +e.d || 0 })).sort((a, b) => b.s - a.s || a.d - b.d).slice(0, TOP); } catch (e) {}
 const keyOf = (n) => n.trim().toLowerCase();
 function enter(n, s, st, c) { // returns the rank this run earns, and files it if it is the player's best
-  n = cleanName(n) || "Player"; const k = keyOf(n), i = board.findIndex((e) => keyOf(e.n) === k), old = i < 0 ? null : board[i], best = !old || s > old.s; if (best && s > 0) { if (old) board.splice(i, 1); board.push({ n, s, st, c, d: Date.now() }); board.sort((a, b) => b.s - a.s || a.d - b.d); board.length = Math.min(TOP, board.length); try { Vault.set(BKEY, JSON.stringify(board)); } catch (e) {} }
+  n = cleanName(n) || "Player"; const k = keyOf(n), i = board.findIndex((e) => keyOf(e.n) === k), old = i < 0 ? null : board[i], best = !old || s > old.s, m = Math.max(st, old ? old.m || old.st : 0); if (!best && m > (old.m || 0)) { old.m = m; try { Vault.set(BKEY, JSON.stringify(board)); } catch (e) {} } if (best && s > 0) { if (old) board.splice(i, 1); board.push({ n, s, st, m, c, d: Date.now() }); board.sort((a, b) => b.s - a.s || a.d - b.d); board.length = Math.min(TOP, board.length); try { Vault.set(BKEY, JSON.stringify(board)); } catch (e) {} }
   const at = board.findIndex((e) => keyOf(e.n) === k); return { rank: at + 1, best: best && s > 0, top: at < 0 ? 0 : board[at].s };
 }
 function bankRun() { if (!runLive || duel) return null; const t = runBase + score; if (t <= 0) return null; return { ...enter(save.name, t, level, cuts), total: t }; }
-function boardRows(host, list, me1) { host.innerHTML = ""; list.forEach(([rank, e]) => { const r = document.createElement("div"); r.className = "br" + (keyOf(e.n) === me1 ? " me" : "") + (rank < 4 ? " t" + rank : ""); for (const t of [rank, e.n, `Stage ${e.st}`, e.s]) { const s = document.createElement("span"); s.textContent = t; r.appendChild(s); } host.appendChild(r); }); }
-function drawBoard() { const k = keyOf(save.name || "Player"), at = board.findIndex((e) => keyOf(e.n) === k); $("bInfo").textContent = !board.length ? "No scores yet. Fly a stage and be the first on the board." : at < 0 ? `${save.name || "You"}: no rank yet. Finish a stage to get one.` : `${save.name}, you are number ${at + 1} of ${board.length} with ${board[at].s} points.`; boardRows($("bList"), board.map((e, i) => [i + 1, e]), k); const m = $("bList").querySelector(".me"); if (m) setTimeout(() => m.scrollIntoView({ block: "nearest" }), 0); }
+function boardRows(host, list, me1) { host.innerHTML = ""; list.forEach(([rank, e]) => { const r = document.createElement("div"); r.className = "br" + (keyOf(e.n) === me1 ? " me" : "") + (rank < 4 ? " t" + rank : ""); for (const t of [rank, e.n, `Reached stage ${e.m || e.st}`, e.s]) { const s = document.createElement("span"); s.textContent = t; r.appendChild(s); } host.appendChild(r); }); }
+function drawBoard() { const k = keyOf(save.name || "Player"), at = board.findIndex((e) => keyOf(e.n) === k); $("bInfo").textContent = !board.length ? "No scores yet. Fly a stage and be the first on the board." : at < 0 ? `${save.name || "You"}: no rank yet. Finish a stage to get one.` : `${save.name}, you are number ${at + 1} of ${board.length} with ${board[at].s} points. You reached stage ${board[at].m || board[at].st} of ${TOUR.length}.`; boardRows($("bList"), board.map((e, i) => [i + 1, e]), k); const m = $("bList").querySelector(".me"); if (m) setTimeout(() => m.scrollIntoView({ block: "nearest" }), 0); }
 function endBoard(r) { const h = $("eB"); h.hidden = !r; $("bBoardE").hidden = !!duel; if (!r) return; const at = r.rank - 1, L = board.slice(0, 3).map((e, i) => [i + 1, e]); for (let i = Math.max(3, at - 1); i < Math.min(board.length, Math.max(5, at + 2)) && at >= 0; i++) L.push([i + 1, board[i]]); if (at < 0) L.push(...board.slice(3, 5).map((e, i) => [i + 4, e])); boardRows(h, L, keyOf(save.name || "Player")); }
 
 /* ============ 11. MENUS ============ */
@@ -2084,17 +2108,17 @@ const TERMS_ON = "2026-12-31"; $("tOk").checked = save.agreed === TERMS_ON; $("t
 $("tForm").addEventListener("submit", (e) => { e.preventDefault(); audio(); const n = cleanName($("tName").value); if (!n) { $("tErr").textContent = "Enter your name to fly."; $("tName").focus(); return; } if (!$("tOk").checked) { $("tErr").textContent = "Tick the box to agree to the terms and the privacy policy."; return; } $("tErr").textContent = ""; save.name = n; save.agreed = TERMS_ON; persist(); $("tName").blur(); drawName(); closeSheets();  });
 let boardBack = false; function showBoard() { drawBoard(); $("board").classList.add("open"); document.body.classList.add("sheet"); }
 click("bBoard", showBoard); click("bBoardE", showBoard); click("bBoardX", closeSheets); click("bName", () => { $("tName").value = ""; openSheet("title"); $("tName").focus(); });
-click("bLeave", () => { const net1 = duel && duel.kind === "net"; if (!net1) setMode("pause"); $("lInfo").textContent = free ? `You flew for ${Math.max(1, Math.round(FR.t / 60))} min and did ${FR.n} tricks.` : duel ? "This duel ends and does not count." : runBase + score > 0 ? `Your ${runBase + score} points will go on the leaderboard.` : "You have no points yet in this run."; openSheet("leave"); }); click("bStay", () => { closeSheets(); if (mode === "pause") setMode("play"); }); click("bLeaveY", goHome);
+click("bLeave", () => { const net1 = duel && duel.kind === "net"; if (!net1) setMode("pause"); $("lInfo").textContent = free ? `You flew for ${Math.max(1, Math.round(FR.t / 60))} min, cut ${cuts} kites and did ${FR.n} tricks.` : duel ? "This duel ends and does not count." : runBase + score > 0 ? `Your ${runBase + score} points will go on the leaderboard.` : "You have no points yet in this run."; openSheet("leave"); }); click("bStay", () => { closeSheets(); if (mode === "pause") setMode("play"); }); click("bLeaveY", goHome);
 function openSheet(id) { closeSheets(); $(id).classList.add("open"); document.body.classList.add("sheet"); }
 function closeSheets() { SHEETS.forEach((i) => $(i).classList.remove("open")); document.body.classList.remove("sheet"); }
 function goHome() { bankRun(); if (free) setFree(false); setReal(false); runLive = false; runBase = 0; netClose(); endDuel(); clearSky(); closeSheets(); boss = null; relaunch(); refreshStart(); drawName(); setMode("menu"); }
 function doPause() { if (duel && duel.kind === "net") { $("pInfo").textContent = "The duel keeps going while this is open."; $("bRetry").hidden = $("bHD").hidden = true; $("pause").classList.add("open"); return; } $("bRetry").hidden = $("bHD").hidden = false; $("bRetry").textContent = duel ? "Restart duel" : "Restart stage"; setMode("pause"); }
 click("bReal", () => { setReal(true); startLevel(save.rl); }); click("bPlay", () => { setReal(false); startLevel(save.level); }); click("bHelp", () => openSheet("help"));
 function drawFree() { const mk = (id, L, cur, fn) => { const h = $(id); h.textContent = ""; L.forEach(([k, n, d]) => { const b = document.createElement("button"), m = document.createElement("small"); b.textContent = n; m.textContent = d; b.appendChild(m); b.className = k === cur ? "on" : ""; b.setAttribute("aria-pressed", k === cur); b.onclick = () => { fn(k); persist(); drawFree(); }; h.appendChild(b); }); };
-  { const k = save.fplace; $("rPlace").lastChild.textContent = k !== "roof" && CITIES[k] ? CITIES[k].name : "Rooftop"; } mk("oFly", [["real", "Asli", "Kheench and dheel only"], ["easy", "Easy", "Steer with your finger"]], save.fstyle, (k) => (save.fstyle = k)); }
+  { const k = save.fplace; $("rPlace").lastChild.textContent = k !== "roof" && CITIES[k] ? CITIES[k].name : "Rooftop"; } mk("oFly", [["real", "Asli", "Kheench and dheel only"], ["easy", "Easy", "Steer with your finger"]], save.fstyle, (k) => (save.fstyle = k)); mk("oPech", [[true, "Pench on", "Cut kites, a new one if yours is cut"], [false, "Pench off", "Only tricks, nobody cuts you"]], save.fpech, (k) => (save.fpech = k)); }
 click("bFree", () => { drawFree(); openSheet("free"); }); click("bFreeX", closeSheets); click("bFreeGo", () => { closeSheets(); startFree(); }); ["bHelpX", "bStagesX", "bDuelX"].forEach((b) => click(b, closeSheets)); click("bNetX", () => { netClose(); closeSheets(); }); click("bHome", goHome); click("bHomeP", goHome);
 click("bStages", () => {
-  const G = $("sGrid"); G.innerHTML = ""; TOUR.forEach(([c, w], i) => { const n = i + 1, b = document.createElement("button"), st = save.stars[n] || 0; const re = save.fly !== "easy"; b.disabled = n > (re ? save.rl : save.level); b.innerHTML = `<b>${n}</b>${CITIES[CITIES[save.where] ? save.where : c].name}<small>${b.disabled ? "Locked" : WEATHER[w].name}</small>` + (b.disabled ? "" : `<span class="pips">${[1, 2, 3].map((k) => `<i class="${k <= st ? "on" : ""}"></i>`).join("")}</span>`); b.onclick = () => { closeSheets(); setReal(re); startLevel(n); }; G.appendChild(b); }); openSheet("stages");
+  const G = $("sGrid"); G.innerHTML = ""; TOUR.forEach(([c, w], i) => { const n = i + 1, b = document.createElement("button"), st = save.stars[n] || 0; const re = save.fly !== "easy"; b.disabled = n > (re ? save.rl : save.level); b.innerHTML = `<b>${n}</b>${CITIES[CITIES[save.where] ? save.where : c].name}<small>${b.disabled ? "Locked" : WEATHER[w].name}</small>` + (b.disabled ? "" : `<span class="pips">${[1, 2, 3].map((k) => `<i class="${k <= st ? "on" : ""}"></i>`).join("")}</span>`); b.onclick = () => { closeSheets(); setReal(re); startLevel(n); }; G.appendChild(b); }); openSheet("stages"); const top1 = G.querySelectorAll("button:not(:disabled)"); top1[top1.length - 1].scrollIntoView({ block: "center" });
 });
 let setup = "cpu"; const skyName = () => `${WEATHER[W.key].name} weather (change)`;
 function drawDuel() { $("dT").textContent = setup === "cpu" ? "Vs computer" : "2 players, one device"; $("dP").textContent = setup === "cpu" ? "First to 3 cuts wins. Fly past your opponent so the strings cross." : TOUCH ? "First to 3 cuts wins. Each player drags on their own half and uses the buttons in their corner. Works best sideways." : "First to 3 cuts wins. Left: WASD to steer, Space kheench, Q dheel, E thumka. Right: arrows, Enter kheench, / dheel, right Shift thumka."; $("dDiff").hidden = setup !== "cpu"; $("bDuelSky").textContent = skyName(); $("bDuelAt").lastChild.textContent = CITIES[cityKey].name;
@@ -2118,7 +2142,7 @@ click("bA2h", async () => { if (askInstall) { const a = askInstall; askInstall =
 // Full screen: one button to enter and leave. Where the browser has no full screen (iPhone), it shows the home screen steps instead
 const isFull = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
 function goFull(on) { if (on === isFull()) return; try { const p = on ? canFull.call(docEl, { navigationUI: "hide" }) : (document.exitFullscreen || document.webkitExitFullscreen).call(document); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
-const showFs = () => { const on = isFull(); $("bFs").hidden = !TOUCH || !!installed; $("bFs").innerHTML = `<svg viewBox="0 0 24 24"><path d="${on ? "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" : "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"}"/></svg><span>${on ? "Exit" : "Full screen"}</span>`; $("bFs").setAttribute("aria-label", on ? "Exit full screen" : "Enter full screen"); };
+const showFs = () => { const on = isFull(); $("bFs").hidden = !TOUCH || !!installed; $("bFs").innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" style="vertical-align:-4px;margin-right:8px;fill:none;stroke:currentColor;stroke-width:2"><path d="${on ? "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" : "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"}"/></svg><span>${on ? "Exit full screen" : "Full screen"}</span>`; $("bFs").setAttribute("aria-label", on ? "Exit full screen" : "Enter full screen"); };
 ["fullscreenchange", "webkitfullscreenchange"].forEach((n) => document.addEventListener(n, () => { showFs(); resize(); setTimeout(settle, 250); }));
 click("bFs", () => { if (canFull) return goFull(!isFull()); if (mode === "play") doPause(); $("bA2h").click(); }); showFs();
 const pickRow = (id, list, cur, fn) => { const h = $(id); h.innerHTML = ""; list.forEach(([v, name]) => { const b = document.createElement("button"); b.textContent = name; b.className = v === cur ? "on" : ""; b.setAttribute("aria-pressed", v === cur); b.onclick = () => { fn(v); persist(); drawScr(); resize(); tick(.0001); }; h.appendChild(b); }); };
