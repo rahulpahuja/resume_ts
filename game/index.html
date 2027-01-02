@@ -32,7 +32,7 @@ SOFTWARE.
   Third-party photos, models and libraries stay under their own licences, listed in the game and below.
 -->
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-knS7zsjZYWhibHMrXTHHdaqM+36qBZm+wMF1kIosHOI=' 'sha256-vMI6FTHAvvxrRJBQsSFUaRHM3NNxGfvSEKr34YD28Ew=' 'sha256-GbAsb2+FA7F20BfEuQ2oT8lU0JV2CkGYH2o6PW19cVw='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-knS7zsjZYWhibHMrXTHHdaqM+36qBZm+wMF1kIosHOI=' 'sha256-vMI6FTHAvvxrRJBQsSFUaRHM3NNxGfvSEKr34YD28Ew=' 'sha256-/wGgF/3aItpjE46icOCLjXddPz4CH3njXj07LKhteyw='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="description" content="Kati Patang: a 3D kite fighting game over the rooftops of India." />
 <meta name="author" content="Rahul Pahuja" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -649,7 +649,7 @@ const RUN = 4.5, reach = (p) => 1 + (p.len || 0) * RUN; // how much longer than 
 
 // The game picture: full size, or smaller and centred
 const box = { x: 0, y: 0, w: innerWidth, h: innerHeight };
-function fitBox() { const k = save.size / 100, W1 = innerWidth, H1 = innerHeight; if (document.body.classList.contains("typing") && W1 === resize.rw) return; resize.rw = W1; resize.rh = H1; box.w = Math.max(1, Math.round(W1 * k)); box.h = Math.max(1, Math.round(H1 * k)); box.x = Math.round((W1 - box.w) / 2); box.y = Math.round((H1 - box.h) / 2); Object.assign($("game").style, { left: box.x + "px", top: box.y + "px", width: box.w + "px", height: box.h + "px", right: "auto", bottom: "auto" }); document.documentElement.style.setProperty("--bs", save.btn); }
+function fitBox() { const k = save.size / 100, W1 = innerWidth, H0 = innerHeight, H1 = navigator.standalone && !document.body.classList.contains("typing") ? Math.max(H0, W1 > H0 ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height)) : H0; /* opened from the iPhone home screen, innerHeight leaves out the status bar and a strip stayed empty at the bottom */ if (document.body.classList.contains("typing") && W1 === resize.rw) return; resize.rw = W1; resize.rh = H0; box.w = Math.max(1, Math.round(W1 * k)); box.h = Math.max(1, Math.round(H1 * k)); box.x = Math.round((W1 - box.w) / 2); box.y = Math.round((H1 - box.h) / 2); Object.assign($("game").style, { left: box.x + "px", top: box.y + "px", width: box.w + "px", height: box.h + "px", right: "auto", bottom: "auto" }); document.documentElement.style.setProperty("--bs", save.btn); }
 
 /* ============ 3. RENDERER, SKY, LIGHT ============ */
 const canvas = $("gl");
@@ -670,6 +670,7 @@ scene.add(camera);
 const hemi = new THREE.HemisphereLight(0xffffff, 0xffffff, 1); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xffffff, 1);
 sun.position.set(48, 58, 73.5); sun.target.position.set(0, -8, 13.5); scene.add(sun, sun.target);
+const fill = new THREE.DirectionalLight(0xffe2bd, 0); fill.position.set(-26, 34, 74); fill.target.position.set(0, 4, -40); scene.add(fill, fill.target); // light from your side, like floodlights on a monument, for when the sun or moon is behind the buildings
 sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0008; sun.shadow.normalBias = .12;
 Object.assign(sun.shadow.camera, { left: -72, right: 72, top: 66, bottom: -66, near: 1, far: 210 });
 
@@ -1293,12 +1294,12 @@ function lerpWeather(k) {
   COLK.forEach((n) => W[n].lerp(tmpC.set(A[n]).lerp(tmpE.set(B[n]), mx).multiplyScalar(1 - .6 * dk).convertSRGBToLinear(), k)); NUMK.forEach((n) => (W[n] += (num(A[n], B[n]) * (1 - (NK[n] || 0) * dk) + (n === "glow" ? .9 * dk : 0) - W[n]) * k));
   const s0 = photo("sky_" + GA[0]), s1 = photo("sky_" + GB[0]); if (ka !== kb) { if (s0.image && s1.image) { skyU.a.value = s0; skyU.b.value = s1; skyU.mixv.value = mx; fadeT = 1; } } else if (skyU.b.value !== s0 && (s0.image || !skyU.b.value)) { skyU.a.value = skyU.b.value && skyU.mixv.value > .5 ? skyU.b.value : skyU.a.value || s0; skyU.b.value = s0; fadeT = skyU.a.value === s0 ? 1 : 0; } if (ka === kb) { fadeT = k >= 1 ? 1 : Math.min(1, fadeT + .012); skyU.mixv.value = fadeT; } skyU.bolt.value = cityU.bolt.value = bolt;
   const on = save.roof !== "classic" || (CITIES[cityKey] && CITIES[cityKey].free), md = (P) => (P[4] ? tmpD.set(P[4]) : tmpD.set(P[0]).lerp(tmpE.set(P[1]), .45)).clone(); skyU.pf.value += ((on ? num(PA[2], PB[2]) : 0) - skyU.pf.value) * k; skyU.hz.value.lerp(col(PA[0], PB[0], .62), k); skyU.zn.value.lerp(col(PA[1], PB[1], .7), k); skyU.md.value.lerp(md(PA).lerp(md(PB), mx).multiplyScalar(1 - .66 * dk), k);
-  { const e = envOf(mx < .5 ? ka : kb); if (scene.environment !== e) scene.environment = e; rimU.rimC.value.copy(W.hor).lerp(tmpC.copy(W.sunC), .4); }
+  { if (!TOUCH) { const e = envOf(mx < .5 ? ka : kb); if (scene.environment !== e) scene.environment = e; } /* phones skip the filtered sky: some draw everything out of the sun black with it */ rimU.rimC.value.copy(W.hor).lerp(tmpC.copy(W.sunC), .4); }
   wetU.wet.value += ((W.key === "rain" ? 1 : 0) - wetU.wet.value) * k; if (puddles) puddles.forEach((g) => (g.visible = wetU.wet.value > .02)); const damp = 1 - wetU.wet.value * .38; for (const q of ["floor", "mosaic", "white", "mud", "pave", "grass", "road", "sand"]) if (kitMats[q]) kitMats[q].color.setScalar(damp * (GAIN[q] || 1));
   skyU.tint.value.lerp(col(GA[1], GB[1], .62), k); cityU.tint.value.lerp(col(GA[2], GB[2], .62), k); cityU.sat.value += (num(GA[3], GB[3]) - cityU.sat.value) * k; const hz0 = col(GA[4], GB[4], .66).clone(); cityU.haze.value.lerp(on ? col(PA[0], PB[0], .64).lerp(hz0, .4) : hz0, k); cityU.hz.value += ((on ? num(PA[3], PB[3]) : num(GA[5], GB[5])) - cityU.hz.value) * k; cityU.glow.value = Math.max(0, W.glow - .5); folkTint.lerp(col(GA[6], GB[6], .5), k);
   skyU.sd.value.copy(sun.position).sub(sun.target.position).normalize(); skyU.sg.value.copy(W.sunC).convertLinearToSRGB().multiplyScalar(Math.min(1, W.disc) * (1 - W.star * .55));
   scene.fog.color.copy(skyU.hz.value); scene.fog.density = W.fog * (CITIES[cityKey] && CITIES[cityKey].world ? .4 : 1);
-  sun.color.copy(W.sunC); sun.intensity = W.sunI * (save.gfx === "fast" ? 1 : 1.16) + bolt * 2; hemi.color.copy(W.mid).lerp(tmpC.setRGB(1, 1, 1), .55); hemi.groundColor.set("#8a6a52").convertSRGBToLinear(); hemi.intensity = W.hemiI * (save.gfx === "fast" ? 1 : .74) + bolt;
+  sun.color.copy(W.sunC); sun.intensity = W.sunI * (save.gfx === "fast" ? 1 : 1.16) + bolt * 2; hemi.color.copy(W.mid).lerp(tmpC.setRGB(1, 1, 1), .55); hemi.groundColor.set("#8a6a52").convertSRGBToLinear(); hemi.intensity = W.hemiI * (save.gfx === "fast" ? 1 : .74) * (TOUCH ? 1.3 : 1) + bolt; fill.intensity = clamp((CZ + 26 - sun.position.z) / 84, 0, 1) * (.4 + .5 * W.star);
   renderer.toneMappingExposure = Math.min(1.15, Math.max(1, W.expo * 1.12)); stars.material.opacity = W.star; lanterns.material.opacity = W.lant;
   kiteMats.forEach((m) => (m.emissiveIntensity = .22 + W.glow * .3));
 }
@@ -1483,7 +1484,7 @@ function moveFar(time) {
 /* ============ 7. HANDS AND CHARKHI ============ */
 const rig = new THREE.Group(); camera.add(rig);
 const HA = ASSET.hands, handMap = texOf("handC", true), handNor = texOf("handN");
-const rimU = { rimC: { value: new THREE.Color("#bcd8ff") } }, rim = (m, a) => { m.onBeforeCompile = (s) => { s.uniforms.rimC = rimU.rimC; s.fragmentShader = "uniform vec3 rimC;\n" + s.fragmentShader.replace("#include <tonemapping_fragment>", `{ vec3 rn = normalize(vNormal), rv = normalize(vViewPosition); float rf = pow(1. - abs(dot(rn, rv)), 3.); gl_FragColor.rgb = gl_FragColor.rgb * (1. - .35 * smoothstep(.25, -.6, rn.y)) + rimC * rf * ${a.toFixed(2)}; }\n#include <tonemapping_fragment>`); }; m.customProgramCacheKey = () => "rim" + a; return m; };
+const rimU = { rimC: { value: new THREE.Color("#bcd8ff") } }, rim = (m, a) => { m.onBeforeCompile = (s) => { s.uniforms.rimC = rimU.rimC; s.fragmentShader = "uniform vec3 rimC;\n" + s.fragmentShader.replace("#include <tonemapping_fragment>", `{ vec3 rn = normalize(vNormal), rv = normalize(vViewPosition); float rf = pow(clamp(1. - abs(dot(rn, rv)), 0., 1.), 3.); gl_FragColor.rgb = gl_FragColor.rgb * (1. - .35 * smoothstep(.25, -.6, rn.y)) + rimC * rf * ${a.toFixed(2)}; }\n#include <tonemapping_fragment>`); }; m.customProgramCacheKey = () => "rim" + a; return m; };
 const skinM = (tint) => rim(new THREE.MeshStandardMaterial({ map: handMap, normalMap: handNor, normalScale: new THREE.Vector2(.8, .8), roughness: .62, metalness: 0, color: C(tint).multiplyScalar(1.45), morphTargets: true, side: THREE.DoubleSide, fog: false }), .3);
 const wood = rim(new THREE.MeshStandardMaterial({ map: null, color: C("#8a5230"), roughness: .6, fog: false }), .3), gold = rim(new THREE.MeshStandardMaterial({ color: C("#b98a3a"), roughness: .35, metalness: .4, fog: false }), .3), threadMat = rim(new THREE.MeshStandardMaterial({ roughness: .7, fog: false }), .35);
 { const c = document.createElement("canvas"); c.width = 128; c.height = 256; const g = c.getContext("2d"); g.fillStyle = "#c9a27c"; g.fillRect(0, 0, 128, 256); for (let i = 0; i < 220; i++) { g.strokeStyle = `rgba(70,36,14,${rnd(.04, .22)})`; g.lineWidth = rnd(.5, 2.4); const x = rnd(128); g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + rnd(-9, 9), 80, x + rnd(-9, 9), 170, x + rnd(-5, 5), 256); g.stroke(); } wood.map = new THREE.CanvasTexture(c); wood.map.encoding = THREE.sRGBEncoding; wood.color.setRGB(1, .82, .66);
