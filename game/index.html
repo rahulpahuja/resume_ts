@@ -32,7 +32,7 @@ SOFTWARE.
   Third-party photos, models and libraries stay under their own licences, listed in the game and below.
 -->
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-knS7zsjZYWhibHMrXTHHdaqM+36qBZm+wMF1kIosHOI=' 'sha256-vMI6FTHAvvxrRJBQsSFUaRHM3NNxGfvSEKr34YD28Ew=' 'sha256-iR2WQTPpoGLe6yqeiljiVIx2v3/dTe9ucXJX7KW4Wao='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-knS7zsjZYWhibHMrXTHHdaqM+36qBZm+wMF1kIosHOI=' 'sha256-vMI6FTHAvvxrRJBQsSFUaRHM3NNxGfvSEKr34YD28Ew=' 'sha256-tGLff35pd3NBrHS9FGb6ilBZi4H9q5gV2TjJ3Pj/N/A='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'" />
 <meta name="description" content="Kati Patang: a 3D kite fighting game over the rooftops of India." />
 <meta name="author" content="Rahul Pahuja" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -1846,8 +1846,8 @@ function stepFallen(dt, time) { // no line, no lift: it tumbles round and round,
   for (let i = fallen.length - 1; i >= 0; i--) { const f = fallen[i], m = f.mesh, p = f.p; f.t += dt; const flat = Math.abs(Math.cos(f.t * 2.1)); // paper lying flat catches air, on edge it slices down
     f.vx += ((f.mine ? f.side * 11 : wind * windAt(p.x) * 7) - f.vx) * dt * 1.2; f.vy += (GRAV * .42 - f.vy * (1.4 + flat * 2.2)) * dt; f.av += (Math.sign(f.av) * 6.2 - f.av) * dt; f.rot += f.av * dt; p.x += (f.vx + Math.sin(f.t * 2.1) * 3.4) * dt; p.y -= f.vy * dt; p.z += (f.z - p.z) * dt * (f.mine ? .5 : 1); W3(p, m.position); // every kite falls where it was cut. Your own sails off downwind, never back at you
      m.rotation.set(Math.sin(f.t * 2.1) * .85, -p.x / R0 + Math.sin(f.t * 1.3) * .5, f.rot); trailTail(m, dt, time); hangCut(f, time);
-    if (!f.mine && f.z > -30 && f.t > .7 && me.out <= 0 && mode === "play" && Math.hypot(near(p.x, me.pos.x) - me.pos.x, p.y - me.pos.y) < 2.9) { score += 10; looted++; me.hp = Math.min(100, me.hp + 20); sfx.loot(); buzz([20, 30, 20], 0); burst(m.position, ["#ffc800", "#ffffff"], 24, 7); say("Looted!  +10", .9); hud(); f.t = 99; }
-    if (!f.mine && f.z > -30 && f.t > .9) tip("loot", "Fly into the falling kite to loot it for +10.", 4);
+    if (!duel && !f.mine && f.z > -30 && f.t > .7 && me.out <= 0 && mode === "play" && Math.hypot(near(p.x, me.pos.x) - me.pos.x, p.y - me.pos.y) < 2.9) { score += 10; looted++; me.hp = Math.min(100, me.hp + 20); sfx.loot(); buzz([20, 30, 20], 0); burst(m.position, ["#ffc800", "#ffffff"], 24, 7); say("Looted!  +10", .9); hud(); f.t = 99; }
+    if (!duel && !f.mine && f.z > -30 && f.t > .9) tip("loot", "Fly into the falling kite to loot it for +10.", 4);
     if (f.t > 90 || p.y < -8) { freeKite(m); fallen.splice(i, 1); } }
 }
 function director(dt) {
